@@ -86,6 +86,11 @@ function pintar(i) {
   const p = calcLinha(i);
   td.textContent = pct(p); td.className = "num " + classePct(p, perfil.calculo.meta);
 }
+function bannerReforco() {
+  const pend = pendentes();
+  return pend ? h("div", { class: "card aviso-reforco" }, h("b", {}, pend + (pend === 1 ? " reforço pendente. " : " reforços pendentes. ")), "Matéria abaixo de 80%: ", h("a", { href: "#resumo" }, "ver o reforço no Resumo")) : null;
+}
+function atualizarBannerReforco() { const b = $("#banner-reforco"); if (b) b.replaceChildren(...[bannerReforco()].filter(Boolean)); }
 function viewDiario() {
   const linhas = []; let ultimo = null;
   perfil.diario.forEach((l, i) => {
@@ -97,7 +102,7 @@ function viewDiario() {
       try {
         perfil = await api(`/api/perfil/${perfilId}/diario/${i}`, { method: "PUT", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ questoes: q.value, acertos: a.value, obs: (perfil.estado[String(i)] || {}).obs ?? "" }) });
-        pintar(i); aviso("Salvo.", true);
+        pintar(i); atualizarNav(); atualizarBannerReforco(); aviso("Salvo.", true);
       } catch (err) {
         const s = perfil.estado[String(i)] || {};
         q.value = s.questoes ?? ""; a.value = s.acertos ?? "";
@@ -110,7 +115,48 @@ function viewDiario() {
       h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { "data-p": i, class: "num" })));
   });
   return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Salva sozinho. Verde = 80% ou mais."),
+    h("div", { id: "banner-reforco" }, bannerReforco()),
     tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "%"], linhas, [1, 2, 3, 4]));
+}
+
+/* ---------- Reforço (matéria abaixo de 80%) ---------- */
+function pendentes() { return (perfil.reforcos || []).filter((r) => !r.feito).length; }
+async function salvarReforco(r, campos) {
+  try {
+    perfil = await api(`/api/perfil/${perfilId}/reforco`, { method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dia: r.dia, materia: r.materia, flashcards: campos.flashcards, questoes: campos.questoes, acertos: campos.acertos }) });
+    aviso("Salvo.", true);
+    await rotear(true);
+  } catch (err) { aviso(err.message); await rotear(true); }
+}
+function cartaoReforco(r) {
+  const fl = h("input", { type: "checkbox", id: `fl-${r.dia}-${r.materia}`, checked: r.flashcards ? true : null });
+  const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas" });
+  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço" });
+  const enviar = () => salvarReforco(r, { flashcards: fl.checked, questoes: q.value, acertos: a.value });
+  [fl, q, a].forEach((x) => x.addEventListener("change", enviar));
+  const novo = r.novo_percentual;
+  return h("div", { class: "card reforco" },
+    h("div", { class: "dia-topo", style: "margin:-16px -18px 12px;border-radius:14px 14px 0 0" }, r.materia + " · Dia " + r.dia,
+      h("span", { class: r.feito ? "ok" : "erro" }, r.feito ? "Reforço feito" : "Pendente · " + pct(r.percentual) + " no dia")),
+    h("ol", { class: "passos" },
+      h("li", {}, h("b", {}, "Refazer " + r.refazer + (r.refazer === 1 ? " questão errada" : " questões erradas")),
+        h("div", { class: "mut" }, "Use o mesmo caderno do Dia " + r.dia + " (aba Coordenadas), trocando o filtro Não resolvidas por Erradas.")),
+      h("li", {}, r.baralho
+        ? [h("b", {}, "Rever os flashcards no Anki"), h("div", { class: "mut" }, "Baralho: " + r.baralho),
+           h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos")]
+        : [h("b", {}, "Flashcards"), h("div", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria. Refaça só as questões.")]),
+      h("li", {}, h("b", {}, "Digite o resultado do reforço"),
+        h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a),
+          h("span", { class: "grande " + (novo === null ? "" : classePct(novo, 0.8)) }, novo === null ? "" : pct(novo))),
+        h("div", { class: "mut" }, "O reforço fecha quando o novo % chegar a 80% ou mais" + (r.baralho ? " e os flashcards estiverem revistos." : ".")))));
+}
+function blocoReforcos() {
+  const lista = perfil.reforcos || [];
+  if (!lista.length) return null;
+  const n = pendentes();
+  return h("div", {}, h("h2", {}, n ? "Reforço: " + n + (n === 1 ? " pendente" : " pendentes") : "Reforço: tudo feito"),
+    h("p", { class: "sub" }, "Matérias que fecharam o dia abaixo de 80%. Refazer as erradas e rever os flashcards."), lista.map(cartaoReforco));
 }
 
 /* ---------- Resumo ---------- */
@@ -120,6 +166,7 @@ function viewResumo() {
   const linhas = c.dias.map((d) => h("tr", {}, h("td", {}, "Dia " + d.dia), h("td", { class: "num" }, d.questoes), h("td", { class: "num" }, d.acertos),
     h("td", { class: "num " + classePct(d.percentual, c.meta) }, pct(d.percentual)), h("td", {}, barra(d.percentual)), h("td", { class: classePct(d.percentual, c.meta) }, d.resultado)));
   return h("div", {}, h("h1", {}, "Resumo"), h("p", { class: "sub" }, "O dia é medido pelo % de acertos. A linha na barra marca os 80%."),
+    blocoReforcos(),
     h("div", { class: "grade" },
       h("div", { class: "card" }, h("div", { class: "meta" }, "Acertos na semana"), h("div", { class: "grande " + classePct(s.percentual, c.meta) }, pct(s.percentual) || "sem dados")),
       h("div", { class: "card" }, h("div", { class: "meta" }, "Questões feitas"), h("div", { class: "grande" }, s.questoes)),
@@ -255,16 +302,24 @@ function tutIniciar() {
 }
 
 /* ---------- Navegação ---------- */
-async function rotear() {
+function abaAtiva() {
   const [aba, arg] = (location.hash.slice(1) || "coordenadas").split("/");
-  const ativa = MENU.some((m) => m[0] === aba) ? aba : "coordenadas";
-  $("#nav").replaceChildren(...MENU.map(([id, nome]) => h("a", { href: "#" + id, "aria-current": id === ativa ? "page" : null }, icone(id), nome)));
+  return [MENU.some((m) => m[0] === aba) ? aba : "coordenadas", arg];
+}
+function atualizarNav() {
+  const [ativa] = abaAtiva(), n = pendentes();
+  $("#nav").replaceChildren(...MENU.map(([id, nome]) => h("a", { href: "#" + id, "aria-current": id === ativa ? "page" : null }, icone(id), nome,
+    id === "resumo" && n ? h("span", { class: "badge", title: n + " reforço(s) pendente(s)" }, n) : null)));
+}
+async function rotear(manterRolagem) {
+  const [ativa, arg] = abaAtiva();
   try {
     perfil = await api("/api/perfil/" + perfilId);
+    atualizarNav();
     const v = ativa === "coordenadas" ? viewCoordenadas() : ativa === "diario" ? viewDiario() : ativa === "resumo" ? viewResumo() : await viewResumos(arg);
     main.replaceChildren(v);
     main.dataset.view = ativa;
-    window.scrollTo(0, 0);
+    if (manterRolagem !== true) window.scrollTo(0, 0);
   } catch (e) { main.replaceChildren(h("div", { class: "card" }, "Erro ao carregar: " + e.message)); }
 }
 function pintarPerfis() {

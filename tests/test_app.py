@@ -160,6 +160,42 @@ class Servidor(unittest.TestCase):
         self.assertEqual((st, corpo[:2]), (200, b"PK"))
         self.assertEqual(self.req("/baixar/nao-existe.pdf")[0], 404)
 
+    def test_reforco_materia_abaixo_de_80(self):
+        from coordenadas import calculo
+        diario = [{"dia": 1, "materia": "Trânsito (CTB)", "min_previstos": 10}, {"dia": 1, "materia": "Português", "min_previstos": 10},
+                  {"dia": 2, "materia": "Português", "min_previstos": 10}]
+        coord = [{"dia": 1, "materia": "Trânsito (CTB)", "caderno": "Caderno X"}]
+        bar = {"Trânsito (CTB)": "PRF::Trânsito"}
+        est = {"0": {"questoes": 20, "acertos": 12}, "1": {"questoes": 10, "acertos": 9}, "2": {"questoes": 10, "acertos": 8}}
+        r = calculo.reforcos(diario, coord, est, bar)
+        self.assertEqual([(x["dia"], x["materia"]) for x in r], [(1, "Trânsito (CTB)")])  # só quem ficou abaixo de 80%
+        self.assertEqual(r[0]["refazer"], 8)  # 8 erradas, menos que o teto de 10
+        self.assertEqual(r[0]["baralho"], "PRF::Trânsito")
+        self.assertFalse(r[0]["feito"])
+        est["0"] = {"questoes": 30, "acertos": 10}
+        self.assertEqual(calculo.reforcos(diario, coord, est, bar)[0]["refazer"], 10)  # teto de 10
+        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": True, "questoes": 10, "acertos": 8}}
+        self.assertTrue(calculo.reforcos(diario, coord, est, bar)[0]["feito"])
+        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": False, "questoes": 10, "acertos": 9}}
+        self.assertFalse(calculo.reforcos(diario, coord, est, bar)[0]["feito"])  # falta rever os flashcards
+        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": True, "questoes": 10, "acertos": 7}}
+        self.assertFalse(calculo.reforcos(diario, coord, est, bar)[0]["feito"])  # novo % ainda abaixo de 80%
+
+    def test_reforco_servidor(self):
+        self.req("/api/perfil/ingles/diario/0", "PUT", {"questoes": 20, "acertos": 10})
+        st, corpo, _ = self.req("/api/perfil/ingles")
+        r = json.loads(corpo)["reforcos"]
+        self.assertEqual(len(r), 1)
+        self.assertEqual(r[0]["materia"], "Trânsito (CTB)")
+        self.assertTrue(r[0]["baralho"].startswith("PRF::"))
+        st, corpo, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": True, "questoes": 10, "acertos": 9})
+        self.assertEqual(st, 200)
+        self.assertTrue(json.loads(corpo)["reforcos"][0]["feito"])
+        for ruim in ({"dia": 1, "materia": "Inventada", "flashcards": True},
+                     {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": "sim"},
+                     {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": True, "questoes": 5, "acertos": 9}):
+            self.assertEqual(self.req("/api/perfil/ingles/reforco", "PUT", ruim)[0], 400)
+
     def test_instalavel(self):
         m = json.loads(self.req("/manifesto.webmanifest")[1])
         self.assertEqual(m["display"], "standalone")

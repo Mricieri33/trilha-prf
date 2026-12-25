@@ -63,3 +63,26 @@ def salvar_linha(pid: str, idx: int, total_linhas: int, corpo: dict) -> dict:
             json.dump(estado, f, ensure_ascii=False, indent=1)
         os.replace(tmp, arq)
     return estado[str(idx)]
+
+
+def salvar_reforco(pid: str, dia: int, materia: str, corpo: dict) -> dict:
+    """Guarda o andamento do reforço de uma matéria num dia (flashcards revistos e questões refeitas)."""
+    questoes = _inteiro(corpo.get("questoes"), "questões")
+    acertos = _inteiro(corpo.get("acertos"), "acertos")
+    if acertos is not None and questoes is None:
+        raise ValueError("informe as questões refeitas antes dos acertos")
+    if questoes is not None and acertos is not None and acertos > questoes:
+        raise ValueError("acertos não pode ser maior que as questões refeitas")
+    flash = corpo.get("flashcards")
+    if not isinstance(flash, bool):
+        raise ValueError("flashcards deve ser verdadeiro ou falso")
+    chave = f"{dia}|{materia}"
+    with _trava:
+        estado = ler(pid)
+        estado.setdefault("reforcos", {})[chave] = {"flashcards": flash, "questoes": questoes, "acertos": acertos}
+        arq = _arquivo(pid)
+        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(estado, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, arq)
+    return estado["reforcos"][chave]

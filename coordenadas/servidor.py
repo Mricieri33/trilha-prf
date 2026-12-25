@@ -30,6 +30,8 @@ def _perfil_completo(pid: str) -> dict:
     est = estado.ler(pid)
     p["estado"] = est
     p["calculo"] = calculo.resumo_dias(p["diario"], est)
+    baralhos = {r["materia"]: r["deck"] for r in dados.resumos().values() if r.get("deck")}
+    p["reforcos"] = calculo.reforcos(p["diario"], p["coordenadas"], est, baralhos)
     return p
 
 
@@ -115,7 +117,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._erro(403, "host não permitido")
         caminho = urlparse(self.path).path
         m = re.fullmatch(r"/api/perfil/([a-z0-9]+)/diario/(\d+)", caminho)
-        if not m:
+        mr = re.fullmatch(r"/api/perfil/([a-z0-9]+)/reforco", caminho)
+        if not m and not mr:
             return self._erro(404, "não encontrado")
         if "application/json" not in self.headers.get("Content-Type", ""):
             return self._erro(415, "use JSON")
@@ -126,9 +129,15 @@ class Handler(BaseHTTPRequestHandler):
             corpo = json.loads(self.rfile.read(tam) or b"{}")
             if not isinstance(corpo, dict):
                 raise ValueError("corpo inválido")
-            pid = m.group(1)
+            pid = (m or mr).group(1)
             p = dados.perfil(pid)
-            estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
+            if mr:
+                dia, materia = corpo.get("dia"), corpo.get("materia")
+                if not any(l["dia"] == dia and l["materia"] == materia for l in p["diario"]):
+                    raise ValueError("reforço inexistente")
+                estado.salvar_reforco(pid, dia, materia, corpo)
+            else:
+                estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
             return self._json(_perfil_completo(pid))
         except KeyError as e:
             return self._erro(404, str(e).strip("'\""))

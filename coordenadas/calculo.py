@@ -37,3 +37,44 @@ def resumo_dias(diario: list, estado: dict) -> dict:
     semana = {"questoes": q, "acertos": a, "percentual": p, "resultado": resultado(p),
               "min_previstos": sum(d["min_previstos"] for d in lista)}
     return {"dias": lista, "semana": semana, "meta": META}
+
+
+MAX_REFORCO = 10
+
+
+def chave_reforco(dia, materia) -> str:
+    return f"{dia}|{materia}"
+
+
+def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> list:
+    """Reforço por matéria e dia: aparece quando o % da matéria no dia fica abaixo de 80%.
+
+    baralhos: {matéria: nome do baralho no Anki}. Fecha quando os flashcards foram revistos
+    e as questões refeitas chegaram a 80% ou mais. O estado do reforço fica em estado["reforcos"].
+    """
+    grupos = {}
+    for idx, linha in enumerate(diario):
+        e = estado.get(str(idx), {})
+        if not e.get("questoes"):
+            continue
+        g = grupos.setdefault((linha["dia"], linha["materia"]), {"q": 0, "a": 0})
+        g["q"] += e["questoes"]
+        g["a"] += e.get("acertos") or 0
+    salvos = estado.get("reforcos", {})
+    lista = []
+    for (dia, materia), g in sorted(grupos.items()):
+        p = percentual(g["a"], g["q"])
+        if p is None or p >= META:
+            continue
+        coord = next((c for c in coordenadas if c["dia"] == dia and c["materia"] == materia), None)
+        sv = salvos.get(chave_reforco(dia, materia), {})
+        q, a = sv.get("questoes"), sv.get("acertos")
+        novo = percentual(a, q)
+        flash = bool(sv.get("flashcards"))
+        baralho = baralhos.get(materia)
+        feito = (flash or not baralho) and novo is not None and novo >= META
+        lista.append({"dia": dia, "materia": materia, "percentual": p, "questoes": g["q"], "acertos": g["a"],
+                      "refazer": min(MAX_REFORCO, g["q"] - g["a"]), "caderno": coord["caderno"] if coord else "",
+                      "baralho": baralho, "flashcards": flash, "novo_questoes": q, "novo_acertos": a,
+                      "novo_percentual": novo, "feito": feito})
+    return lista
