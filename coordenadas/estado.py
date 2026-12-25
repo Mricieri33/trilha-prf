@@ -53,10 +53,16 @@ def salvar_linha(pid: str, idx: int, total_linhas: int, corpo: dict) -> dict:
         raise ValueError("informe as questões feitas antes dos acertos")
     if questoes is not None and acertos is not None and acertos > questoes:
         raise ValueError("acertos não pode ser maior que as questões feitas")
+    agregados = _inteiro(corpo.get("agregados"), "agregados")
+    if agregados:
+        if not questoes:
+            raise ValueError("informe as questões feitas antes dos agregados")
+        if agregados > questoes - (acertos or 0):
+            raise ValueError("agregados não pode passar das questões que você errou")
     obs = str(corpo.get("obs") or "")[:2000]
     with _trava:
         estado = ler(pid)
-        estado[str(idx)] = {"questoes": questoes, "acertos": acertos, "obs": obs}
+        estado[str(idx)] = {"questoes": questoes, "acertos": acertos, "agregados": agregados, "obs": obs}
         arq = _arquivo(pid)
         fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
         with os.fdopen(fd, "w", encoding="utf-8") as f:

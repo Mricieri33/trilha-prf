@@ -84,7 +84,7 @@ class Estado(unittest.TestCase):
 
     def test_salva_e_le(self):
         estado.salvar_linha("espanhol", 2, 17, {"questoes": "20", "acertos": "17", "obs": "art. 1"})
-        self.assertEqual(estado.ler("espanhol")["2"], {"questoes": 20, "acertos": 17, "obs": "art. 1"})
+        self.assertEqual(estado.ler("espanhol")["2"], {"questoes": 20, "acertos": 17, "agregados": None, "obs": "art. 1"})
 
 
 class Exportacao(unittest.TestCase):
@@ -164,68 +164,75 @@ class Servidor(unittest.TestCase):
         from coordenadas import calculo
         diario = [{"dia": 1, "materia": "Trânsito (CTB)", "min_previstos": 10}, {"dia": 1, "materia": "Português", "min_previstos": 10},
                   {"dia": 2, "materia": "Português", "min_previstos": 10}]
-        coord = [{"dia": 1, "materia": "Trânsito (CTB)", "caderno": "Caderno X"}]
+        coord = [{"dia": 1, "materia": "Trânsito (CTB)", "caderno": "Caderno X", "pdf": "PDF 2"}]
         bar = {"Trânsito (CTB)": "PRF::Trânsito"}
         est = {"0": {"questoes": 20, "acertos": 12}, "1": {"questoes": 10, "acertos": 9}, "2": {"questoes": 10, "acertos": 8}}
         r = calculo.reforcos(diario, coord, est, bar)
         self.assertEqual([(x["dia"], x["materia"]) for x in r], [(1, "Trânsito (CTB)")])  # só quem ficou abaixo de 80%
-        self.assertEqual(r[0]["refazer"], 8)  # igual às erradas (20 questões, 12 acertos)
-        self.assertEqual(r[0]["restantes"], 8)
-        self.assertEqual(r[0]["baralho"], "PRF::Trânsito")
+        self.assertEqual((r[0]["refazer"], r[0]["restantes"], r[0]["bonus"]), (8, 8, 0))
+        self.assertEqual(r[0]["material"], "PDF 2")
         self.assertFalse(r[0]["feito"])
-        est["0"] = {"questoes": 30, "acertos": 10}
-        self.assertEqual(calculo.reforcos(diario, coord, est, bar)[0]["refazer"], 20)  # sem teto: igual ao número de erradas
-        est["0"] = {"questoes": 20, "acertos": 12}
-        est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": True, "questoes": 10, "acertos": 8}}
-        self.assertTrue(calculo.reforcos(diario, coord, est, bar)[0]["feito"])
-        est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": False, "questoes": 10, "acertos": 9}}
-        self.assertFalse(calculo.reforcos(diario, coord, est, bar)[0]["feito"])  # falta rever os flashcards
-        est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": True, "questoes": 3, "acertos": 1}}
+        est["0"]["agregados"] = 4  # 12 + 4 = 16/20 = 80%
+        est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": False, "questoes": 99, "acertos": 99}}
         r = calculo.reforcos(diario, coord, est, bar)[0]
-        self.assertFalse(r["feito"])  # o dia (12/20 + 1) ainda está abaixo de 80%
-        self.assertEqual(r["bonus"], 1)
-        self.assertEqual(r["faltam"], 3)  # 80% de 20 = 16; tem 12 + 1
-        self.assertNotIn("novo_percentual", r)  # o reforço não tem % próprio
+        self.assertEqual((r["bonus"], r["restantes"], r["faltam"]), (4, 4, 0))
+        self.assertFalse(r["feito"])  # faltam os flashcards
+        est["reforcos"]["1|Trânsito (CTB)"]["flashcards"] = True
+        self.assertTrue(calculo.reforcos(diario, coord, est, bar)[0]["feito"])
+        est["reforcos"]["1|Trânsito (CTB)"]["leitura"] = False
+        self.assertFalse(calculo.reforcos(diario, coord, est, bar)[0]["feito"])  # falta estudar o PDF
+        est["reforcos"]["1|Trânsito (CTB)"]["leitura"] = True
+        est["0"]["agregados"] = 1  # dia ainda abaixo de 80%
+        r = calculo.reforcos(diario, coord, est, bar)[0]
+        self.assertFalse(r["feito"])
+        self.assertEqual(r["faltam"], 3)
+        self.assertNotIn("novo_percentual", r)
 
-    def test_reforco_corrige_diario_e_resumo(self):
+    def test_agregados_corrigem_diario_e_resumo(self):
         from coordenadas import calculo
-        diario = [{"dia": 1, "materia": "A", "min_previstos": 10}, {"dia": 1, "materia": "A", "min_previstos": 10}, {"dia": 1, "materia": "B", "min_previstos": 10}]
-        est = {"0": {"questoes": 10, "acertos": 5}, "1": {"questoes": 10, "acertos": 9}, "2": {"questoes": 10, "acertos": 10},
-               "reforcos": {"1|A": {"leitura": True, "flashcards": True, "questoes": 6, "acertos": 5}}}
+        diario = [{"dia": 1, "materia": "A", "min_previstos": 10}, {"dia": 1, "materia": "B", "min_previstos": 10}]
+        est = {"0": {"questoes": 10, "acertos": 5, "agregados": 4}, "1": {"questoes": 10, "acertos": 10}}
         ef = calculo.efetivos(diario, est)
-        self.assertEqual(ef["0"], {"acertos": 10, "bonus": 5})  # as 5 erradas da linha 0 viraram acerto
-        self.assertEqual(ef["1"], {"acertos": 9, "bonus": 0})   # sem sobra para a linha 1
-        self.assertEqual(ef["2"]["bonus"], 0)                    # outra matéria não é afetada
-        est["reforcos"]["1|A"]["acertos"] = 6                    # 6 acertos: 5 na linha 0, 1 na linha 1
-        ef = calculo.efetivos(diario, est)
-        self.assertEqual((ef["0"]["bonus"], ef["1"]["bonus"]), (5, 1))
-        est["reforcos"]["1|A"]["acertos"] = 50                   # nunca passa das erradas
-        ef = calculo.efetivos(diario, est)
-        self.assertEqual(sum(v["bonus"] for v in ef.values()), 6)
+        self.assertEqual(ef["0"], {"acertos": 9, "bonus": 4})
+        self.assertEqual(ef["1"]["bonus"], 0)
+        est["0"]["agregados"] = 50  # nunca passa das erradas
+        self.assertEqual(calculo.efetivos(diario, est)["0"], {"acertos": 10, "bonus": 5})
         d1 = calculo.resumo_dias(diario, est)["dias"][0]
-        self.assertEqual((d1["questoes"], d1["acertos"]), (30, 30))
-        self.assertEqual(d1["percentual"], 1.0)
+        self.assertEqual((d1["questoes"], d1["acertos"], d1["percentual"]), (20, 20, 1.0))
+        # as caixas do reforço não mexem no Diário
+        est2 = {"0": {"questoes": 10, "acertos": 5}, "reforcos": {"1|A": {"leitura": True, "flashcards": True, "questoes": 5, "acertos": 5}}}
+        self.assertEqual(calculo.efetivos(diario, est2)["0"]["bonus"], 0)
+
+    def test_agregados_validacao(self):
+        estado.salvar_linha("espanhol", 0, 5, {"questoes": 10, "acertos": 6, "agregados": 4})
+        for ruim in ({"questoes": 10, "acertos": 6, "agregados": 5}, {"agregados": 1}):
+            with self.assertRaises(ValueError):
+                estado.salvar_linha("espanhol", 0, 5, ruim)
 
     def test_reforco_servidor(self):
-        self.req("/api/perfil/ingles/diario/0", "PUT", {"questoes": 20, "acertos": 10})
+        PUTL = lambda c: self.req("/api/perfil/ingles/diario/0", "PUT", c)
+        PUTL({"questoes": 20, "acertos": 10})
         st, corpo, _ = self.req("/api/perfil/ingles")
         r = json.loads(corpo)["reforcos"]
         self.assertEqual(len(r), 1)
         self.assertEqual(r[0]["materia"], "Trânsito (CTB)")
         self.assertTrue(r[0]["baralho"].startswith("PRF::"))
         PUT = lambda c: self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", **c})[0]
-        self.assertEqual(PUT({"leitura": False, "flashcards": False, "questoes": 10, "acertos": 9}), 400)  # primeiro ler o artigo
-        self.assertEqual(PUT({"leitura": True, "flashcards": True, "questoes": 4, "acertos": 2}), 400)    # flashcards só com o dia em 80%
-        self.assertEqual(PUT({"leitura": True, "flashcards": False, "questoes": 4, "acertos": 2}), 200)
-        st, corpo, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 10, "acertos": 9})
-        self.assertEqual(st, 200)
-        pf = json.loads(corpo)
+        # caixas do reforço livres: aceitam anotar sem ler antes e não mexem no Diário
+        self.assertEqual(PUT({"leitura": False, "flashcards": False, "questoes": 10, "acertos": 9}), 200)
+        pf = json.loads(self.req("/api/perfil/ingles")[1])
+        self.assertEqual(pf["reforcos"][0]["bonus"], 0)
+        self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 10)
+        # flashcards só com o dia a 80% (via Agregados do Diário)
+        self.assertEqual(PUT({"leitura": True, "flashcards": True}), 400)
+        self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 6})[0], 200)  # 16/20
+        self.assertEqual(PUT({"leitura": False, "flashcards": True}), 400)  # falta estudar o PDF
+        self.assertEqual(PUT({"leitura": True, "flashcards": True}), 200)
+        pf = json.loads(self.req("/api/perfil/ingles")[1])
         self.assertTrue(pf["reforcos"][0]["feito"])
-        self.assertEqual(pf["reforcos"][0]["bonus"], 9)  # 10 erradas, 9 refeitas certas
-        self.assertEqual(pf["efetivos"]["0"]["acertos"], 19)
-        self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 19)
-        st, _, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 11, "acertos": 9})
-        self.assertEqual(st, 400)  # só dá para refazer as que errou
+        self.assertEqual(pf["efetivos"]["0"]["acertos"], 16)
+        self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 16)
+        self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 11})[0], 400)  # mais que as erradas
         for ruim in ({"dia": 1, "materia": "Inventada", "leitura": True, "flashcards": True},
                      {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": "sim"},
                      {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 5, "acertos": 9}):

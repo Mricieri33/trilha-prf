@@ -15,26 +15,19 @@ def resultado(p):
 
 
 def efetivos(diario: list, estado: dict) -> dict:
-    """Acertos já corrigidos pelo reforço: quem refez as erradas e acertou passa a contar como acerto no Diário.
+    """Acertos do Diário já com os acertos agregados (vindos do reforço) que o aluno digitou em cada linha.
 
-    Os acertos do reforço (só podem vir de questões que estavam erradas) entram na matéria e no dia do reforço,
-    distribuídos pelas linhas até o limite das erradas de cada linha. Retorna {"<idx>": {"acertos", "bonus"}}.
+    O agregado só pode vir de questões que estavam erradas, então nunca passa de (questões - acertos) da linha.
+    Retorna {"<idx>": {"acertos", "bonus"}}.
     """
-    salvos = estado.get("reforcos", {})
-    grupos = {}
-    for idx, linha in enumerate(diario):
-        e = estado.get(str(idx), {})
-        if e.get("questoes"):
-            grupos.setdefault((linha["dia"], linha.get("materia", "")), []).append(idx)
     saida = {}
-    for (dia, materia), idxs in grupos.items():
-        sobra = (salvos.get(f"{dia}|{materia}", {}).get("acertos") or 0)
-        for idx in idxs:
-            e = estado[str(idx)]
-            erradas = e["questoes"] - (e.get("acertos") or 0)
-            ganho = max(0, min(sobra, erradas))
-            sobra -= ganho
-            saida[str(idx)] = {"acertos": (e.get("acertos") or 0) + ganho, "bonus": ganho}
+    for idx, _ in enumerate(diario):
+        e = estado.get(str(idx), {})
+        if not e.get("questoes"):
+            continue
+        base = e.get("acertos") or 0
+        ganho = max(0, min(e.get("agregados") or 0, e["questoes"] - base))
+        saida[str(idx)] = {"acertos": base + ganho, "bonus": ganho}
     return saida
 
 
@@ -71,17 +64,19 @@ def chave_reforco(dia, materia) -> str:
 def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> list:
     """Reforço por matéria e dia: aparece quando o % da matéria no dia fica abaixo de 80%.
 
-    baralhos: {matéria: nome do baralho no Anki}. Fecha quando os flashcards foram revistos
-    e as questões refeitas chegaram a 80% ou mais. O estado do reforço fica em estado["reforcos"].
+    baralhos: {matéria: nome do baralho no Anki}. As caixas de questões/acertos do reforço são só anotação:
+    quem muda o Diário é a coluna "Agregados". Fecha com o PDF estudado, o dia a 80% ou mais e os flashcards revistos.
     """
     grupos = {}
+    ef = efetivos(diario, estado)
     for idx, linha in enumerate(diario):
         e = estado.get(str(idx), {})
         if not e.get("questoes"):
             continue
-        g = grupos.setdefault((linha["dia"], linha["materia"]), {"q": 0, "a": 0})
+        g = grupos.setdefault((linha["dia"], linha["materia"]), {"q": 0, "a": 0, "b": 0})
         g["q"] += e["questoes"]
         g["a"] += e.get("acertos") or 0
+        g["b"] += ef[str(idx)]["bonus"]
     salvos = estado.get("reforcos", {})
     lista = []
     for (dia, materia), g in sorted(grupos.items()):
@@ -94,10 +89,10 @@ def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> l
         flash = bool(sv.get("flashcards"))
         leitura = bool(sv.get("leitura"))
         baralho = baralhos.get(materia)
-        bonus = max(0, min(a or 0, g["q"] - g["a"]))
+        bonus = g["b"]
         depois = percentual(g["a"] + bonus, g["q"])
         # O reforço não tem % próprio: os acertos entram na matéria do dia e ele fecha quando o dia chega a 80%.
-        feito = leitura and (flash or not baralho) and bool(q) and depois >= META
+        feito = leitura and (flash or not baralho) and depois >= META
         faltam = max(0, -(-int(META * 100) * g["q"] // 100) - (g["a"] + bonus))
         lista.append({"dia": dia, "materia": materia, "percentual": p, "questoes": g["q"], "acertos": g["a"],
                       "erradas": g["q"] - g["a"], "refazer": g["q"] - g["a"], "caderno": coord.get("caderno", "") if coord else "",

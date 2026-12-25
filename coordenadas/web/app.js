@@ -86,40 +86,39 @@ function pintar(i) {
   if (!td) return;
   const p = calcLinha(i);
   td.textContent = pct(p); td.className = "num " + classePct(p, perfil.calculo.meta);
-  const b = ((perfil.efetivos || {})[String(i)] || {}).bonus || 0, tag = document.querySelector(`[data-b="${i}"]`);
-  if (tag) tag.textContent = b ? "+" + b + " do reforço" : "";
 }
 function bannerReforco() {
   const pend = pendentes();
-  return pend ? h("div", { class: "card aviso-reforco" }, h("b", {}, pend + (pend === 1 ? " reforço pendente. " : " reforços pendentes. ")), "Matéria abaixo de 80%: ", h("a", { href: "#resumo" }, "ver o reforço no Resumo")) : null;
+  return pend ? h("div", { class: "card aviso-reforco" }, h("b", {}, pend + (pend === 1 ? " reforço pendente. " : " reforços pendentes. ")), h("a", { href: "#resumo" }, "Ver os passos no Resumo")) : null;
 }
 function atualizarBannerReforco() { const b = $("#banner-reforco"); if (b) b.replaceChildren(...[bannerReforco()].filter(Boolean)); }
 function viewDiario() {
   const linhas = []; let ultimo = null;
   perfil.diario.forEach((l, i) => {
-    if (l.dia !== ultimo) { ultimo = l.dia; linhas.push(h("tr", { class: "grupo" }, h("td", { colspan: 5 }, "Dia " + l.dia + " · " + l.data.split("-").reverse().join("/")))); }
+    if (l.dia !== ultimo) { ultimo = l.dia; linhas.push(h("tr", { class: "grupo" }, h("td", { colspan: 6 }, "Dia " + l.dia + " · " + l.data.split("-").reverse().join("/")))); }
     const e = perfil.estado[String(i)] || {};
     const q = h("input", { type: "number", min: 0, max: 1000, value: e.questoes ?? "", "aria-label": "Questões feitas" });
     const a = h("input", { type: "number", min: 0, max: 1000, value: e.acertos ?? "", "aria-label": "Acertos" });
+    const g = h("input", { type: "number", min: 0, max: 1000, value: e.agregados ?? "", "aria-label": "Acertos agregados do reforço" });
     const salvar = async () => {
       try {
         perfil = await api(`/api/perfil/${perfilId}/diario/${i}`, { method: "PUT", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ questoes: q.value, acertos: a.value, obs: (perfil.estado[String(i)] || {}).obs ?? "" }) });
+          body: JSON.stringify({ questoes: q.value, acertos: a.value, agregados: g.value, obs: (perfil.estado[String(i)] || {}).obs ?? "" }) });
         pintar(i); atualizarNav(); atualizarBannerReforco(); aviso("Salvo.", true);
       } catch (err) {
         const s = perfil.estado[String(i)] || {};
-        q.value = s.questoes ?? ""; a.value = s.acertos ?? "";
+        q.value = s.questoes ?? ""; a.value = s.acertos ?? ""; g.value = s.agregados ?? "";
         aviso(err.message);
       }
     };
-    [q, a].forEach((x) => x.addEventListener("change", salvar));
+    [q, a, g].forEach((x) => x.addEventListener("change", salvar));
     setTimeout(() => pintar(i));
     linhas.push(h("tr", {}, h("td", {}, h("b", {}, l.materia), h("div", { class: "mut" }, l.atividade)), h("td", { class: "num" }, l.min_previstos),
-      h("td", { class: "num" }, q), h("td", { class: "num" }, a, h("div", { class: "mut bonus", "data-b": i })), h("td", { "data-p": i, class: "num" })));
+      h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { class: "num" }, g), h("td", { "data-p": i, class: "num" })));
   });
-  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Salva sozinho. Verde = 80% ou mais."),
+  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Em Agregados, some os acertos do reforço (só das que errou). Salva sozinho. Verde = 80% ou mais."),
     h("div", { id: "banner-reforco" }, bannerReforco()),
-    tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "%"], linhas, [1, 2, 3, 4]));
+    tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "Agregados", "%"], linhas, [1, 2, 3, 4, 5]));
 }
 
 /* ---------- Reforço (matéria abaixo de 80%) ---------- */
@@ -134,12 +133,11 @@ async function salvarReforco(r, campos) {
 }
 function cartaoReforco(r) {
   // Ordem: 1) ler o artigo no PDF, 2) refazer as erradas até o dia chegar a 80%, 3) rever os flashcards.
-  const travaQ = !r.leitura;
   const travaF = !(r.percentual_depois >= 0.8);
   const lt = h("input", { type: "checkbox", id: `lt-${r.dia}-${r.materia}`, checked: r.leitura ? true : null });
   const fl = h("input", { type: "checkbox", id: `fl-${r.dia}-${r.materia}`, checked: r.flashcards ? true : null, disabled: travaF && !r.flashcards ? true : null });
-  const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas", disabled: travaQ ? true : null });
-  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço", disabled: travaQ ? true : null });
+  const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas" });
+  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço" });
   const enviar = () => salvarReforco(r, { leitura: lt.checked, flashcards: fl.checked, questoes: q.value, acertos: a.value });
   [lt, fl, q, a].forEach((x) => x.addEventListener("change", enviar));
   const semPdf = /^sem pdf/i.test(r.material || "");
@@ -147,7 +145,7 @@ function cartaoReforco(r) {
   passos.push(h("li", {}, h("b", {}, semPdf ? "Primeiro, rever suas anotações do vídeo" : "Primeiro, estudar o PDF da aula"),
     h("div", { class: "mut" }, r.material || "Releia o trecho da aula deste dia."),
     h("label", { class: "marca-feito", for: lt.id }, lt, semPdf ? " Anotações revistas" : " PDF estudado")));
-  passos.push(h("li", { class: travaQ ? "travado" : "" }, h("b", {}, "Refaça somente as que errou"),
+  passos.push(h("li", {}, h("b", {}, "Refaça somente as que errou"),
     h("div", { class: "mut" }, r.bonus
       ? "Você errou " + r.erradas + " no Dia " + r.dia + ". Ainda erradas: " + r.restantes + "."
       : "Você errou " + r.erradas + (r.erradas === 1 ? " questão" : " questões") + " no Dia " + r.dia + "."),
@@ -159,10 +157,9 @@ function cartaoReforco(r) {
       h("li", {}, "Clique em Filtrar questões. O topo mostra quantas foram encontradas.")),
     h("div", { class: "mut" }, "O Gran lista todas as que você já errou nesse assunto. Refaça as do dia e confira com o número acima."),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
-    h("div", { class: "mut" }, "Os acertos entram na matéria do dia no Diário. Libera os flashcards quando o dia chegar a 80%."),
-    travaQ ? h("div", { class: "mut" }, "Libera depois de marcar o primeiro passo.") : null,
+    h("div", { class: "mut" }, "Estas caixas são só para você anotar. Para somar no dia, digite os acertos na coluna Agregados do ", h("a", { href: "#diario" }, "Diário"), ". Os flashcards liberam quando o dia chegar a 80%."),
     r.bonus ? h("div", { class: r.faltam === 0 ? "ok" : "aviso", style: "margin-top:6px" },
-      "Somado no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
+      "Agregado no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
   if (r.baralho) passos.push(h("li", { class: travaF && !r.flashcards ? "travado" : "" }, h("b", {}, "Por fim, rever os flashcards no Anki"),
     h("div", { class: "mut" }, "Baralho: " + r.baralho),
     h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos"),
@@ -170,7 +167,7 @@ function cartaoReforco(r) {
   else passos.push(h("li", {}, h("span", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria.")));
   return h("div", { class: "card reforco" },
     h("div", { class: "dia-topo", style: "margin:-16px -18px 12px;border-radius:14px 14px 0 0" }, r.materia + " · Dia " + r.dia,
-      h("span", { class: r.feito ? "ok" : "erro" }, r.feito ? "Reforço feito" : "Pendente · " + pct(r.percentual) + " no dia")),
+      h("span", { class: r.feito ? "ok" : "erro" }, r.feito ? "Reforço feito" : "Pendente · " + pct(r.percentual_depois) + " no dia" + (r.bonus ? " (era " + pct(r.percentual) + ")" : ""))),
     h("ol", { class: "passos" }, passos));
 }
 function blocoReforcos() {
