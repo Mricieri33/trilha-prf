@@ -106,3 +106,6 @@ code{display:block;background:var(--campo);border:1px solid var(--borda);border-
 .tut-item:first-of-type{border-top:0}
 .tut-item .botao{flex:none}
 @media (max-width:640px){.tut-item{flex-direction:column}}
+.pastas{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn-pasta{display:inline-flex;align-items:center;gap:6px}
+.ico-pasta{display:inline-flex}

@@ -138,6 +138,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._erro(403, "host não permitido")
         caminho = urlparse(self.path).path
         try:
+            if caminho == "/api/arquivos/abrir":
+                if CONFIG["rede"]:
+                    return self._erro(400, "no modo rede, abra a pasta pelo caminho mostrado na tela")
+                n = int(self.headers.get("Content-Length") or 0)
+                qual = (json.loads(self.rfile.read(min(n, 1024)) or b"{}") or {}).get("pasta", "raiz")
+                return self._json({"pasta": str(arquivos.abrir(qual))})
             if caminho == "/api/arquivos":
                 arquivos.atualizar_todos()
                 return self._json(_info_arquivos())
@@ -155,7 +161,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as e:
             return self._erro(400, str(e))
         except OSError as e:
-            return self._erro(500, f"não consegui gravar o backup: {e.strerror or e}")
+            return self._erro(500, f"não consegui concluir: {e.strerror or e}")
         return self._erro(404, "não encontrado")
 
     def do_PUT(self):

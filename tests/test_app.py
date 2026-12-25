@@ -197,10 +197,30 @@ class Arquivos(unittest.TestCase):
         self.assertIn(("Trânsito CTB", "CTB arts. 1 a 4 e Anexo I - Resumo.pdf"), nomes)
         self.assertIn(("Trânsito CTB", "CTB arts. 1 a 4 e Anexo I - Flashcards.apkg"), nomes)
         raiz = arquivos.pasta_arquivos()
-        pdf = raiz / "Trânsito CTB" / "CTB arts. 1 a 4 e Anexo I - Resumo.pdf"
+        pdf = raiz / "PDFs" / "Trânsito CTB" / "CTB arts. 1 a 4 e Anexo I - Resumo.pdf"
         self.assertTrue(pdf.read_bytes().startswith(b"%PDF"))
-        self.assertTrue((raiz / "Trânsito CTB" / "CTB arts. 1 a 4 e Anexo I - Flashcards.apkg").read_bytes().startswith(b"PK"))
+        self.assertTrue((raiz / "FLASHCARDS" / "Trânsito CTB" / "CTB arts. 1 a 4 e Anexo I - Flashcards.apkg").read_bytes().startswith(b"PK"))
+
+    def test_migra_layout_antigo_sem_perder_arquivos(self):
+        raiz = arquivos.pasta_arquivos()
+        velho = raiz / "Matéria Antiga"
+        velho.mkdir(parents=True, exist_ok=True)
+        (velho / "Tema - Resumo.pdf").write_bytes(b"%PDF-velho")
+        (velho / "Tema - Flashcards.apkg").write_bytes(b"PKvelho")
+        arquivos.atualizar_todos()
+        self.assertFalse(velho.exists())
+        self.assertEqual((raiz / "PDFs" / "Matéria Antiga" / "Tema - Resumo.pdf").read_bytes(), b"%PDF-velho")
+        self.assertEqual((raiz / "FLASHCARDS" / "Matéria Antiga" / "Tema - Flashcards.apkg").read_bytes(), b"PKvelho")
         self.assertFalse([p for p in raiz.rglob(".tmp-*")])
+
+    def test_abrir_pasta_so_as_fixas(self):
+        from unittest import mock
+        with mock.patch("coordenadas.arquivos.subprocess.Popen") as pop:
+            p = arquivos.abrir("pdfs")
+            self.assertEqual(p.name, "PDFs")
+            self.assertTrue(pop.called)
+        with self.assertRaises(ValueError):
+            arquivos.abrir("../..")
 
     def test_nome_seguro(self):
         self.assertEqual(arquivos._nome('Art. 1º/2ª: "teste"?*'), "Art. 1 2 teste")
@@ -235,7 +255,8 @@ class Servidor(unittest.TestCase):
         self.assertTrue(info["pasta"].endswith("arquivos"))
         self.assertTrue(info["itens"])
         self.assertEqual(self.req("/baixar/ctb-art-1-4.pdf")[0], 200)
-        self.assertEqual(json.loads(self.req("/api/arquivos")[1])["itens"][0]["materia"], "Trânsito CTB")
+        self.assertEqual({i["materia"] for i in json.loads(self.req("/api/arquivos")[1])["itens"]} >= {"Trânsito CTB"}, True)
+        self.assertEqual(self.req("/api/arquivos/abrir", "POST", {"pasta": "../../etc"})[0], 400)
 
     def test_paginas_e_api(self):
         for c in ("/", "/app.js", "/estilo.css", "/icone.svg", "/favicon-32.png", "/icone-192.png", "/icone-512.png", "/manifesto.webmanifest", "/sw.js"):
