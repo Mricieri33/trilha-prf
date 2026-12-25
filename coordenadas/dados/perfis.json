@@ -1,0 +1,824 @@
+[
+ {
+  "id": "ingles",
+  "nome": "Inglês",
+  "concurso": "PRF - Polícia Rodoviária Federal",
+  "curso": {
+   "nome": "PRF - Polícia Rodoviária Federal - Policial Rodoviário Federal - com Opção de Inglês (Com Orientações para o TAF)",
+   "codigo": "206563",
+   "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-prf-policial-rodoviario-federal-preparacao-total-com-opcao-de-ingles-e-taf",
+   "base": "Pré-edital. Base e data da última atualização: a confirmar na página do curso.",
+   "observacao": "Não aparece em Meus cursos: abrir pelo link."
+  },
+  "outros_cursos": [
+   {
+    "nome": "2 em 1 - PF e PRF, com Opção de Inglês (Pré-edital)",
+    "codigo": "191813",
+    "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-2-em-1-pf-e-prf-preparacao-total-para-agente-de-policia-e-policial-rodoviario-federal-com-opcao-de-ingles",
+    "base": "Baseado nos editais da PF (2025 e 2021); atualizado em 06/2026"
+   }
+  ],
+  "aviso_edital": "Até 25/12/2026 não há edital novo da PRF publicado. Os cursos do Gran são pré-edital. Quando o edital sair, rever o curso e a lista de matérias.",
+  "coordenadas": [
+   {
+    "dia": 1,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 1: CTB - Apresentação (31:32) + Aula 2: Art. 1º ao 4º (31:06)",
+    "duracao": 63,
+    "pdf": "PDF 2: Disposições Preliminares e Sistema Nacional, arts. 1º ao 4º (páginas: confirmar no PDF, o viewer não mostrou numeração)",
+    "caderno": "Botão Caderno de questões da aula 2: Legislação de Trânsito e CTB > Capítulo I - Disposições Preliminares. Filtros: Certo e errado + Não resolvidas. Fazer 20",
+    "meta": 0.8,
+    "resumo": "ctb-art-1-4"
+   },
+   {
+    "dia": 1,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 1: Apresentação e Ortografia (31:42)",
+    "duracao": 32,
+    "pdf": "Sem PDF de ortografia na lista; usar só o vídeo",
+    "caderno": "Caderno de questões de Língua Portuguesa. Fazer 10 de ortografia",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 1,
+    "materia": "Redação",
+    "onde": "Redação Discursiva > Videoaulas",
+    "videos": "Aula 1: Modalidades de Texto (30:39) + Aula 11: Como é o Processo de Aplicação de Prova de Redação Pelo Cebraspe (19:12)",
+    "duracao": 50,
+    "pdf": "PDF de cada aula (ícone de documento na linha da aula) + tema 1 da tabela Redação abaixo",
+    "caderno": "Assistir as duas aulas e depois escrever 1 texto à mão (até 30 linhas) e me enviar a foto. Professora: Vânia Araújo",
+    "meta": "Enviar",
+    "resumo": null
+   },
+   {
+    "dia": 2,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 3: Art. 5º ao 9º (33:24) + Aula 4: Art. 10 ao 12 (33:47)",
+    "duracao": 67,
+    "pdf": "PDF 2: arts. 5º ao 12",
+    "caderno": "Botão Caderno de questões das aulas 3 e 4. Certo e errado + Não resolvidas. Fazer 20",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 2,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 2: Acentuação (35:37)",
+    "duracao": 36,
+    "pdf": "Sem PDF de acentuação na lista; usar só o vídeo",
+    "caderno": "Caderno da aula 2. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 2,
+    "materia": "Raciocínio Lógico",
+    "onde": "Raciocínio Lógico-Matemático > Videoaulas",
+    "videos": "Aula 1: Razão (33:26)",
+    "duracao": 33,
+    "pdf": "PDF da aula 1 (trecho: confirmar)",
+    "caderno": "Caderno da aula 1. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 3,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 5: Art. 13 ao 19 (36:05) + Aula 6: Art. 20 (34:56)",
+    "duracao": 71,
+    "pdf": "PDF 2: arts. 13 ao 20",
+    "caderno": "Caderno das aulas 5 e 6. Fazer 20",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 3,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 3: Acentuação - Exercícios (51:36)",
+    "duracao": 52,
+    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "caderno": "Caderno da aula 3. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 3,
+    "materia": "Redação",
+    "onde": "Redação Discursiva > Videoaulas",
+    "videos": "Aula 2: Texto Dissertativo Expositivo, Estrutura e Características (32:43) + Aula 3: Texto Dissertativo Expositivo, Como Elaborar (28:49)",
+    "duracao": 62,
+    "pdf": "PDFs das aulas 2 e 3 (ícone de documento na linha da aula) + tema 2 da tabela Redação abaixo",
+    "caderno": "Aplicar a estrutura expositiva em 1 texto à mão e enviar a foto",
+    "meta": "Enviar",
+    "resumo": null
+   },
+   {
+    "dia": 4,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 7: Art. 21 e 22 (31:36) + Aula 8: Art. 23 ao 25-A (32:52)",
+    "duracao": 64,
+    "pdf": "PDF 2: arts. 21 ao 25-A",
+    "caderno": "Caderno das aulas 7 e 8. Fazer 20",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 4,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 4: Hífen (32:46)",
+    "duracao": 33,
+    "pdf": "Sem PDF de hífen na lista; usar só o vídeo",
+    "caderno": "Caderno da aula 4. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 5: Hífen - Exercícios (27:13)",
+    "duracao": 27,
+    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "caderno": "Caderno da aula 5. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Raciocínio Lógico",
+    "onde": "Raciocínio Lógico-Matemático > Videoaulas",
+    "videos": "Aula 2: Proporção (46:06)",
+    "duracao": 46,
+    "pdf": "PDF da aula 2 (trecho: confirmar)",
+    "caderno": "Caderno da aula 2. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > PDF 2",
+    "videos": "Sem vídeo novo",
+    "duracao": 30,
+    "pdf": "Releitura do PDF 2 inteiro (arts. 1º ao 25-A)",
+    "caderno": "Questões de revisão: refazer as erradas da semana + 10 novas dos cadernos 2 a 8",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Redação",
+    "onde": "Redação Discursiva > Videoaulas",
+    "videos": "Aula 4: Texto Dissertativo Argumentativo, Estrutura e Características (30:47) + Aula 5: Texto Dissertativo Argumentativo, Como Elaborar (31:10)",
+    "duracao": 62,
+    "pdf": "PDFs das aulas 4 e 5 (ícone de documento na linha da aula) + tema 3 da tabela Redação abaixo",
+    "caderno": "Aplicar a estrutura argumentativa em 1 texto à mão e enviar a foto. Semana 2: aulas 6 a 10 e a aula 12 (Considerações Finais e Sugestões de Temas, 29:02)",
+    "meta": "Enviar",
+    "resumo": null
+   },
+   {
+    "dia": 6,
+    "materia": "Revisão",
+    "onde": "Aba Diário deste app",
+    "videos": "Sem vídeo",
+    "duracao": 60,
+    "pdf": "Material dos erros anotados na semana",
+    "caderno": "Refazer só as questões erradas",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 6,
+    "materia": "Inglês",
+    "onde": "Língua estrangeira - Inglês > Videoaulas",
+    "videos": "Aula 1: Compreensão e Interpretação de Texto, Reescritura (24:52) + Aula 2: Prova Cebraspe, Certo ou Errado (40:06). Semana 2: aula 3 Certo ou Errado II (37:22), 4 III (36:19), 5 IV (24:25), 6 V (34:05), 7 VI (39:30), 8 Múltipla Escolha (31:47), 9 II (28:39), 10 III (34:33), 11 IV (44:56), 12 V (46:10). Professor: Alexandre Hartmann",
+    "duracao": 65,
+    "pdf": "PDF da aula (aba PDF no player da aula)",
+    "caderno": "Botão Caderno de questões de Inglês (na disciplina e dentro da aula). Certo e errado + Não resolvidas. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   }
+  ],
+  "diario": [
+   {
+    "dia": 1,
+    "data": "2026-12-24",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 1 e 2 (Apresentação; Art. 1º ao 4º) + PDF 2, arts. 1º ao 4º",
+    "min_previstos": 75
+   },
+   {
+    "dia": 1,
+    "data": "2026-12-24",
+    "materia": "Português",
+    "atividade": "Vídeo 1 (Apresentação e Ortografia)",
+    "min_previstos": 32
+   },
+   {
+    "dia": 1,
+    "data": "2026-12-24",
+    "materia": "Redação",
+    "atividade": "Redação: Aulas 1 e 11 (Modalidades de Texto; Processo de Aplicação da Prova pelo Cebraspe) + 1 texto à mão; enviar foto",
+    "min_previstos": 70
+   },
+   {
+    "dia": 2,
+    "data": "2026-12-25",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 3 e 4 (Art. 5º ao 9º; Art. 10 ao 12) + PDF 2, arts. 5º ao 12",
+    "min_previstos": 80
+   },
+   {
+    "dia": 2,
+    "data": "2026-12-25",
+    "materia": "Português",
+    "atividade": "Vídeo 2 (Ortografia - Acentuação)",
+    "min_previstos": 36
+   },
+   {
+    "dia": 2,
+    "data": "2026-12-25",
+    "materia": "Raciocínio Lógico",
+    "atividade": "Vídeo 1 (Razão)",
+    "min_previstos": 33
+   },
+   {
+    "dia": 3,
+    "data": "2026-12-26",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 5 e 6 (Art. 13 ao 19; Art. 20) + PDF 2, arts. 13 ao 20",
+    "min_previstos": 85
+   },
+   {
+    "dia": 3,
+    "data": "2026-12-26",
+    "materia": "Português",
+    "atividade": "Vídeo 3 (Acentuação - Exercícios)",
+    "min_previstos": 52
+   },
+   {
+    "dia": 3,
+    "data": "2026-12-26",
+    "materia": "Redação",
+    "atividade": "Redação: Aulas 2 e 3 (Dissertativo Expositivo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "min_previstos": 82
+   },
+   {
+    "dia": 4,
+    "data": "2026-12-27",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 7 e 8 (Art. 21 e 22; Art. 23 ao 25-A) + PDF 2, arts. 21 ao 25-A",
+    "min_previstos": 80
+   },
+   {
+    "dia": 4,
+    "data": "2026-12-27",
+    "materia": "Português",
+    "atividade": "Vídeo 4 (Ortografia - Hífen)",
+    "min_previstos": 33
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Português",
+    "atividade": "Vídeo 5 (Hífen - Exercícios)",
+    "min_previstos": 27
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Raciocínio Lógico",
+    "atividade": "Vídeo 2 (Proporção)",
+    "min_previstos": 46
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Releitura do PDF 2 + questões de revisão",
+    "min_previstos": 30
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Redação",
+    "atividade": "Redação: Aulas 4 e 5 (Dissertativo Argumentativo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "min_previstos": 82
+   },
+   {
+    "dia": 6,
+    "data": "2026-12-29",
+    "materia": "Revisão",
+    "atividade": "Refazer os erros da semana (todas as matérias)",
+    "min_previstos": 60
+   },
+   {
+    "dia": 6,
+    "data": "2026-12-29",
+    "materia": "Inglês",
+    "atividade": "Inglês: Aulas 1 e 2 (Reescritura; Prova Cebraspe Certo ou Errado), curso PRF Inglês + 10 questões",
+    "min_previstos": 87
+   }
+  ],
+  "temas_redacao": [
+   [
+    "Dia 1",
+    "Cebraspe, PRF 2018",
+    "O combate às infrações de trânsito nas rodovias federais brasileiras",
+    "Medidas da PRF no combate às infrações; atitudes individuais para diminuir as infrações (conferir os demais aspectos no caderno oficial da prova)",
+    "Cobrado pela banca, no cargo"
+   ],
+   [
+    "Dia 3",
+    "Cebraspe, PRF 2021",
+    "A inovação legislativa como instrumento para a redução dos acidentes de transporte terrestre (ATT)",
+    "Impacto da Lei Seca nos ATTs e causas desse impacto; ações para reduzir os ATTs",
+    "Cobrado pela banca, no cargo"
+   ],
+   [
+    "Dia 5",
+    "Cebraspe, PF 2019",
+    "Eficiência policial e direitos do cidadão",
+    "Conferir os aspectos no caderno oficial da prova",
+    "Cobrado pela banca, em carreira policial"
+   ],
+   [
+    "Semana 2",
+    "Cebraspe, PF 2018",
+    "O papel da Polícia Federal no aprimoramento da democracia brasileira",
+    "Conferir os aspectos no caderno oficial da prova",
+    "Cobrado pela banca, em carreira policial"
+   ],
+   [
+    "Semana 2",
+    "Cebraspe, Depen 2015",
+    "Segurança pública: dever do Estado, direito e responsabilidade de todos",
+    "Ligar ao art. 144 da Constituição (ter o caput de cor)",
+    "Cobrado pela banca, em carreira policial"
+   ],
+   [
+    "Semana 3",
+    "Sites de preparação, 2026",
+    "Mobilidade, transportes e segurança viária",
+    "Causas dos acidentes, fiscalização, educação no trânsito, tecnologia",
+    "Provável, não confirmado (liga direto com a PRF)"
+   ],
+   [
+    "Semana 3",
+    "Sites de preparação, 2026",
+    "Inteligência artificial e impactos na sociedade",
+    "Vigilância e segurança pública, privacidade, empregos, regulação",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 4",
+    "Sites de preparação, 2026",
+    "Desinformação e uso responsável da tecnologia",
+    "Redes sociais, crimes digitais, educação digital, responsabilidade das plataformas",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 4",
+    "Sites de preparação, 2026",
+    "Segurança pública: violência e prevenção criminal",
+    "Papel da polícia, prevenção, políticas públicas, direitos fundamentais",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 5",
+    "Sites de preparação, 2026",
+    "Corrupção, ética pública e fortalecimento institucional",
+    "Controle, transparência, integridade na atividade policial",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 5",
+    "Sites de preparação, 2026",
+    "Mudanças climáticas, meio ambiente e COP30",
+    "Impactos sociais, desastres naturais, responsabilidade do Estado e da sociedade",
+    "Provável, não confirmado"
+   ]
+  ],
+  "obs_redacao": "Observação: a PRF teve prova discursiva em 2018 e 2021 (texto dissertativo, até 30 linhas, com 2 a 3 aspectos pedidos pela banca). O próximo edital ainda não saiu: confirme se haverá discursiva. Os temas marcados como prováveis vêm de sites de preparação, não são previsão da banca."
+ },
+ {
+  "id": "espanhol",
+  "nome": "Espanhol",
+  "concurso": "PRF - Polícia Rodoviária Federal",
+  "curso": {
+   "nome": "PRF - Polícia Rodoviária Federal - Policial Rodoviário Federal - com Opção de Espanhol (Com Orientações para o TAF) (Pré-edital)",
+   "codigo": "195694",
+   "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-prf-policial-rodoviario-federal-preparacao-total-com-opcao-de-espanhol-e-taf",
+   "base": "Baseado no Edital PRF nº 1, de 18/01/2021 (com adaptações). Data da última atualização: a confirmar.",
+   "observacao": "Não aparece em Meus cursos: abrir pelo link."
+  },
+  "outros_cursos": [
+   {
+    "nome": "PRF com Opção de Espanhol (Pré-edital)",
+    "codigo": "194522",
+    "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-prf-policial-rodoviario-federal-preparacao-total-com-opcao-de-espanhol",
+    "base": "Atualizado em 06/2026"
+   }
+  ],
+  "aviso_edital": "Até 25/12/2026 não há edital novo da PRF publicado. Os cursos do Gran são pré-edital. Quando o edital sair, rever o curso e a lista de matérias.",
+  "coordenadas": [
+   {
+    "dia": 1,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 1: CTB - Apresentação (31:32) + Aula 2: Art. 1º ao 4º (31:06)",
+    "duracao": 63,
+    "pdf": "PDF 2: Disposições Preliminares e Sistema Nacional, arts. 1º ao 4º (páginas: confirmar no PDF, o viewer não mostrou numeração)",
+    "caderno": "Botão Caderno de questões da aula 2: Legislação de Trânsito e CTB > Capítulo I - Disposições Preliminares. Filtros: Certo e errado + Não resolvidas. Fazer 20",
+    "meta": 0.8,
+    "resumo": "ctb-art-1-4"
+   },
+   {
+    "dia": 1,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 1: Apresentação e Ortografia (31:42)",
+    "duracao": 32,
+    "pdf": "Sem PDF de ortografia na lista; usar só o vídeo",
+    "caderno": "Caderno de questões de Língua Portuguesa. Fazer 10 de ortografia",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 1,
+    "materia": "Redação",
+    "onde": "Redação Discursiva > Videoaulas",
+    "videos": "Aula 1: Modalidades de Texto (30:39) + Aula 11: Como é o Processo de Aplicação de Prova de Redação Pelo Cebraspe (19:12)",
+    "duracao": 50,
+    "pdf": "PDF de cada aula (ícone de documento na linha da aula) + tema 1 da tabela Redação abaixo",
+    "caderno": "Assistir as duas aulas e depois escrever 1 texto à mão (até 30 linhas) e me enviar a foto. Professora: Vânia Araújo",
+    "meta": "Enviar",
+    "resumo": null
+   },
+   {
+    "dia": 2,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 3: Art. 5º ao 9º (33:24) + Aula 4: Art. 10 ao 12 (33:47)",
+    "duracao": 67,
+    "pdf": "PDF 2: arts. 5º ao 12",
+    "caderno": "Botão Caderno de questões das aulas 3 e 4. Certo e errado + Não resolvidas. Fazer 20",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 2,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 2: Acentuação (35:37)",
+    "duracao": 36,
+    "pdf": "Sem PDF de acentuação na lista; usar só o vídeo",
+    "caderno": "Caderno da aula 2. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 2,
+    "materia": "Raciocínio Lógico",
+    "onde": "Raciocínio Lógico-Matemático > Videoaulas",
+    "videos": "Aula 1: Razão (33:26)",
+    "duracao": 33,
+    "pdf": "PDF da aula 1 (trecho: confirmar)",
+    "caderno": "Caderno da aula 1. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 3,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 5: Art. 13 ao 19 (36:05) + Aula 6: Art. 20 (34:56)",
+    "duracao": 71,
+    "pdf": "PDF 2: arts. 13 ao 20",
+    "caderno": "Caderno das aulas 5 e 6. Fazer 20",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 3,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 3: Acentuação - Exercícios (51:36)",
+    "duracao": 52,
+    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "caderno": "Caderno da aula 3. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 3,
+    "materia": "Redação",
+    "onde": "Redação Discursiva > Videoaulas",
+    "videos": "Aula 2: Texto Dissertativo Expositivo, Estrutura e Características (32:43) + Aula 3: Texto Dissertativo Expositivo, Como Elaborar (28:49)",
+    "duracao": 62,
+    "pdf": "PDFs das aulas 2 e 3 (ícone de documento na linha da aula) + tema 2 da tabela Redação abaixo",
+    "caderno": "Aplicar a estrutura expositiva em 1 texto à mão e enviar a foto",
+    "meta": "Enviar",
+    "resumo": null
+   },
+   {
+    "dia": 4,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > Videoaulas",
+    "videos": "Aula 7: Art. 21 e 22 (31:36) + Aula 8: Art. 23 ao 25-A (32:52)",
+    "duracao": 64,
+    "pdf": "PDF 2: arts. 21 ao 25-A",
+    "caderno": "Caderno das aulas 7 e 8. Fazer 20",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 4,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 4: Hífen (32:46)",
+    "duracao": 33,
+    "pdf": "Sem PDF de hífen na lista; usar só o vídeo",
+    "caderno": "Caderno da aula 4. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Português",
+    "onde": "Língua Portuguesa > Videoaulas",
+    "videos": "Aula 5: Hífen - Exercícios (27:13)",
+    "duracao": 27,
+    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "caderno": "Caderno da aula 5. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Raciocínio Lógico",
+    "onde": "Raciocínio Lógico-Matemático > Videoaulas",
+    "videos": "Aula 2: Proporção (46:06)",
+    "duracao": 46,
+    "pdf": "PDF da aula 2 (trecho: confirmar)",
+    "caderno": "Caderno da aula 2. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Trânsito (CTB)",
+    "onde": "Legislação de Trânsito > PDF 2",
+    "videos": "Sem vídeo novo",
+    "duracao": 30,
+    "pdf": "Releitura do PDF 2 inteiro (arts. 1º ao 25-A)",
+    "caderno": "Questões de revisão: refazer as erradas da semana + 10 novas dos cadernos 2 a 8",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 5,
+    "materia": "Redação",
+    "onde": "Redação Discursiva > Videoaulas",
+    "videos": "Aula 4: Texto Dissertativo Argumentativo, Estrutura e Características (30:47) + Aula 5: Texto Dissertativo Argumentativo, Como Elaborar (31:10)",
+    "duracao": 62,
+    "pdf": "PDFs das aulas 4 e 5 (ícone de documento na linha da aula) + tema 3 da tabela Redação abaixo",
+    "caderno": "Aplicar a estrutura argumentativa em 1 texto à mão e enviar a foto. Semana 2: aulas 6 a 10 e a aula 12 (Considerações Finais e Sugestões de Temas, 29:02)",
+    "meta": "Enviar",
+    "resumo": null
+   },
+   {
+    "dia": 6,
+    "materia": "Revisão",
+    "onde": "Aba Diário deste app",
+    "videos": "Sem vídeo",
+    "duracao": 60,
+    "pdf": "Material dos erros anotados na semana",
+    "caderno": "Refazer só as questões erradas",
+    "meta": 0.8,
+    "resumo": null
+   },
+   {
+    "dia": 6,
+    "materia": "Espanhol",
+    "onde": "Língua Estrangeira - Espanhol > Videoaulas",
+    "videos": "Aula 1: El Alfabeto (39:13) + Aula 2: El Sustantivo (34:31). Semana 2: aula 3 El Artículo (34:37), 4 El Adjetivo (28:04), 5 El Adjetivo: Apócope (37:36), 6 El Adjetivo: Grado y Comparación (17:19), 7 Acentuación (40:27), 8 Silabeo (28:05), 9 Posesivos y Demostrativos (37:31), 10 Las Preposiciones (37:19), 11 Las Locuciones Preposicionales (31:55), 12 Las Conjunciones (32:43). Professora: Joice Asevedo",
+    "duracao": 74,
+    "pdf": "PDF da aula (aba PDF no player da aula)",
+    "caderno": "Botão Caderno de questões de Espanhol (na disciplina). Certo e errado + Não resolvidas. Fazer 10",
+    "meta": 0.8,
+    "resumo": null
+   }
+  ],
+  "diario": [
+   {
+    "dia": 1,
+    "data": "2026-12-24",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 1 e 2 (Apresentação; Art. 1º ao 4º) + PDF 2, arts. 1º ao 4º",
+    "min_previstos": 75
+   },
+   {
+    "dia": 1,
+    "data": "2026-12-24",
+    "materia": "Português",
+    "atividade": "Vídeo 1 (Apresentação e Ortografia)",
+    "min_previstos": 32
+   },
+   {
+    "dia": 1,
+    "data": "2026-12-24",
+    "materia": "Redação",
+    "atividade": "Redação: Aulas 1 e 11 (Modalidades de Texto; Processo de Aplicação da Prova pelo Cebraspe) + 1 texto à mão; enviar foto",
+    "min_previstos": 70
+   },
+   {
+    "dia": 2,
+    "data": "2026-12-25",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 3 e 4 (Art. 5º ao 9º; Art. 10 ao 12) + PDF 2, arts. 5º ao 12",
+    "min_previstos": 80
+   },
+   {
+    "dia": 2,
+    "data": "2026-12-25",
+    "materia": "Português",
+    "atividade": "Vídeo 2 (Ortografia - Acentuação)",
+    "min_previstos": 36
+   },
+   {
+    "dia": 2,
+    "data": "2026-12-25",
+    "materia": "Raciocínio Lógico",
+    "atividade": "Vídeo 1 (Razão)",
+    "min_previstos": 33
+   },
+   {
+    "dia": 3,
+    "data": "2026-12-26",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 5 e 6 (Art. 13 ao 19; Art. 20) + PDF 2, arts. 13 ao 20",
+    "min_previstos": 85
+   },
+   {
+    "dia": 3,
+    "data": "2026-12-26",
+    "materia": "Português",
+    "atividade": "Vídeo 3 (Acentuação - Exercícios)",
+    "min_previstos": 52
+   },
+   {
+    "dia": 3,
+    "data": "2026-12-26",
+    "materia": "Redação",
+    "atividade": "Redação: Aulas 2 e 3 (Dissertativo Expositivo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "min_previstos": 82
+   },
+   {
+    "dia": 4,
+    "data": "2026-12-27",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Vídeos 7 e 8 (Art. 21 e 22; Art. 23 ao 25-A) + PDF 2, arts. 21 ao 25-A",
+    "min_previstos": 80
+   },
+   {
+    "dia": 4,
+    "data": "2026-12-27",
+    "materia": "Português",
+    "atividade": "Vídeo 4 (Ortografia - Hífen)",
+    "min_previstos": 33
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Português",
+    "atividade": "Vídeo 5 (Hífen - Exercícios)",
+    "min_previstos": 27
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Raciocínio Lógico",
+    "atividade": "Vídeo 2 (Proporção)",
+    "min_previstos": 46
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Trânsito (CTB)",
+    "atividade": "Releitura do PDF 2 + questões de revisão",
+    "min_previstos": 30
+   },
+   {
+    "dia": 5,
+    "data": "2026-12-28",
+    "materia": "Redação",
+    "atividade": "Redação: Aulas 4 e 5 (Dissertativo Argumentativo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "min_previstos": 82
+   },
+   {
+    "dia": 6,
+    "data": "2026-12-29",
+    "materia": "Revisão",
+    "atividade": "Refazer os erros da semana (todas as matérias)",
+    "min_previstos": 60
+   },
+   {
+    "dia": 6,
+    "data": "2026-12-29",
+    "materia": "Espanhol",
+    "atividade": "Espanhol: Aulas 1 e 2 (El Alfabeto; El Sustantivo), curso PRF Espanhol + 10 questões",
+    "min_previstos": 90
+   }
+  ],
+  "temas_redacao": [
+   [
+    "Dia 1",
+    "Cebraspe, PRF 2018",
+    "O combate às infrações de trânsito nas rodovias federais brasileiras",
+    "Medidas da PRF no combate às infrações; atitudes individuais para diminuir as infrações (conferir os demais aspectos no caderno oficial da prova)",
+    "Cobrado pela banca, no cargo"
+   ],
+   [
+    "Dia 3",
+    "Cebraspe, PRF 2021",
+    "A inovação legislativa como instrumento para a redução dos acidentes de transporte terrestre (ATT)",
+    "Impacto da Lei Seca nos ATTs e causas desse impacto; ações para reduzir os ATTs",
+    "Cobrado pela banca, no cargo"
+   ],
+   [
+    "Dia 5",
+    "Cebraspe, PF 2019",
+    "Eficiência policial e direitos do cidadão",
+    "Conferir os aspectos no caderno oficial da prova",
+    "Cobrado pela banca, em carreira policial"
+   ],
+   [
+    "Semana 2",
+    "Cebraspe, PF 2018",
+    "O papel da Polícia Federal no aprimoramento da democracia brasileira",
+    "Conferir os aspectos no caderno oficial da prova",
+    "Cobrado pela banca, em carreira policial"
+   ],
+   [
+    "Semana 2",
+    "Cebraspe, Depen 2015",
+    "Segurança pública: dever do Estado, direito e responsabilidade de todos",
+    "Ligar ao art. 144 da Constituição (ter o caput de cor)",
+    "Cobrado pela banca, em carreira policial"
+   ],
+   [
+    "Semana 3",
+    "Sites de preparação, 2026",
+    "Mobilidade, transportes e segurança viária",
+    "Causas dos acidentes, fiscalização, educação no trânsito, tecnologia",
+    "Provável, não confirmado (liga direto com a PRF)"
+   ],
+   [
+    "Semana 3",
+    "Sites de preparação, 2026",
+    "Inteligência artificial e impactos na sociedade",
+    "Vigilância e segurança pública, privacidade, empregos, regulação",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 4",
+    "Sites de preparação, 2026",
+    "Desinformação e uso responsável da tecnologia",
+    "Redes sociais, crimes digitais, educação digital, responsabilidade das plataformas",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 4",
+    "Sites de preparação, 2026",
+    "Segurança pública: violência e prevenção criminal",
+    "Papel da polícia, prevenção, políticas públicas, direitos fundamentais",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 5",
+    "Sites de preparação, 2026",
+    "Corrupção, ética pública e fortalecimento institucional",
+    "Controle, transparência, integridade na atividade policial",
+    "Provável, não confirmado"
+   ],
+   [
+    "Semana 5",
+    "Sites de preparação, 2026",
+    "Mudanças climáticas, meio ambiente e COP30",
+    "Impactos sociais, desastres naturais, responsabilidade do Estado e da sociedade",
+    "Provável, não confirmado"
+   ]
+  ],
+  "obs_redacao": "Observação: a PRF teve prova discursiva em 2018 e 2021 (texto dissertativo, até 30 linhas, com 2 a 3 aspectos pedidos pela banca). O próximo edital ainda não saiu: confirme se haverá discursiva. Os temas marcados como prováveis vêm de sites de preparação, não são previsão da banca."
+ }
+]
