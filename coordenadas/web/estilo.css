@@ -89,3 +89,5 @@ a{color:var(--acento)}
 .marca-feito input{width:18px;height:18px;accent-color:var(--acento)}
 
 .reforco li.travado{opacity:.5}
+
+.bonus{font-size:12px;color:var(--ok);white-space:nowrap}

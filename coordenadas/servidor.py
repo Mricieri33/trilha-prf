@@ -31,6 +31,7 @@ def _perfil_completo(pid: str) -> dict:
     p["estado"] = est
     p["calculo"] = calculo.resumo_dias(p["diario"], est)
     baralhos = {r["materia"]: r["deck"] for r in dados.resumos().values() if r.get("deck")}
+    p["efetivos"] = calculo.efetivos(p["diario"], est)
     p["reforcos"] = calculo.reforcos(p["diario"], p["coordenadas"], est, baralhos)
     return p
 
@@ -138,6 +139,12 @@ class Handler(BaseHTTPRequestHandler):
                 tem_baralho = any(r["materia"] == materia and r.get("deck") for r in dados.resumos().values())
                 if tem_baralho and corpo.get("questoes") not in (None, "") and corpo.get("flashcards") is not True:
                     raise ValueError("reveja os flashcards no Anki antes de refazer as questões")
+                item = next((x for x in _perfil_completo(pid)["reforcos"] if x["dia"] == dia and x["materia"] == materia), None)
+                if item is None:
+                    raise ValueError("essa matéria não está abaixo de 80% neste dia")
+                nq = corpo.get("questoes")
+                if nq not in (None, "") and int(nq) > item["refazer"]:
+                    raise ValueError(f"refaça só as questões que errou: no máximo {item['refazer']}")
                 estado.salvar_reforco(pid, dia, materia, corpo)
             else:
                 estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)

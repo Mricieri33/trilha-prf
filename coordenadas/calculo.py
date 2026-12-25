@@ -14,16 +14,41 @@ def resultado(p):
     return "Meta atingida" if p >= META else "Repetir o trecho"
 
 
+def efetivos(diario: list, estado: dict) -> dict:
+    """Acertos já corrigidos pelo reforço: quem refez as erradas e acertou passa a contar como acerto no Diário.
+
+    Os acertos do reforço (só podem vir de questões que estavam erradas) entram na matéria e no dia do reforço,
+    distribuídos pelas linhas até o limite das erradas de cada linha. Retorna {"<idx>": {"acertos", "bonus"}}.
+    """
+    salvos = estado.get("reforcos", {})
+    grupos = {}
+    for idx, linha in enumerate(diario):
+        e = estado.get(str(idx), {})
+        if e.get("questoes"):
+            grupos.setdefault((linha["dia"], linha.get("materia", "")), []).append(idx)
+    saida = {}
+    for (dia, materia), idxs in grupos.items():
+        sobra = (salvos.get(f"{dia}|{materia}", {}).get("acertos") or 0)
+        for idx in idxs:
+            e = estado[str(idx)]
+            erradas = e["questoes"] - (e.get("acertos") or 0)
+            ganho = max(0, min(sobra, erradas))
+            sobra -= ganho
+            saida[str(idx)] = {"acertos": (e.get("acertos") or 0) + ganho, "bonus": ganho}
+    return saida
+
+
 def resumo_dias(diario: list, estado: dict) -> dict:
     """diario: linhas do perfil. estado: {"<idx>": {"questoes","acertos","obs"}}."""
     dias = {}
+    ef = efetivos(diario, estado)
     for idx, linha in enumerate(diario):
         e = estado.get(str(idx), {})
         d = dias.setdefault(linha["dia"], {"dia": linha["dia"], "questoes": 0, "acertos": 0, "min_previstos": 0})
         d["min_previstos"] += linha["min_previstos"]
         if e.get("questoes"):
             d["questoes"] += e["questoes"]
-            d["acertos"] += e.get("acertos") or 0
+            d["acertos"] += ef[str(idx)]["acertos"]
     lista = []
     for dia in sorted(dias):
         d = dias[dia]
@@ -73,8 +98,10 @@ def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> l
         flash = bool(sv.get("flashcards"))
         baralho = baralhos.get(materia)
         feito = (flash or not baralho) and novo is not None and novo >= META
+        bonus = max(0, min(a or 0, g["q"] - g["a"]))
         lista.append({"dia": dia, "materia": materia, "percentual": p, "questoes": g["q"], "acertos": g["a"],
                       "erradas": g["q"] - g["a"], "refazer": min(MAX_REFORCO, g["q"] - g["a"]), "caderno": coord["caderno"] if coord else "",
                       "baralho": baralho, "flashcards": flash, "novo_questoes": q, "novo_acertos": a,
-                      "novo_percentual": novo, "feito": feito})
+                      "novo_percentual": novo, "feito": feito, "bonus": bonus,
+                      "percentual_depois": percentual(g["a"] + bonus, g["q"])})
     return lista

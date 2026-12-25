@@ -78,13 +78,16 @@ function viewCoordenadas() {
 /* ---------- Diário ---------- */
 function calcLinha(i) {
   const e = perfil.estado[String(i)] || {};
-  return e.questoes ? (e.acertos || 0) / e.questoes : null;
+  const ef = (perfil.efetivos || {})[String(i)];
+  return e.questoes ? (ef ? ef.acertos : e.acertos || 0) / e.questoes : null;
 }
 function pintar(i) {
   const td = document.querySelector(`[data-p="${i}"]`);
   if (!td) return;
   const p = calcLinha(i);
   td.textContent = pct(p); td.className = "num " + classePct(p, perfil.calculo.meta);
+  const b = ((perfil.efetivos || {})[String(i)] || {}).bonus || 0, tag = document.querySelector(`[data-b="${i}"]`);
+  if (tag) tag.textContent = b ? "+" + b + " do reforço" : "";
 }
 function bannerReforco() {
   const pend = pendentes();
@@ -112,7 +115,7 @@ function viewDiario() {
     [q, a].forEach((x) => x.addEventListener("change", salvar));
     setTimeout(() => pintar(i));
     linhas.push(h("tr", {}, h("td", {}, h("b", {}, l.materia), h("div", { class: "mut" }, l.atividade)), h("td", { class: "num" }, l.min_previstos),
-      h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { "data-p": i, class: "num" })));
+      h("td", { class: "num" }, q), h("td", { class: "num" }, a, h("div", { class: "mut bonus", "data-b": i })), h("td", { "data-p": i, class: "num" })));
   });
   return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Salva sozinho. Verde = 80% ou mais."),
     h("div", { id: "banner-reforco" }, bannerReforco()),
@@ -148,7 +151,8 @@ function cartaoReforco(r) {
   passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, "Digite o resultado do reforço"),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a),
       h("span", { class: "grande " + (novo === null ? "" : classePct(novo, 0.8)) }, novo === null ? "" : pct(novo))),
-    h("div", { class: "mut" }, "O reforço fecha quando o novo % chegar a 80% ou mais.")));
+    h("div", { class: "mut" }, "O reforço fecha quando o novo % chegar a 80% ou mais."),
+    r.bonus ? h("div", { class: "ok", style: "margin-top:6px" }, "Corrigido no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + ".") : null));
   if (!r.baralho) passos.push(h("li", {}, h("span", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria. Refaça só as questões.")));
   return h("div", { class: "card reforco" },
     h("div", { class: "dia-topo", style: "margin:-16px -18px 12px;border-radius:14px 14px 0 0" }, r.materia + " · Dia " + r.dia,
