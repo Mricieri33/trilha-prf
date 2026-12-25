@@ -41,6 +41,7 @@ O que você anota no Diário fica em `dados/` (pasta ignorada pelo Git). Para ou
 
 - **Salvamento:** cada alteração é gravada na hora em `dados/` (um arquivo por perfil), de forma atômica (arquivo temporário e troca), para não corromper se o computador desligar no meio.
 - **Arquivos:** PDFs e flashcards (APKG) ficam em `arquivos/PDFs/<Matéria>/<Tema> - Resumo.pdf` e `arquivos/FLASHCARDS/<Matéria>/<Tema> - Flashcards.apkg`, dentro do projeto. São gerados ao abrir o app e a cada download; os botões com ícone de pasta abrem as pastas no computador; "Atualizar arquivos" (tela Resumo inteligente e flashcards Anki) refaz tudo. A pasta não vai para o GitHub.
+- **Ligar sozinho com o computador (Linux):** `./autostart.sh instalar` cria um serviço do seu usuário que liga o servidor ao entrar e reinicia se cair (depois é só abrir http://127.0.0.1:8765). `./autostart.sh instalar-atalho` faz o app ligar e abrir o navegador ao entrar. `./autostart.sh remover` desfaz, `status` mostra se está rodando.
 - **Backup:** cópias datadas ficam em `backup/`, dentro do projeto. Automático ao abrir o app e depois de salvar (no máximo 1 a cada 5 minutos), mais o botão "Fazer backup agora" na tela Backup. Guarda os últimos 30.
 - **Restaurar:** na tela Backup, "Restaurar" volta os dados daquele momento e antes guarda uma cópia do estado atual (tipo "Antes de restaurar").
 - **Arquivo danificado:** se um arquivo de dados ficar ilegível, o app guarda a cópia ruim (`.corrompido-<hora>`) e volta o backup mais recente, em vez de apagar tudo.
