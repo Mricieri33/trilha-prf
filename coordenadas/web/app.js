@@ -165,6 +165,95 @@ async function detalheResumo(rid) {
   return d;
 }
 
+
+/* ---------- Tutorial passo a passo (caixa em foco) ---------- */
+const PASSOS = [
+  { hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Quatro telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos) e Resumos e Anki (material pronto)." },
+  { hash: "coordenadas", sel: () => $("#perfil"), titulo: "Perfil", texto: "Escolha Inglês ou Espanhol. Cada perfil tem o seu Diário e o seu Resumo." },
+  { hash: "coordenadas", sel: () => $("#tema"), titulo: "Tema", texto: "Noite (escuro) ou Dia (claro). A escolha fica guardada." },
+  { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".curso")?.closest(".card"), titulo: "Curso do Gran", texto: "O botão abre o curso certo no Gran. O aviso em amarelo diz se já saiu edital novo." },
+  { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".dia"), titulo: "Um dia de estudo", texto: "Cada bloco é um dia, com o total de minutos. Faça as tarefas de cima para baixo." },
+  { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".tarefa"), titulo: "Uma tarefa", texto: "Assistir: qual vídeo ver. Material: o PDF (quando não há PDF, use só o vídeo e anote os pontos importantes). Questões: qual caderno abrir e quantas fazer." },
+  { hash: "diario", view: "diario", sel: () => main.querySelector("tbody tr:not(.grupo)"), titulo: "Diário", texto: "Depois de resolver, digite quantas questões fez e quantas acertou. Salva sozinho." },
+  { hash: "diario", view: "diario", sel: () => main.querySelector('[data-p="0"]'), titulo: "Seu percentual", texto: "O % aparece na hora. Verde = 80% ou mais, que é a meta do dia. Vermelho = abaixo da meta." },
+  { hash: "resumo", view: "resumo", sel: () => main.querySelector(".grade"), titulo: "Resumo da semana", texto: "Seu % de acertos na semana, o total de questões e os minutos previstos." },
+  { hash: "resumo", view: "resumo", sel: () => main.querySelector(".tab-wrap"), titulo: "Dia por dia", texto: "A linha clara na barra marca os 80%. Passou da linha, o dia está atingido." },
+  { hash: "resumos", view: "resumos", sel: () => main.querySelector(".card"), titulo: "Resumo e Anki", texto: "Baixar PDF para ler e imprimir. Baixar APKG para importar no Anki (Arquivo, Importar). Ler aqui abre o resumo na tela." }
+];
+const tut = { i: 0, ativo: false };
+function tutEsperar(p) {
+  return new Promise((ok) => {
+    const t0 = Date.now();
+    (function tenta() {
+      const el = p.sel();
+      const vista = !p.view || main.dataset.view === p.view;
+      if ((el && vista) || Date.now() - t0 > 4000) return ok(vista ? el : null);
+      setTimeout(tenta, 80);
+    })();
+  });
+}
+function tutPosicionar(el) {
+  const foco = $("#tut-foco"), cx = $("#tut-caixa");
+  if (!foco || !cx) return;
+  if (!el) { foco.style.display = "none"; cx.style.cssText = "left:50%;top:50%;transform:translate(-50%,-50%)"; return; }
+  const r = el.getBoundingClientRect(), pad = 6;
+  foco.style.display = "block";
+  Object.assign(foco.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + 2 * pad + "px", height: r.height + 2 * pad + "px" });
+  const W = window.innerWidth, H = window.innerHeight, cw = Math.min(340, W - 24);
+  cx.style.width = cw + "px"; cx.style.transform = "none";
+  const ch = cx.offsetHeight;
+  let top = r.bottom + pad + 12;
+  if (top + ch > H - 12) top = r.top - pad - 12 - ch;
+  if (top < 12) top = Math.max(12, Math.min(H - ch - 12, H - ch - 12));
+  let left = Math.min(Math.max(12, r.left), W - cw - 12);
+  cx.style.left = left + "px"; cx.style.top = top + "px";
+}
+async function tutMostrar(i) {
+  tut.i = i;
+  const p = PASSOS[i];
+  if ((location.hash.slice(1) || "coordenadas").split("/")[0] !== p.hash) location.hash = "#" + p.hash;
+  const el = await tutEsperar(p);
+  if (!tut.ativo) return;
+  if (el) el.scrollIntoView({ block: "center", behavior: "auto" });
+  const cx = $("#tut-caixa");
+  cx.replaceChildren(
+    h("div", { class: "tut-cont" }, "Passo " + (i + 1) + " de " + PASSOS.length),
+    h("h3", { id: "tut-tit" }, p.titulo), h("p", {}, p.texto),
+    h("div", { class: "tut-bt" },
+      h("button", { type: "button", class: "botao sec peq", onclick: tutFechar }, "Pular"),
+      h("span", { class: "tut-esp" }),
+      i > 0 ? h("button", { type: "button", class: "botao sec peq", onclick: () => tutMostrar(i - 1) }, "Voltar") : null,
+      h("button", { type: "button", class: "botao peq", id: "tut-prox", onclick: () => (i + 1 < PASSOS.length ? tutMostrar(i + 1) : tutFechar()) }, i + 1 < PASSOS.length ? "Próximo" : "Concluir")));
+  tutPosicionar(el);
+  tut.el = el;
+  $("#tut-prox").focus({ preventScroll: true });
+}
+function tutTecla(e) {
+  if (!tut.ativo) return;
+  if (e.key === "Escape") tutFechar();
+  else if (e.key === "ArrowRight") { e.preventDefault(); $("#tut-prox")?.click(); }
+  else if (e.key === "ArrowLeft" && tut.i > 0) { e.preventDefault(); tutMostrar(tut.i - 1); }
+}
+const tutReposicionar = () => tut.ativo && tutPosicionar(tut.el);
+function tutFechar() {
+  tut.ativo = false;
+  $("#tut")?.remove();
+  document.removeEventListener("keydown", tutTecla);
+  window.removeEventListener("resize", tutReposicionar);
+  window.removeEventListener("scroll", tutReposicionar, true);
+  try { localStorage.setItem("tutorial_visto", "1"); } catch (_) {}
+}
+function tutIniciar() {
+  if (tut.ativo) return;
+  tut.ativo = true;
+  document.body.append(h("div", { id: "tut" }, h("div", { id: "tut-foco" }),
+    h("div", { id: "tut-caixa", role: "dialog", "aria-modal": "true", "aria-labelledby": "tut-tit" })));
+  document.addEventListener("keydown", tutTecla);
+  window.addEventListener("resize", tutReposicionar);
+  window.addEventListener("scroll", tutReposicionar, true);
+  tutMostrar(0);
+}
+
 /* ---------- Navegação ---------- */
 async function rotear() {
   const [aba, arg] = (location.hash.slice(1) || "coordenadas").split("/");
@@ -174,6 +263,7 @@ async function rotear() {
     perfil = await api("/api/perfil/" + perfilId);
     const v = ativa === "coordenadas" ? viewCoordenadas() : ativa === "diario" ? viewDiario() : ativa === "resumo" ? viewResumo() : await viewResumos(arg);
     main.replaceChildren(v);
+    main.dataset.view = ativa;
     window.scrollTo(0, 0);
   } catch (e) { main.replaceChildren(h("div", { class: "card" }, "Erro ao carregar: " + e.message)); }
 }
@@ -189,6 +279,7 @@ function pintarTema() {
 (async function iniciar() {
   document.body.append(h("div", { id: "msg", role: "status" }));
   pintarTema();
+  $("#lateral-baixo").append(h("button", { type: "button", class: "botao sec peq", style: "margin:4px 8px 0", onclick: tutIniciar }, "Tutorial"));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   try {
     perfis = await api("/api/perfis");
@@ -196,6 +287,8 @@ function pintarTema() {
     perfilId = perfis.some((p) => p.id === salvo) ? salvo : perfis[0].id;
     pintarPerfis();
     window.addEventListener("hashchange", rotear);
-    rotear();
+    await rotear();
+    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto"); } catch (_) {}
+    if (!visto) tutIniciar();
   } catch (e) { main.replaceChildren(h("div", { class: "card" }, "Não consegui carregar os dados: " + e.message + ". Confira se o servidor está rodando e se a pasta coordenadas/dados existe.")); }
 })();
