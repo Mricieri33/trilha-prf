@@ -76,10 +76,13 @@ def salvar_reforco(pid: str, dia: int, materia: str, corpo: dict) -> dict:
     flash = corpo.get("flashcards")
     if not isinstance(flash, bool):
         raise ValueError("flashcards deve ser verdadeiro ou falso")
+    leitura = corpo.get("leitura")
+    if not isinstance(leitura, bool):
+        raise ValueError("leitura deve ser verdadeiro ou falso")
     chave = f"{dia}|{materia}"
     with _trava:
         estado = ler(pid)
-        estado.setdefault("reforcos", {})[chave] = {"flashcards": flash, "questoes": questoes, "acertos": acertos}
+        estado.setdefault("reforcos", {})[chave] = {"leitura": leitura, "flashcards": flash, "questoes": questoes, "acertos": acertos}
         arq = _arquivo(pid)
         fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
         with os.fdopen(fd, "w", encoding="utf-8") as f:

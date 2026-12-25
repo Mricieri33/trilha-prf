@@ -127,31 +127,39 @@ function pendentes() { return (perfil.reforcos || []).filter((r) => !r.feito).le
 async function salvarReforco(r, campos) {
   try {
     perfil = await api(`/api/perfil/${perfilId}/reforco`, { method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ dia: r.dia, materia: r.materia, flashcards: campos.flashcards, questoes: campos.questoes, acertos: campos.acertos }) });
+      body: JSON.stringify({ dia: r.dia, materia: r.materia, leitura: campos.leitura, flashcards: campos.flashcards, questoes: campos.questoes, acertos: campos.acertos }) });
     aviso("Salvo.", true);
     await rotear(true);
   } catch (err) { aviso(err.message); await rotear(true); }
 }
 function cartaoReforco(r) {
-  const trava = !!r.baralho && !r.flashcards;  // com baralho, primeiro os flashcards; depois as questões
-  const fl = h("input", { type: "checkbox", id: `fl-${r.dia}-${r.materia}`, checked: r.flashcards ? true : null });
-  const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas", disabled: trava ? true : null });
-  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço", disabled: trava ? true : null });
-  const enviar = () => salvarReforco(r, { flashcards: fl.checked, questoes: q.value, acertos: a.value });
-  [fl, q, a].forEach((x) => x.addEventListener("change", enviar));
+  // Ordem: 1) ler o artigo no PDF, 2) refazer as erradas até o dia chegar a 80%, 3) rever os flashcards.
+  const travaQ = !r.leitura;
+  const travaF = !(r.percentual_depois >= 0.8);
+  const lt = h("input", { type: "checkbox", id: `lt-${r.dia}-${r.materia}`, checked: r.leitura ? true : null });
+  const fl = h("input", { type: "checkbox", id: `fl-${r.dia}-${r.materia}`, checked: r.flashcards ? true : null, disabled: travaF && !r.flashcards ? true : null });
+  const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas", disabled: travaQ ? true : null });
+  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço", disabled: travaQ ? true : null });
+  const enviar = () => salvarReforco(r, { leitura: lt.checked, flashcards: fl.checked, questoes: q.value, acertos: a.value });
+  [lt, fl, q, a].forEach((x) => x.addEventListener("change", enviar));
   const corte = r.erradas > r.refazer ? " Você errou " + r.erradas + "; refaça " + r.refazer + " delas." : "";
+  const semPdf = /^sem pdf/i.test(r.material || "");
   const passos = [];
-  if (r.baralho) passos.push(h("li", {}, h("b", {}, "Primeiro, rever os flashcards no Anki"), h("div", { class: "mut" }, "Baralho: " + r.baralho),
-    h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos")));
-  passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, (r.baralho ? "Depois, refazer " : "Refazer ") + "só as " + r.refazer + (r.refazer === 1 ? " questão que você errou" : " questões que você errou")),
+  passos.push(h("li", {}, h("b", {}, semPdf ? "Primeiro, rever suas anotações do vídeo" : "Primeiro, ler o artigo no PDF"),
+    h("div", { class: "mut" }, r.material || "Releia o trecho da aula deste dia."),
+    h("label", { class: "marca-feito", for: lt.id }, lt, semPdf ? " Anotações revistas" : " Artigo lido")));
+  passos.push(h("li", { class: travaQ ? "travado" : "" }, h("b", {}, "Depois, refazer só " + (r.refazer === 1 ? "a questão que você errou" : "as " + r.refazer + " questões que você errou")),
     h("div", { class: "mut" }, "Use o mesmo caderno do Dia " + r.dia + " (aba Coordenadas), trocando o filtro Não resolvidas por Erradas." + corte),
-    trava ? h("div", { class: "mut" }, "Libera depois de marcar os flashcards revistos.") : null));
-  passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, "Digite quantas refez e quantas acertou"),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
-    h("div", { class: "mut" }, "Os acertos entram na matéria do dia no Diário. O reforço fecha quando o dia chegar a 80%."),
-    r.bonus ? h("div", { class: r.feito || r.faltam === 0 ? "ok" : "aviso", style: "margin-top:6px" },
+    h("div", { class: "mut" }, "Os acertos entram na matéria do dia no Diário. Libera os flashcards quando o dia chegar a 80%."),
+    travaQ ? h("div", { class: "mut" }, "Libera depois de marcar a leitura.") : null,
+    r.bonus ? h("div", { class: r.faltam === 0 ? "ok" : "aviso", style: "margin-top:6px" },
       "Somado no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
-  if (!r.baralho) passos.push(h("li", {}, h("span", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria. Refaça só as questões.")));
+  if (r.baralho) passos.push(h("li", { class: travaF && !r.flashcards ? "travado" : "" }, h("b", {}, "Por fim, rever os flashcards no Anki"),
+    h("div", { class: "mut" }, "Baralho: " + r.baralho),
+    h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos"),
+    travaF && !r.flashcards ? h("div", { class: "mut" }, "Libera quando o dia chegar a 80% ou mais.") : null));
+  else passos.push(h("li", {}, h("span", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria.")));
   return h("div", { class: "card reforco" },
     h("div", { class: "dia-topo", style: "margin:-16px -18px 12px;border-radius:14px 14px 0 0" }, r.materia + " · Dia " + r.dia,
       h("span", { class: r.feito ? "ok" : "erro" }, r.feito ? "Reforço feito" : "Pendente · " + pct(r.percentual) + " no dia")),

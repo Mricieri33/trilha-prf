@@ -95,14 +95,15 @@ def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> l
         sv = salvos.get(chave_reforco(dia, materia), {})
         q, a = sv.get("questoes"), sv.get("acertos")
         flash = bool(sv.get("flashcards"))
+        leitura = bool(sv.get("leitura"))
         baralho = baralhos.get(materia)
         bonus = max(0, min(a or 0, g["q"] - g["a"]))
         depois = percentual(g["a"] + bonus, g["q"])
         # O reforço não tem % próprio: os acertos entram na matéria do dia e ele fecha quando o dia chega a 80%.
-        feito = (flash or not baralho) and bool(q) and depois >= META
+        feito = leitura and (flash or not baralho) and bool(q) and depois >= META
         faltam = max(0, -(-int(META * 100) * g["q"] // 100) - (g["a"] + bonus))
         lista.append({"dia": dia, "materia": materia, "percentual": p, "questoes": g["q"], "acertos": g["a"],
-                      "erradas": g["q"] - g["a"], "refazer": min(MAX_REFORCO, g["q"] - g["a"]), "caderno": coord["caderno"] if coord else "",
-                      "baralho": baralho, "flashcards": flash, "novo_questoes": q, "novo_acertos": a,
+                      "erradas": g["q"] - g["a"], "refazer": min(MAX_REFORCO, g["q"] - g["a"]), "caderno": coord.get("caderno", "") if coord else "",
+                      "baralho": baralho, "flashcards": flash, "leitura": leitura, "material": coord.get("pdf", "") if coord else "", "novo_questoes": q, "novo_acertos": a,
                       "feito": feito, "bonus": bonus, "faltam": faltam, "percentual_depois": depois})
     return lista

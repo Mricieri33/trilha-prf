@@ -175,11 +175,11 @@ class Servidor(unittest.TestCase):
         est["0"] = {"questoes": 30, "acertos": 10}
         self.assertEqual(calculo.reforcos(diario, coord, est, bar)[0]["refazer"], 10)  # teto de 10
         est["0"] = {"questoes": 20, "acertos": 12}
-        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": True, "questoes": 10, "acertos": 8}}
+        est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": True, "questoes": 10, "acertos": 8}}
         self.assertTrue(calculo.reforcos(diario, coord, est, bar)[0]["feito"])
-        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": False, "questoes": 10, "acertos": 9}}
+        est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": False, "questoes": 10, "acertos": 9}}
         self.assertFalse(calculo.reforcos(diario, coord, est, bar)[0]["feito"])  # falta rever os flashcards
-        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": True, "questoes": 3, "acertos": 1}}
+        est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": True, "questoes": 3, "acertos": 1}}
         r = calculo.reforcos(diario, coord, est, bar)[0]
         self.assertFalse(r["feito"])  # o dia (12/20 + 1) ainda está abaixo de 80%
         self.assertEqual(r["bonus"], 1)
@@ -190,7 +190,7 @@ class Servidor(unittest.TestCase):
         from coordenadas import calculo
         diario = [{"dia": 1, "materia": "A", "min_previstos": 10}, {"dia": 1, "materia": "A", "min_previstos": 10}, {"dia": 1, "materia": "B", "min_previstos": 10}]
         est = {"0": {"questoes": 10, "acertos": 5}, "1": {"questoes": 10, "acertos": 9}, "2": {"questoes": 10, "acertos": 10},
-               "reforcos": {"1|A": {"flashcards": True, "questoes": 6, "acertos": 5}}}
+               "reforcos": {"1|A": {"leitura": True, "flashcards": True, "questoes": 6, "acertos": 5}}}
         ef = calculo.efetivos(diario, est)
         self.assertEqual(ef["0"], {"acertos": 10, "bonus": 5})  # as 5 erradas da linha 0 viraram acerto
         self.assertEqual(ef["1"], {"acertos": 9, "bonus": 0})   # sem sobra para a linha 1
@@ -212,19 +212,22 @@ class Servidor(unittest.TestCase):
         self.assertEqual(len(r), 1)
         self.assertEqual(r[0]["materia"], "Trânsito (CTB)")
         self.assertTrue(r[0]["baralho"].startswith("PRF::"))
-        self.assertEqual(self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": False, "questoes": 10, "acertos": 9})[0], 400)  # flashcards primeiro
-        st, corpo, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": True, "questoes": 10, "acertos": 9})
+        PUT = lambda c: self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", **c})[0]
+        self.assertEqual(PUT({"leitura": False, "flashcards": False, "questoes": 10, "acertos": 9}), 400)  # primeiro ler o artigo
+        self.assertEqual(PUT({"leitura": True, "flashcards": True, "questoes": 4, "acertos": 2}), 400)    # flashcards só com o dia em 80%
+        self.assertEqual(PUT({"leitura": True, "flashcards": False, "questoes": 4, "acertos": 2}), 200)
+        st, corpo, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 10, "acertos": 9})
         self.assertEqual(st, 200)
         pf = json.loads(corpo)
         self.assertTrue(pf["reforcos"][0]["feito"])
         self.assertEqual(pf["reforcos"][0]["bonus"], 9)  # 10 erradas, 9 refeitas certas
         self.assertEqual(pf["efetivos"]["0"]["acertos"], 19)
         self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 19)
-        st, _, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": True, "questoes": 11, "acertos": 9})
+        st, _, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 11, "acertos": 9})
         self.assertEqual(st, 400)  # só dá para refazer as que errou
-        for ruim in ({"dia": 1, "materia": "Inventada", "flashcards": True},
-                     {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": "sim"},
-                     {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": True, "questoes": 5, "acertos": 9}):
+        for ruim in ({"dia": 1, "materia": "Inventada", "leitura": True, "flashcards": True},
+                     {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": "sim"},
+                     {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 5, "acertos": 9}):
             self.assertEqual(self.req("/api/perfil/ingles/reforco", "PUT", ruim)[0], 400)
 
     def test_instalavel(self):

@@ -136,15 +136,20 @@ class Handler(BaseHTTPRequestHandler):
                 dia, materia = corpo.get("dia"), corpo.get("materia")
                 if not any(l["dia"] == dia and l["materia"] == materia for l in p["diario"]):
                     raise ValueError("reforço inexistente")
-                tem_baralho = any(r["materia"] == materia and r.get("deck") for r in dados.resumos().values())
-                if tem_baralho and corpo.get("questoes") not in (None, "") and corpo.get("flashcards") is not True:
-                    raise ValueError("reveja os flashcards no Anki antes de refazer as questões")
                 item = next((x for x in _perfil_completo(pid)["reforcos"] if x["dia"] == dia and x["materia"] == materia), None)
                 if item is None:
                     raise ValueError("essa matéria não está abaixo de 80% neste dia")
                 nq = corpo.get("questoes")
-                if nq not in (None, "") and int(nq) > item["refazer"]:
-                    raise ValueError(f"refaça só as questões que errou: no máximo {item['refazer']}")
+                if nq not in (None, ""):
+                    if corpo.get("leitura") is not True:
+                        raise ValueError("leia o artigo no PDF antes de refazer as questões")
+                    if int(nq) > item["refazer"]:
+                        raise ValueError(f"refaça só as questões que errou: no máximo {item['refazer']}")
+                if corpo.get("flashcards") is True:
+                    na = int(corpo.get("acertos") or 0)
+                    depois = (item["acertos"] + max(0, min(na, item["erradas"]))) / item["questoes"]
+                    if corpo.get("leitura") is not True or depois < calculo.META:
+                        raise ValueError("os flashcards vêm depois: leia o artigo e chegue a 80% no dia")
                 estado.salvar_reforco(pid, dia, materia, corpo)
             else:
                 estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
