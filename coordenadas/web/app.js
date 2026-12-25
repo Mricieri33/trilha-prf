@@ -116,7 +116,7 @@ function viewDiario() {
     linhas.push(h("tr", {}, h("td", {}, h("b", {}, l.materia), h("div", { class: "mut" }, l.atividade)), h("td", { class: "num" }, l.min_previstos),
       h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { class: "num" }, g), h("td", { "data-p": i, class: "num" })));
   });
-  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Em Erros refeitos, digite quantas das que você errou acertou ao refazer. Salva sozinho. Verde = 80% ou mais."),
+  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Erros refeitos: quantas das que você errou acertou ao refazer (o reforço preenche sozinho, e você pode ajustar). Salva sozinho. Verde = 80% ou mais."),
     h("div", { id: "banner-reforco" }, bannerReforco()),
     tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "Erros refeitos", "%"], linhas, [1, 2, 3, 4, 5]));
 }
@@ -137,7 +137,7 @@ function cartaoReforco(r) {
   const lt = h("input", { type: "checkbox", id: `lt-${r.dia}-${r.materia}`, checked: r.leitura ? true : null });
   const fl = h("input", { type: "checkbox", id: `fl-${r.dia}-${r.materia}`, checked: r.flashcards ? true : null, disabled: travaF && !r.flashcards ? true : null });
   const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas" });
-  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço" });
+  const a = h("input", { type: "number", min: 0, max: 1000, value: r.bonus || "", "aria-label": "Acertos nos erros refeitos" });
   const enviar = () => salvarReforco(r, { leitura: lt.checked, flashcards: fl.checked, questoes: q.value, acertos: a.value });
   [lt, fl, q, a].forEach((x) => x.addEventListener("change", enviar));
   const semPdf = /^sem pdf/i.test(r.material || "");
@@ -157,9 +157,9 @@ function cartaoReforco(r) {
       h("li", {}, "Clique em Filtrar questões. O topo mostra quantas foram encontradas.")),
     h("div", { class: "mut" }, "O Gran lista todas as que você já errou nesse assunto. Refaça as do dia e confira com o número acima."),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
-    h("div", { class: "mut" }, "Estas caixas são só para você anotar. Para somar no dia, digite quantos erros você refez e acertou na coluna Erros refeitos do ", h("a", { href: "#diario" }, "Diário"), ". Os flashcards liberam quando o dia chegar a 80%."),
-    r.bonus ? h("div", { class: r.faltam === 0 ? "ok" : "aviso", style: "margin-top:6px" },
-      "Erros refeitos no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
+    h("div", { class: "mut" }, "Os acertos daqui vão para a coluna Erros refeitos do ", h("a", { href: "#diario" }, "Diário"), " e atualizam o % do dia. Os flashcards liberam quando o dia chegar a 80%."),
+    h("div", { class: "pct-dia " + classePct(r.percentual_depois, 0.8) }, "% do dia agora: " + pct(r.percentual_depois), r.bonus ? h("span", { class: "mut" }, " (era " + pct(r.percentual) + ")") : null),
+    r.faltam ? h("div", { class: "aviso" }, "Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " nos erros refeitos para chegar a 80%.") : null));
   if (r.baralho) passos.push(h("li", { class: travaF && !r.flashcards ? "travado" : "" }, h("b", {}, "Por fim, rever os flashcards no Anki"),
     h("div", { class: "mut" }, "Baralho: " + r.baralho),
     h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos"),

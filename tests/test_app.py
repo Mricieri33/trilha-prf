@@ -218,21 +218,23 @@ class Servidor(unittest.TestCase):
         self.assertEqual(r[0]["materia"], "Trânsito (CTB)")
         self.assertTrue(r[0]["baralho"].startswith("PRF::"))
         PUT = lambda c: self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", **c})[0]
-        # caixas do reforço livres: aceitam anotar sem ler antes e não mexem no Diário
-        self.assertEqual(PUT({"leitura": False, "flashcards": False, "questoes": 10, "acertos": 9}), 200)
+        # os acertos do reforço vão para a coluna Erros refeitos do Diário e atualizam o %
+        self.assertEqual(PUT({"leitura": False, "flashcards": False, "questoes": 10, "acertos": 4}), 200)
         pf = json.loads(self.req("/api/perfil/ingles")[1])
-        self.assertEqual(pf["reforcos"][0]["bonus"], 0)
-        self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 10)
-        # flashcards só com o dia a 80% (via Agregados do Diário)
-        self.assertEqual(PUT({"leitura": True, "flashcards": True}), 400)
-        self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 6})[0], 200)  # 16/20
-        self.assertEqual(PUT({"leitura": False, "flashcards": True}), 400)  # falta estudar o PDF
-        self.assertEqual(PUT({"leitura": True, "flashcards": True}), 200)
+        self.assertEqual(pf["estado"]["0"]["agregados"], 4)
+        self.assertEqual(pf["efetivos"]["0"]["acertos"], 14)
+        self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 14)
+        self.assertEqual(PUT({"leitura": True, "flashcards": True, "questoes": 10, "acertos": 4}), 400)  # dia ainda a 70%
+        self.assertEqual(PUT({"leitura": False, "flashcards": True, "questoes": 10, "acertos": 6}), 400)  # falta estudar o PDF
+        self.assertEqual(PUT({"leitura": True, "flashcards": True, "questoes": 10, "acertos": 6}), 200)   # 16/20 = 80%
         pf = json.loads(self.req("/api/perfil/ingles")[1])
         self.assertTrue(pf["reforcos"][0]["feito"])
         self.assertEqual(pf["efetivos"]["0"]["acertos"], 16)
-        self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 16)
-        self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 11})[0], 400)  # mais que as erradas
+        self.assertEqual(PUT({"leitura": True, "flashcards": True, "questoes": 10, "acertos": 11}), 400)  # mais que as erradas
+        # edição manual da coluna no Diário continua valendo
+        self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 7})[0], 200)
+        self.assertEqual(json.loads(self.req("/api/perfil/ingles")[1])["reforcos"][0]["bonus"], 7)
+        self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 11})[0], 400)
         for ruim in ({"dia": 1, "materia": "Inventada", "leitura": True, "flashcards": True},
                      {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": "sim"},
                      {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 5, "acertos": 9}):

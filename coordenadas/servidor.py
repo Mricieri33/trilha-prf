@@ -139,9 +139,14 @@ class Handler(BaseHTTPRequestHandler):
                 item = next((x for x in _perfil_completo(pid)["reforcos"] if x["dia"] == dia and x["materia"] == materia), None)
                 if item is None:
                     raise ValueError("essa matéria não está abaixo de 80% neste dia")
-                if corpo.get("flashcards") is True and (corpo.get("leitura") is not True or item["percentual_depois"] < calculo.META):
-                    raise ValueError("os flashcards vêm depois: estude o PDF e chegue a 80% no dia (use a coluna Erros refeitos do Diário)")
+                na = int(corpo.get("acertos") or 0)
+                if na > item["erradas"]:
+                    raise ValueError(f"acertos não pode passar das questões que você errou ({item['erradas']})")
+                depois = (item["acertos"] + na) / item["questoes"]
+                if corpo.get("flashcards") is True and (corpo.get("leitura") is not True or depois < calculo.META):
+                    raise ValueError("os flashcards vêm depois: estude o PDF e chegue a 80% no dia")
                 estado.salvar_reforco(pid, dia, materia, corpo)
+                estado.distribuir_erros_refeitos(pid, p["diario"], dia, materia, na)
             else:
                 estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
             return self._json(_perfil_completo(pid))

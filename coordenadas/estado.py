@@ -95,3 +95,32 @@ def salvar_reforco(pid: str, dia: int, materia: str, corpo: dict) -> dict:
             json.dump(estado, f, ensure_ascii=False, indent=1)
         os.replace(tmp, arq)
     return estado["reforcos"][chave]
+
+
+def distribuir_erros_refeitos(pid: str, diario: list, dia: int, materia: str, acertos) -> int:
+    """Liga o reforço ao Diário: grava os acertos do reforço na coluna Erros refeitos da matéria no dia.
+
+    Reparte pelas linhas da matéria (na ordem) até o limite das questões erradas de cada linha.
+    Retorna quantos acertos foram gravados.
+    """
+    sobra = acertos or 0
+    with _trava:
+        estado = ler(pid)
+        gravados = 0
+        for idx, linha in enumerate(diario):
+            if linha["dia"] != dia or linha.get("materia") != materia:
+                continue
+            e = estado.get(str(idx))
+            if not e or not e.get("questoes"):
+                continue
+            erradas = e["questoes"] - (e.get("acertos") or 0)
+            ganho = max(0, min(sobra, erradas))
+            sobra -= ganho
+            gravados += ganho
+            e["agregados"] = ganho or None
+        arq = _arquivo(pid)
+        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(estado, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, arq)
+    return gravados
