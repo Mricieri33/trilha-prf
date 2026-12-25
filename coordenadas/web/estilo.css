@@ -91,3 +91,6 @@ a{color:var(--acento)}
 .reforco li.travado{opacity:.5}
 
 .bonus{font-size:12px;color:var(--ok);white-space:nowrap}
+
+.mini-passos{margin:2px 0 6px;padding-left:20px;font-size:13px}
+.mini-passos li{margin:2px 0}

@@ -147,10 +147,17 @@ function cartaoReforco(r) {
   passos.push(h("li", {}, h("b", {}, semPdf ? "Primeiro, rever suas anotações do vídeo" : "Primeiro, estudar o PDF da aula"),
     h("div", { class: "mut" }, r.material || "Releia o trecho da aula deste dia."),
     h("label", { class: "marca-feito", for: lt.id }, lt, semPdf ? " Anotações revistas" : " PDF estudado")));
-  passos.push(h("li", { class: travaQ ? "travado" : "" }, h("b", {}, r.bonus
-      ? "Depois, refazer só " + (r.restantes === 1 ? "a questão que ainda está errada" : "as " + r.restantes + " questões que ainda estão erradas")
-      : "Depois, refazer só " + (r.refazer === 1 ? "a questão que você errou" : "as " + r.refazer + " questões que você errou")),
-    h("div", { class: "mut" }, "Você errou " + r.erradas + " no Dia " + r.dia + ". Use o mesmo caderno (aba Coordenadas), trocando o filtro Não resolvidas por Erradas."),
+  passos.push(h("li", { class: travaQ ? "travado" : "" }, h("b", {}, "Refaça somente as que errou"),
+    h("div", { class: "mut" }, r.bonus
+      ? "Você errou " + r.erradas + " no Dia " + r.dia + ". Ainda erradas: " + r.restantes + "."
+      : "Você errou " + r.erradas + (r.erradas === 1 ? " questão" : " questões") + " no Dia " + r.dia + "."),
+    h("div", { class: "mut", style: "margin-top:6px" }, h("b", {}, "Como filtrar no Gran:")),
+    h("ol", { class: "mini-passos mut" },
+      h("li", {}, "Abra o caderno do dia (texto na aba Coordenadas)."),
+      h("li", {}, "No filtro, em Minhas questões, troque Não resolvidas por Erradas."),
+      h("li", {}, "Mantenha Disciplina, Assunto e Tipo de questão (Certo e errado)."),
+      h("li", {}, "Clique em Filtrar questões. O topo mostra quantas foram encontradas.")),
+    h("div", { class: "mut" }, "O Gran lista todas as que você já errou nesse assunto. Refaça as do dia e confira com o número acima."),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
     h("div", { class: "mut" }, "Os acertos entram na matéria do dia no Diário. Libera os flashcards quando o dia chegar a 80%."),
     travaQ ? h("div", { class: "mut" }, "Libera depois de marcar o primeiro passo.") : null,
