@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
-from . import calculo, dados, estado, exportar_anki, exportar_pdf
+from . import backup, calculo, dados, estado, exportar_anki, exportar_pdf
 
 WEB = Path(__file__).resolve().parent / "web"
 ESTATICOS = {"/": ("index.html", "text/html; charset=utf-8"),
@@ -43,6 +43,11 @@ def _lista_resumos() -> list:
     return [{"id": r["id"], "titulo": r["titulo"], "materia": r["materia"], "aula": r["aula"],
              "n_pegadinhas": len(r["pegadinhas"]), "n_decorar": len(r["decorar"]), "n_erros": len(r["erros"])}
             for r in dados.resumos().values()]
+
+
+def _info_backup() -> dict:
+    return {"pasta_dados": str(estado.pasta_dados()), "pasta_backup": str(backup.pasta_backup()),
+            "manter": backup.MANTER, "itens": backup.listar()}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -96,6 +101,8 @@ class Handler(BaseHTTPRequestHandler):
             m = re.fullmatch(r"/api/perfil/([a-z0-9]+)", caminho)
             if m:
                 return self._json(_perfil_completo(m.group(1)))
+            if caminho == "/api/backup":
+                return self._json(_info_backup())
             if caminho == "/api/resumos":
                 return self._json(_lista_resumos())
             m = re.fullmatch(r"/api/resumo/([a-z0-9-]+)", caminho)
@@ -114,6 +121,28 @@ class Handler(BaseHTTPRequestHandler):
                                     {"Content-Disposition": f"attachment; filename*=UTF-8''{nome}"})
         except KeyError as e:
             return self._erro(404, str(e).strip("'\""))
+        return self._erro(404, "não encontrado")
+
+    def do_POST(self):
+        if not self._host_ok():
+            return self._erro(403, "host não permitido")
+        caminho = urlparse(self.path).path
+        try:
+            if caminho == "/api/backup":
+                bid = backup.criar("manual")
+                if bid is None:
+                    return self._erro(400, "ainda não há dados para guardar: preencha o Diário primeiro")
+                return self._json(_info_backup())
+            m = re.fullmatch(r"/api/backup/([0-9a-z_-]+)/restaurar", caminho)
+            if m:
+                r = backup.restaurar(m.group(1))
+                return self._json({**_info_backup(), **r})
+        except KeyError as e:
+            return self._erro(404, str(e).strip("'\""))
+        except ValueError as e:
+            return self._erro(400, str(e))
+        except OSError as e:
+            return self._erro(500, f"não consegui gravar o backup: {e.strerror or e}")
         return self._erro(404, "não encontrado")
 
     def do_PUT(self):
@@ -169,6 +198,10 @@ def criar(porta: int = 8765, rede: bool = False) -> ThreadingHTTPServer:
 
 def servir(porta: int = 8765, rede: bool = False):
     srv = criar(porta, rede)
+    try:
+        backup.criar("inicio")  # cópia de segurança dos dados ao abrir o app
+    except OSError:
+        pass
     print(f"Trilha PRF em http://127.0.0.1:{porta}  (Ctrl+C para sair)")
     if rede:
         print("Modo rede ligado: outros aparelhos da sua rede podem abrir este endereço. Use só em rede de confiança.")

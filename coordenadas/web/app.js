@@ -5,9 +5,10 @@ const ICONES = {
   coordenadas: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
   diario: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
   resumo: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+  backup: '<svg viewBox="0 0 24 24"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg>',
   resumos: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>'
 };
-const MENU = [["coordenadas", "Coordenadas"], ["diario", "Diário"], ["resumo", "Resumo"], ["resumos", "Resumo inteligente e flashcards Anki"]];
+const MENU = [["coordenadas", "Coordenadas"], ["diario", "Diário"], ["resumo", "Resumo"], ["resumos", "Resumo inteligente e flashcards Anki"], ["backup", "Backup"]];
 const VEREDITOS = { confere: ["Confere com a lei", "ok"], erro_gran: ["Erro do Gran", "erro"], informacao_antiga: ["Informação antiga", "aviso"], a_confirmar: ["A confirmar", "aviso"] };
 const NIVEIS = [["muito_facil", "Muito fácil", 1.0], ["facil", "Fácil", 0.8], ["medio", "Médio", 0.6], ["dificil", "Difícil", 0.4], ["muito_dificil", "Muito difícil", 0.2]];
 let perfis = [], perfilId = null, perfil = null;
@@ -284,7 +285,7 @@ async function detalheResumo(rid) {
 
 /* ---------- Tutorial passo a passo (caixa em foco) ---------- */
 const PASSOS = [
-  { hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Quatro telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos e o reforço) e Resumo inteligente e flashcards Anki (material pronto)." },
+  { hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Cinco telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos e o reforço), Resumo inteligente e flashcards Anki (material pronto) e Backup (cópias dos seus dados)." },
   { hash: "coordenadas", sel: () => $("#perfil"), titulo: "Perfil", texto: "Escolha Inglês ou Espanhol. Cada perfil tem o seu Diário e o seu Resumo." },
   { hash: "coordenadas", sel: () => $("#tema"), titulo: "Tema", texto: "Noite (escuro) ou Dia (claro). A escolha fica guardada." },
   { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".curso")?.closest(".card"), titulo: "Curso do Gran", texto: "O botão abre o curso certo no Gran. O aviso em amarelo diz se já saiu edital novo." },
@@ -370,6 +371,35 @@ function tutIniciar() {
   tutMostrar(0);
 }
 
+/* ---------- Backup ---------- */
+const MOTIVOS = { inicio: "Ao abrir o app", auto: "Automático", manual: "Manual", restaurar: "Antes de restaurar" };
+async function viewBackup() {
+  const info = await api("/api/backup");
+  const executar = async (url, ok) => {
+    try { const r = await api(url, { method: "POST" }); aviso(ok(r), true); await rotear(true); } catch (err) { aviso(err.message); }
+  };
+  const linhas = info.itens.map((b) => {
+    const btn = h("button", { type: "button", class: "botao sec peq" }, "Restaurar");
+    btn.addEventListener("click", () => {
+      if (btn.dataset.confirma !== "1") { btn.dataset.confirma = "1"; btn.textContent = "Confirmar restauração"; setTimeout(() => { btn.dataset.confirma = ""; btn.textContent = "Restaurar"; }, 6000); return; }
+      executar(`/api/backup/${b.id}/restaurar`, () => "Restaurado. Um backup do estado anterior foi guardado.");
+    });
+    return h("tr", {}, h("td", {}, b.data.split("-").reverse().join("/") + " " + b.hora), h("td", {}, MOTIVOS[b.motivo] || b.motivo),
+      h("td", { class: "num" }, b.arquivos), h("td", { class: "num" }, Math.max(1, Math.round(b.bytes / 1024)) + " KB"), h("td", {}, btn));
+  });
+  const agora = h("button", { type: "button", class: "botao" }, "Fazer backup agora");
+  agora.addEventListener("click", () => executar("/api/backup", () => "Backup criado."));
+  return h("div", {}, h("h1", {}, "Backup"),
+    h("p", { class: "sub" }, "Seus dados ficam só neste computador. O app salva a cada alteração e guarda cópias datadas numa pasta do projeto."),
+    h("div", { class: "card" },
+      h("div", {}, h("span", { class: "rot" }, "Dados (salvamento automático)"), h("code", {}, info.pasta_dados)),
+      h("div", { style: "margin-top:10px" }, h("span", { class: "rot" }, "Backups"), h("code", {}, info.pasta_backup)),
+      h("p", { class: "mut" }, "Backup automático: ao abrir o app e depois de salvar (no máximo a cada 5 minutos). Guardamos os últimos " + info.manter + "; os mais antigos saem sozinhos."),
+      agora),
+    info.itens.length ? tabela(["Data e hora", "Tipo", "Arquivos", "Tamanho", ""], linhas, [2, 3]) : h("p", { class: "mut" }, "Ainda não há backups. Preencha o Diário e clique em Fazer backup agora."),
+    h("p", { class: "mut" }, "Restaurar volta os dados daquele momento. Antes disso, o app guarda uma cópia do estado atual, então dá para desfazer."));
+}
+
 /* ---------- Navegação ---------- */
 function abaAtiva() {
   const [aba, arg] = (location.hash.slice(1) || "coordenadas").split("/");
@@ -385,7 +415,7 @@ async function rotear(manterRolagem) {
   try {
     perfil = await api("/api/perfil/" + perfilId);
     atualizarNav();
-    const v = ativa === "coordenadas" ? viewCoordenadas() : ativa === "diario" ? viewDiario() : ativa === "resumo" ? viewResumo() : await viewResumos(arg);
+    const v = ativa === "coordenadas" ? viewCoordenadas() : ativa === "diario" ? viewDiario() : ativa === "resumo" ? viewResumo() : ativa === "backup" ? await viewBackup() : await viewResumos(arg);
     main.replaceChildren(v);
     main.dataset.view = ativa;
     if (manterRolagem !== true) window.scrollTo(0, 0);

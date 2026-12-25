@@ -35,3 +35,12 @@ O que você anota no Diário fica em `dados/` (pasta ignorada pelo Git). Para ou
 - **PC (Chrome ou Edge):** com o app rodando, abra http://127.0.0.1:8765 e clique no ícone de instalar na barra de endereço (ou menu, "Instalar Trilha PRF"). Vira um ícone com janela própria. O servidor precisa estar rodando para abrir os dados.
 - **Celular:** o celular não alcança o 127.0.0.1 do PC. Rode com `python3 -m coordenadas --rede` e abra no celular o endereço do PC pela rede (ex.: IP do Tailscale). Para instalar no celular o Chrome exige HTTPS; sem HTTPS dá para criar o atalho, mas não o app completo.
 - Variável `COORDENADAS_HOSTS` (nomes separados por vírgula) libera nomes de máquina extras no modo rede.
+
+## Salvamento e backup (tudo local)
+
+- **Salvamento:** cada alteração é gravada na hora em `dados/` (um arquivo por perfil), de forma atômica (arquivo temporário e troca), para não corromper se o computador desligar no meio.
+- **Backup:** cópias datadas ficam em `backup/`, dentro do projeto. Automático ao abrir o app e depois de salvar (no máximo 1 a cada 5 minutos), mais o botão "Fazer backup agora" na tela Backup. Guarda os últimos 30.
+- **Restaurar:** na tela Backup, "Restaurar" volta os dados daquele momento e antes guarda uma cópia do estado atual (tipo "Antes de restaurar").
+- **Arquivo danificado:** se um arquivo de dados ficar ilegível, o app guarda a cópia ruim (`.corrompido-<hora>`) e volta o backup mais recente, em vez de apagar tudo.
+- As pastas `dados/` e `backup/` não vão para o GitHub (estão no `.gitignore`). Para levar seus dados a outro computador, copie as duas pastas.
+- Variáveis opcionais: `COORDENADAS_DADOS` e `COORDENADAS_BACKUP` mudam as pastas.

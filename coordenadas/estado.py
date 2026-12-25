@@ -28,7 +28,20 @@ def ler(pid: str) -> dict:
     try:
         return json.loads(arq.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
-        return {}
+        # Arquivo danificado: guarda a cópia ruim, tenta o backup mais recente e nunca apaga em silêncio.
+        from . import backup
+        return backup.recuperar(pid, arq)
+
+
+def _escrever(pid: str, estado: dict) -> None:
+    """Salva o estado do perfil de forma atômica (arquivo temporário + troca) e pede o backup automático."""
+    arq = _arquivo(pid)
+    fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(estado, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, arq)
+    from . import backup
+    backup.automatico()
 
 
 def _inteiro(v, nome):
@@ -67,11 +80,7 @@ def salvar_linha(pid: str, idx: int, total_linhas: int, corpo: dict) -> dict:
     with _trava:
         estado = ler(pid)
         estado[str(idx)] = {"questoes": questoes, "acertos": acertos, "agregados": agregados, "nivel": nivel, "obs": obs}
-        arq = _arquivo(pid)
-        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(estado, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, arq)
+        _escrever(pid, estado)
     return estado[str(idx)]
 
 
@@ -93,11 +102,7 @@ def salvar_reforco(pid: str, dia: int, materia: str, corpo: dict) -> dict:
     with _trava:
         estado = ler(pid)
         estado.setdefault("reforcos", {})[chave] = {"leitura": leitura, "flashcards": flash, "questoes": questoes, "acertos": acertos}
-        arq = _arquivo(pid)
-        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(estado, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, arq)
+        _escrever(pid, estado)
     return estado["reforcos"][chave]
 
 
@@ -122,11 +127,7 @@ def distribuir_erros_refeitos(pid: str, diario: list, dia: int, materia: str, ac
             sobra -= ganho
             gravados += ganho
             e["agregados"] = ganho or None
-        arq = _arquivo(pid)
-        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(estado, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, arq)
+        _escrever(pid, estado)
     return gravados
 
 
@@ -146,9 +147,5 @@ def salvar_reforco_redacao(pid: str, dia: int, corpo: dict) -> dict:
         estado = ler(pid)
         estado.setdefault("reforcos", {})[chave] = {"revisado": corpo["revisado"], "refeito": corpo["refeito"],
                                                     "nivel_refeito": nr, "pontos": pontos}
-        arq = _arquivo(pid)
-        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(estado, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, arq)
+        _escrever(pid, estado)
     return estado["reforcos"][chave]

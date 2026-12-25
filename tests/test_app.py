@@ -87,6 +87,77 @@ class Estado(unittest.TestCase):
         self.assertEqual(estado.ler("espanhol")["2"], {"questoes": 20, "acertos": 17, "agregados": None, "nivel": None, "obs": "art. 1"})
 
 
+class Backup(unittest.TestCase):
+    def setUp(self):
+        from coordenadas import backup
+        self.backup = backup
+        self.dir = Path(tempfile.mkdtemp())
+        self._env = {k: os.environ.get(k) for k in ("COORDENADAS_DADOS", "COORDENADAS_BACKUP")}
+        os.environ["COORDENADAS_DADOS"] = str(self.dir / "dados")
+        os.environ.pop("COORDENADAS_BACKUP", None)
+        backup._ultimo_auto = None
+
+    def tearDown(self):
+        for k, v in self._env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    def test_sem_dados_nao_cria(self):
+        self.assertIsNone(self.backup.criar("manual"))
+
+    def test_criar_listar_e_pasta_dentro_dos_dados(self):
+        estado.salvar_linha("ingles", 0, 5, {"questoes": 20, "acertos": 12})
+        self.assertTrue(self.backup.pasta_backup().is_relative_to(self.dir))
+        itens = self.backup.listar()
+        self.assertEqual(len(itens), 1)  # o salvamento já fez o backup automático
+        self.assertEqual(itens[0]["motivo"], "auto")
+        bid = self.backup.criar("manual")
+        self.assertEqual({i["id"] for i in self.backup.listar()}, {itens[0]["id"], bid})
+        self.assertTrue((self.backup.pasta_backup() / bid / "diario_ingles.json").exists())
+
+    def test_automatico_respeita_intervalo(self):
+        estado.salvar_linha("ingles", 0, 5, {"questoes": 20, "acertos": 12})
+        estado.salvar_linha("ingles", 1, 5, {"questoes": 10, "acertos": 9})
+        estado.salvar_linha("ingles", 2, 5, {"questoes": 10, "acertos": 9})
+        self.assertEqual(len(self.backup.listar()), 1)  # 3 salvamentos seguidos, 1 backup
+
+    def test_rotacao_guarda_so_os_ultimos(self):
+        estado.salvar_linha("ingles", 0, 5, {"questoes": 20, "acertos": 12})
+        for _ in range(self.backup.MANTER + 5):
+            self.backup.criar("manual")
+        self.assertEqual(len(self.backup.listar()), self.backup.MANTER)
+
+    def test_restaurar_com_copia_de_seguranca(self):
+        estado.salvar_linha("ingles", 0, 5, {"questoes": 20, "acertos": 12})
+        bid = self.backup.criar("manual")
+        estado.salvar_linha("ingles", 0, 5, {"questoes": 99, "acertos": 50})
+        r = self.backup.restaurar(bid)
+        self.assertEqual(r["restaurados"], 1)
+        self.assertEqual(estado.ler("ingles")["0"]["questoes"], 20)
+        # a versão que foi sobrescrita ficou guardada e dá para voltar
+        self.backup.restaurar(r["seguranca"])
+        self.assertEqual(estado.ler("ingles")["0"]["questoes"], 99)
+        with self.assertRaises(ValueError):
+            self.backup.restaurar("../../etc")
+        with self.assertRaises(KeyError):
+            self.backup.restaurar("2020-01-01_00-00-00-manual")
+
+    def test_arquivo_corrompido_volta_do_backup(self):
+        estado.salvar_linha("ingles", 0, 5, {"questoes": 20, "acertos": 12})
+        self.backup.criar("manual")
+        arq = estado.pasta_dados() / "diario_ingles.json"
+        arq.write_text("{ isto nao e json", encoding="utf-8")
+        self.assertEqual(estado.ler("ingles")["0"]["questoes"], 20)  # recuperou do backup
+        self.assertTrue(list(estado.pasta_dados().glob("diario_ingles.json.corrompido-*")))  # e guardou a cópia ruim
+        arq.write_text("{ ruim", encoding="utf-8")
+        for d in self.backup.pasta_backup().iterdir():
+            import shutil
+            shutil.rmtree(d)
+        self.assertEqual(estado.ler("ingles"), {})  # sem backup: começa vazio, mas sem apagar a cópia ruim
+
+
 class Exportacao(unittest.TestCase):
     def test_pdf(self):
         pdf = exportar_pdf.gerar_bytes(dados.resumo("ctb-art-1-4"))
