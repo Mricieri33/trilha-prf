@@ -56,9 +56,9 @@ def salvar_linha(pid: str, idx: int, total_linhas: int, corpo: dict) -> dict:
     agregados = _inteiro(corpo.get("agregados"), "agregados")
     if agregados:
         if not questoes:
-            raise ValueError("informe as questões feitas antes dos agregados")
+            raise ValueError("informe as questões feitas antes dos erros refeitos")
         if agregados > questoes - (acertos or 0):
-            raise ValueError("agregados não pode passar das questões que você errou")
+            raise ValueError("erros refeitos não pode passar das questões que você errou")
     obs = str(corpo.get("obs") or "")[:2000]
     with _trava:
         estado = ler(pid)

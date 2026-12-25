@@ -99,7 +99,7 @@ function viewDiario() {
     const e = perfil.estado[String(i)] || {};
     const q = h("input", { type: "number", min: 0, max: 1000, value: e.questoes ?? "", "aria-label": "Questões feitas" });
     const a = h("input", { type: "number", min: 0, max: 1000, value: e.acertos ?? "", "aria-label": "Acertos" });
-    const g = h("input", { type: "number", min: 0, max: 1000, value: e.agregados ?? "", "aria-label": "Acertos agregados do reforço" });
+    const g = h("input", { type: "number", min: 0, max: 1000, value: e.agregados ?? "", "aria-label": "Erros refeitos (acertos no reforço)" });
     const salvar = async () => {
       try {
         perfil = await api(`/api/perfil/${perfilId}/diario/${i}`, { method: "PUT", headers: { "Content-Type": "application/json" },
@@ -116,9 +116,9 @@ function viewDiario() {
     linhas.push(h("tr", {}, h("td", {}, h("b", {}, l.materia), h("div", { class: "mut" }, l.atividade)), h("td", { class: "num" }, l.min_previstos),
       h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { class: "num" }, g), h("td", { "data-p": i, class: "num" })));
   });
-  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Em Agregados, some os acertos do reforço (só das que errou). Salva sozinho. Verde = 80% ou mais."),
+  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Em Erros refeitos, digite quantas das que você errou acertou ao refazer. Salva sozinho. Verde = 80% ou mais."),
     h("div", { id: "banner-reforco" }, bannerReforco()),
-    tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "Agregados", "%"], linhas, [1, 2, 3, 4, 5]));
+    tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "Erros refeitos", "%"], linhas, [1, 2, 3, 4, 5]));
 }
 
 /* ---------- Reforço (matéria abaixo de 80%) ---------- */
@@ -157,9 +157,9 @@ function cartaoReforco(r) {
       h("li", {}, "Clique em Filtrar questões. O topo mostra quantas foram encontradas.")),
     h("div", { class: "mut" }, "O Gran lista todas as que você já errou nesse assunto. Refaça as do dia e confira com o número acima."),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
-    h("div", { class: "mut" }, "Estas caixas são só para você anotar. Para somar no dia, digite os acertos na coluna Agregados do ", h("a", { href: "#diario" }, "Diário"), ". Os flashcards liberam quando o dia chegar a 80%."),
+    h("div", { class: "mut" }, "Estas caixas são só para você anotar. Para somar no dia, digite quantos erros você refez e acertou na coluna Erros refeitos do ", h("a", { href: "#diario" }, "Diário"), ". Os flashcards liberam quando o dia chegar a 80%."),
     r.bonus ? h("div", { class: r.faltam === 0 ? "ok" : "aviso", style: "margin-top:6px" },
-      "Agregado no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
+      "Erros refeitos no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
   if (r.baralho) passos.push(h("li", { class: travaF && !r.flashcards ? "travado" : "" }, h("b", {}, "Por fim, rever os flashcards no Anki"),
     h("div", { class: "mut" }, "Baralho: " + r.baralho),
     h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos"),

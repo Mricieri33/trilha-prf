@@ -140,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
                 if item is None:
                     raise ValueError("essa matéria não está abaixo de 80% neste dia")
                 if corpo.get("flashcards") is True and (corpo.get("leitura") is not True or item["percentual_depois"] < calculo.META):
-                    raise ValueError("os flashcards vêm depois: estude o PDF e chegue a 80% no dia (use a coluna Agregados do Diário)")
+                    raise ValueError("os flashcards vêm depois: estude o PDF e chegue a 80% no dia (use a coluna Erros refeitos do Diário)")
                 estado.salvar_reforco(pid, dia, materia, corpo)
             else:
                 estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
