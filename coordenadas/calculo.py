@@ -64,9 +64,6 @@ def resumo_dias(diario: list, estado: dict) -> dict:
     return {"dias": lista, "semana": semana, "meta": META}
 
 
-MAX_REFORCO = 10
-
-
 def chave_reforco(dia, materia) -> str:
     return f"{dia}|{materia}"
 
@@ -103,7 +100,7 @@ def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> l
         feito = leitura and (flash or not baralho) and bool(q) and depois >= META
         faltam = max(0, -(-int(META * 100) * g["q"] // 100) - (g["a"] + bonus))
         lista.append({"dia": dia, "materia": materia, "percentual": p, "questoes": g["q"], "acertos": g["a"],
-                      "erradas": g["q"] - g["a"], "refazer": min(MAX_REFORCO, g["q"] - g["a"]), "caderno": coord.get("caderno", "") if coord else "",
+                      "erradas": g["q"] - g["a"], "refazer": g["q"] - g["a"], "caderno": coord.get("caderno", "") if coord else "",
                       "baralho": baralho, "flashcards": flash, "leitura": leitura, "material": coord.get("pdf", "") if coord else "", "novo_questoes": q, "novo_acertos": a,
-                      "feito": feito, "bonus": bonus, "faltam": faltam, "percentual_depois": depois})
+                      "feito": feito, "bonus": bonus, "faltam": faltam, "restantes": g["q"] - g["a"] - bonus, "percentual_depois": depois})
     return lista

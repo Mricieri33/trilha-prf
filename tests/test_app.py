@@ -169,11 +169,12 @@ class Servidor(unittest.TestCase):
         est = {"0": {"questoes": 20, "acertos": 12}, "1": {"questoes": 10, "acertos": 9}, "2": {"questoes": 10, "acertos": 8}}
         r = calculo.reforcos(diario, coord, est, bar)
         self.assertEqual([(x["dia"], x["materia"]) for x in r], [(1, "Trânsito (CTB)")])  # só quem ficou abaixo de 80%
-        self.assertEqual(r[0]["refazer"], 8)  # 8 erradas, menos que o teto de 10
+        self.assertEqual(r[0]["refazer"], 8)  # igual às erradas (20 questões, 12 acertos)
+        self.assertEqual(r[0]["restantes"], 8)
         self.assertEqual(r[0]["baralho"], "PRF::Trânsito")
         self.assertFalse(r[0]["feito"])
         est["0"] = {"questoes": 30, "acertos": 10}
-        self.assertEqual(calculo.reforcos(diario, coord, est, bar)[0]["refazer"], 10)  # teto de 10
+        self.assertEqual(calculo.reforcos(diario, coord, est, bar)[0]["refazer"], 20)  # sem teto: igual ao número de erradas
         est["0"] = {"questoes": 20, "acertos": 12}
         est["reforcos"] = {"1|Trânsito (CTB)": {"leitura": True, "flashcards": True, "questoes": 10, "acertos": 8}}
         self.assertTrue(calculo.reforcos(diario, coord, est, bar)[0]["feito"])

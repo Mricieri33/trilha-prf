@@ -142,14 +142,15 @@ function cartaoReforco(r) {
   const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço", disabled: travaQ ? true : null });
   const enviar = () => salvarReforco(r, { leitura: lt.checked, flashcards: fl.checked, questoes: q.value, acertos: a.value });
   [lt, fl, q, a].forEach((x) => x.addEventListener("change", enviar));
-  const corte = r.erradas > r.refazer ? " Você errou " + r.erradas + "; refaça " + r.refazer + " delas." : "";
   const semPdf = /^sem pdf/i.test(r.material || "");
   const passos = [];
   passos.push(h("li", {}, h("b", {}, semPdf ? "Primeiro, rever suas anotações do vídeo" : "Primeiro, estudar o PDF da aula"),
     h("div", { class: "mut" }, r.material || "Releia o trecho da aula deste dia."),
     h("label", { class: "marca-feito", for: lt.id }, lt, semPdf ? " Anotações revistas" : " PDF estudado")));
-  passos.push(h("li", { class: travaQ ? "travado" : "" }, h("b", {}, "Depois, refazer só " + (r.refazer === 1 ? "a questão que você errou" : "as " + r.refazer + " questões que você errou")),
-    h("div", { class: "mut" }, "Use o mesmo caderno do Dia " + r.dia + " (aba Coordenadas), trocando o filtro Não resolvidas por Erradas." + corte),
+  passos.push(h("li", { class: travaQ ? "travado" : "" }, h("b", {}, r.bonus
+      ? "Depois, refazer só " + (r.restantes === 1 ? "a questão que ainda está errada" : "as " + r.restantes + " questões que ainda estão erradas")
+      : "Depois, refazer só " + (r.refazer === 1 ? "a questão que você errou" : "as " + r.refazer + " questões que você errou")),
+    h("div", { class: "mut" }, "Você errou " + r.erradas + " no Dia " + r.dia + ". Use o mesmo caderno (aba Coordenadas), trocando o filtro Não resolvidas por Erradas."),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
     h("div", { class: "mut" }, "Os acertos entram na matéria do dia no Diário. Libera os flashcards quando o dia chegar a 80%."),
     travaQ ? h("div", { class: "mut" }, "Libera depois de marcar o primeiro passo.") : null,
