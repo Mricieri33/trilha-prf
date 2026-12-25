@@ -6,9 +6,10 @@ const ICONES = {
   diario: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
   resumo: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
   backup: '<svg viewBox="0 0 24 24"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg>',
+  tutorial: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>',
   resumos: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>'
 };
-const MENU = [["coordenadas", "Coordenadas"], ["diario", "Diário"], ["resumo", "Resumo"], ["resumos", "Resumo inteligente e flashcards Anki"], ["backup", "Backup"]];
+const MENU = [["coordenadas", "Coordenadas"], ["diario", "Diário"], ["resumo", "Resumo"], ["resumos", "Resumo inteligente e flashcards Anki"], ["backup", "Backup"], ["tutorial", "Tutorial"]];
 const VEREDITOS = { confere: ["Confere com a lei", "ok"], erro_gran: ["Erro do Gran", "erro"], informacao_antiga: ["Informação antiga", "aviso"], a_confirmar: ["A confirmar", "aviso"] };
 const NIVEIS = [["muito_facil", "Muito fácil", 1.0], ["facil", "Fácil", 0.8], ["medio", "Médio", 0.6], ["dificil", "Difícil", 0.4], ["muito_dificil", "Muito difícil", 0.2]];
 let perfis = [], perfilId = null, perfil = null;
@@ -285,17 +286,21 @@ async function detalheResumo(rid) {
 
 /* ---------- Tutorial passo a passo (caixa em foco) ---------- */
 const PASSOS = [
-  { hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Cinco telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos e o reforço), Resumo inteligente e flashcards Anki (material pronto) e Backup (cópias dos seus dados)." },
-  { hash: "coordenadas", sel: () => $("#perfil"), titulo: "Perfil", texto: "Escolha Inglês ou Espanhol. Cada perfil tem o seu Diário e o seu Resumo." },
-  { hash: "coordenadas", sel: () => $("#tema"), titulo: "Tema", texto: "Noite (escuro) ou Dia (claro). A escolha fica guardada." },
-  { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".curso")?.closest(".card"), titulo: "Curso do Gran", texto: "O botão abre o curso certo no Gran. O aviso em amarelo diz se já saiu edital novo." },
-  { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".dia"), titulo: "Um dia de estudo", texto: "Cada bloco é um dia, com o total de minutos. Faça as tarefas de cima para baixo." },
-  { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".tarefa"), titulo: "Uma tarefa", texto: "Assistir: qual vídeo ver. Material: o PDF (quando não há PDF, use só o vídeo e anote os pontos importantes). Questões: qual caderno abrir e quantas fazer." },
-  { hash: "diario", view: "diario", sel: () => main.querySelector("tbody tr:not(.grupo)"), titulo: "Diário", texto: "Depois de resolver, digite quantas questões fez e quantas acertou. Salva sozinho." },
-  { hash: "diario", view: "diario", sel: () => main.querySelector('[data-p="0"]'), titulo: "Seu percentual", texto: "O % aparece na hora. Verde = 80% ou mais, que é a meta do dia. Vermelho = abaixo da meta." },
-  { hash: "resumo", view: "resumo", sel: () => main.querySelector(".grade"), titulo: "Resumo da semana", texto: "Seu % de acertos na semana, o total de questões e os minutos previstos." },
-  { hash: "resumo", view: "resumo", sel: () => main.querySelector(".tab-wrap"), titulo: "Dia por dia", texto: "A linha clara na barra marca os 80%. Passou da linha, o dia está atingido." },
-  { hash: "resumos", view: "resumos", sel: () => main.querySelector(".card"), titulo: "Resumo inteligente e flashcards Anki", texto: "Baixar PDF para ler e imprimir. Baixar APKG para importar no Anki (Arquivo, Importar). Ler aqui abre o resumo na tela." }
+  { grupo: "Geral", hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Seis telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos e o reforço), Resumo inteligente e flashcards Anki (material pronto), Backup (cópias dos seus dados) e Tutorial (esta ajuda, para rever quando quiser)." },
+  { grupo: "Geral", hash: "coordenadas", sel: () => $("#perfil"), titulo: "Perfil", texto: "Escolha Inglês ou Espanhol. Cada perfil tem o seu Diário, o seu Resumo e os seus reforços." },
+  { grupo: "Geral", hash: "coordenadas", sel: () => $("#tema"), titulo: "Tema", texto: "Noite (escuro) ou Dia (claro). A escolha fica guardada." },
+  { grupo: "Coordenadas", hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".curso")?.closest(".card"), titulo: "Curso do Gran", texto: "O botão abre o curso certo no Gran. O aviso em amarelo diz se já saiu edital novo." },
+  { grupo: "Coordenadas", hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".dia"), titulo: "Um dia de estudo", texto: "Cada bloco é um dia, com o total de minutos. Faça as tarefas de cima para baixo." },
+  { grupo: "Coordenadas", hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".tarefa"), titulo: "Uma tarefa", texto: "Assistir: qual vídeo ver. Material: o PDF (quando não há PDF, use só o vídeo e anote os pontos importantes). Questões: qual caderno abrir e quantas fazer." },
+  { grupo: "Diário", hash: "diario", view: "diario", sel: () => main.querySelector("tbody tr:not(.grupo)"), titulo: "Questões e acertos", texto: "Depois de resolver, digite quantas questões fez e quantas acertou. Salva sozinho, e os dados ficam no seu computador." },
+  { grupo: "Diário", hash: "diario", view: "diario", sel: () => main.querySelectorAll("thead th")[4], titulo: "Erros refeitos", texto: "Quando você refaz as questões que errou, digite aqui quantas acertou. Esse número soma nos acertos do dia. O cartão de reforço do Resumo preenche esta coluna sozinho, e você pode ajustar." },
+  { grupo: "Diário", hash: "diario", view: "diario", sel: () => main.querySelector('[data-p="0"]'), titulo: "Seu percentual", texto: "O % aparece na hora, já com os erros refeitos. Verde = 80% ou mais, que é a meta do dia. Vermelho = abaixo da meta." },
+  { grupo: "Diário", hash: "diario", view: "diario", sel: () => main.querySelector("select.nivel")?.closest("tr"), titulo: "Redação", texto: "Redação não tem gabarito. Escolha como foi o tema: Muito fácil (100%), Fácil (80%), Médio (60%), Difícil (40%) ou Muito difícil (20%). Fácil ou mais: pode passar para o próximo tema. Abaixo disso: revise os pontos de dificuldade e refaça o texto." },
+  { grupo: "Resumo", hash: "resumo", view: "resumo", sel: () => main.querySelector(".grade"), titulo: "Resumo da semana", texto: "Seu % de acertos na semana, o total de questões, os minutos previstos e a média da Redação." },
+  { grupo: "Resumo", hash: "resumo", view: "resumo", sel: () => main.querySelector(".tab-wrap"), titulo: "Dia por dia", texto: "A linha clara na barra marca os 80%. Passou da linha, o dia está atingido." },
+  { grupo: "Resumo", hash: "resumo", view: "resumo", opcional: true, sel: () => main.querySelector(".reforco"), titulo: "Reforço", texto: "Quando uma matéria fecha o dia abaixo de 80%, aparece um cartão aqui (e um número vermelho no menu). Passo 1: estudar o PDF da aula. Passo 2: refazer só as que errou, filtrando por Erradas no Gran, e digitar os acertos, que viram Erros refeitos no Diário. Passo 3: com o dia em 80% ou mais, rever os flashcards no Anki. Na Redação: revisar os pontos de dificuldade, refazer o texto e reavaliar." },
+  { grupo: "Resumo inteligente e flashcards Anki", hash: "resumos", view: "resumos", sel: () => main.querySelector(".card"), titulo: "Resumo inteligente e flashcards Anki", texto: "Baixar PDF para ler e imprimir. Baixar flashcards (APKG) para importar no Anki (Arquivo, Importar). Ler aqui abre o resumo na tela, com as pegadinhas e os erros do Gran conferidos." },
+  { grupo: "Backup", hash: "backup", view: "backup", sel: () => main.querySelector(".card"), titulo: "Backup", texto: "O app salva a cada alteração na pasta de dados do projeto e guarda cópias datadas na pasta de backup. Dá para fazer um backup na hora e restaurar uma cópia antiga (o app guarda antes o estado atual)." }
 ];
 const tut = { i: 0, ativo: false };
 function tutEsperar(p) {
@@ -304,7 +309,7 @@ function tutEsperar(p) {
     (function tenta() {
       const el = p.sel();
       const vista = !p.view || main.dataset.view === p.view;
-      if ((el && vista) || Date.now() - t0 > 4000) return ok(vista ? el : null);
+      if ((el && vista) || (p.opcional && vista) || Date.now() - t0 > 4000) return ok(vista ? el : null);
       setTimeout(tenta, 80);
     })();
   });
@@ -358,9 +363,9 @@ function tutFechar() {
   document.removeEventListener("keydown", tutTecla);
   window.removeEventListener("resize", tutReposicionar);
   window.removeEventListener("scroll", tutReposicionar, true);
-  try { localStorage.setItem("tutorial_visto", "1"); } catch (_) {}
+  try { localStorage.setItem("tutorial_visto_2", "1"); } catch (_) {}
 }
-function tutIniciar() {
+function tutIniciar(inicio) {
   if (tut.ativo) return;
   tut.ativo = true;
   document.body.append(h("div", { id: "tut" }, h("div", { id: "tut-foco" }),
@@ -368,7 +373,7 @@ function tutIniciar() {
   document.addEventListener("keydown", tutTecla);
   window.addEventListener("resize", tutReposicionar);
   window.addEventListener("scroll", tutReposicionar, true);
-  tutMostrar(0);
+  tutMostrar(Number.isInteger(inicio) ? inicio : 0);
 }
 
 /* ---------- Backup ---------- */
@@ -400,6 +405,27 @@ async function viewBackup() {
     h("p", { class: "mut" }, "Restaurar volta os dados daquele momento. Antes disso, o app guarda uma cópia do estado atual, então dá para desfazer."));
 }
 
+/* ---------- Aba Tutorial (para rever) ---------- */
+function viewTutorial() {
+  const grupos = [];
+  PASSOS.forEach((p, i) => {
+    let g = grupos.find((x) => x.nome === p.grupo);
+    if (!g) grupos.push((g = { nome: p.grupo, itens: [] }));
+    g.itens.push([i, p]);
+  });
+  const comecar = h("button", { type: "button", class: "botao" }, "Iniciar o tutorial passo a passo");
+  comecar.addEventListener("click", () => tutIniciar(0));
+  const raiz = h("div", {}, h("h1", {}, "Tutorial"),
+    h("p", { class: "sub" }, "Releia aqui quando quiser. O passo a passo destaca cada parte na tela. Setas do teclado avançam e voltam, Esc fecha."), comecar);
+  grupos.forEach((g) => raiz.append(h("div", { class: "card" }, h("h3", {}, g.nome),
+    g.itens.map(([i, p]) => {
+      const ver = h("button", { type: "button", class: "botao sec peq" }, "Ver na tela");
+      ver.addEventListener("click", () => tutIniciar(i));
+      return h("div", { class: "tut-item" }, h("div", {}, h("b", {}, p.titulo), h("div", { class: "mut" }, p.texto)), ver);
+    }))));
+  return raiz;
+}
+
 /* ---------- Navegação ---------- */
 function abaAtiva() {
   const [aba, arg] = (location.hash.slice(1) || "coordenadas").split("/");
@@ -415,7 +441,7 @@ async function rotear(manterRolagem) {
   try {
     perfil = await api("/api/perfil/" + perfilId);
     atualizarNav();
-    const v = ativa === "coordenadas" ? viewCoordenadas() : ativa === "diario" ? viewDiario() : ativa === "resumo" ? viewResumo() : ativa === "backup" ? await viewBackup() : await viewResumos(arg);
+    const v = ativa === "coordenadas" ? viewCoordenadas() : ativa === "diario" ? viewDiario() : ativa === "resumo" ? viewResumo() : ativa === "backup" ? await viewBackup() : ativa === "tutorial" ? viewTutorial() : await viewResumos(arg);
     main.replaceChildren(v);
     main.dataset.view = ativa;
     if (manterRolagem !== true) window.scrollTo(0, 0);
@@ -433,7 +459,6 @@ function pintarTema() {
 (async function iniciar() {
   document.body.append(h("div", { id: "msg", role: "status" }));
   pintarTema();
-  $("#lateral-baixo").append(h("button", { type: "button", class: "botao sec peq", style: "margin:4px 8px 0", onclick: tutIniciar }, "Tutorial"));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   try {
     perfis = await api("/api/perfis");
@@ -442,7 +467,7 @@ function pintarTema() {
     pintarPerfis();
     window.addEventListener("hashchange", rotear);
     await rotear();
-    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto"); } catch (_) {}
+    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto_2"); } catch (_) {}
     if (!visto) tutIniciar();
   } catch (e) { main.replaceChildren(h("div", { class: "card" }, "Não consegui carregar os dados: " + e.message + ". Confira se o servidor está rodando e se a pasta coordenadas/dados existe.")); }
 })();

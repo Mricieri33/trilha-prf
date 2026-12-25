@@ -102,3 +102,7 @@ select:disabled{opacity:.5}
 .reforco input.obs{margin:6px 0}
 
 code{display:block;background:var(--campo);border:1px solid var(--borda);border-radius:8px;padding:6px 10px;font-size:13px;word-break:break-all;margin-top:2px}
+.tut-item{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--borda)}
+.tut-item:first-of-type{border-top:0}
+.tut-item .botao{flex:none}
+@media (max-width:640px){.tut-item{flex-direction:column}}
