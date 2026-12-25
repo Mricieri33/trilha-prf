@@ -247,13 +247,22 @@ function viewResumo() {
 
 /* ---------- Resumo inteligente e flashcards Anki ---------- */
 async function viewResumos(rid) {
-  const lista = await api("/api/resumos");
+  const [lista, arq] = await Promise.all([api("/api/resumos"), api("/api/arquivos")]);
   const raiz = h("div", {}, h("h1", {}, "Resumo inteligente e flashcards Anki"),
     h("p", { class: "sub" }, "Só pontos importantes e pegadinhas. O APKG se importa no Anki (Arquivo, Importar)."));
   lista.forEach((r) => raiz.append(h("div", { class: "card" }, h("h3", {}, r.titulo), h("div", { class: "mut" }, r.materia + " · " + r.aula + " · " + r.n_pegadinhas + " pegadinhas, " + r.n_decorar + " para decorar, " + r.n_erros + " erros do Gran"),
     h("div", { style: "margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" },
       h("a", { class: "botao", href: `/baixar/${r.id}.pdf` }, "Baixar PDF"), h("a", { class: "botao", href: `/baixar/${r.id}.apkg` }, "Baixar flashcards (APKG)"),
       h("a", { class: "botao sec", href: "#resumos/" + r.id }, "Ler aqui")))));
+  const atualizar = h("button", { type: "button", class: "botao sec peq" }, "Atualizar arquivos");
+  atualizar.addEventListener("click", async () => {
+    try { await api("/api/arquivos", { method: "POST" }); aviso("Arquivos atualizados na pasta.", true); await rotear(true); } catch (err) { aviso(err.message); }
+  });
+  raiz.append(h("div", { class: "card" }, h("h3", {}, "Pasta de arquivos"),
+    h("p", { class: "mut" }, "Cada PDF e cada flashcard fica guardado no seu computador, numa pasta por matéria, com o nome do tema. É atualizado ao abrir o app e a cada download."),
+    h("code", {}, arq.pasta),
+    arq.itens.length ? tabela(["Matéria", "Arquivo", "Tipo", "Tamanho", "Atualizado"], arq.itens.map((a) => h("tr", {}, h("td", {}, a.materia), h("td", {}, a.nome), h("td", {}, a.tipo), h("td", { class: "num" }, Math.max(1, Math.round(a.bytes / 1024)) + " KB"), h("td", {}, a.data.split(" ")[0].split("-").reverse().join("/") + " " + a.data.split(" ")[1])))) : h("p", { class: "mut" }, "A pasta ainda está vazia. Clique em Atualizar arquivos."),
+    h("div", { style: "margin-top:10px" }, atualizar)));
   if (rid) raiz.append(await detalheResumo(rid));
   return raiz;
 }
@@ -300,6 +309,7 @@ const PASSOS = [
   { grupo: "Resumo", hash: "resumo", view: "resumo", sel: () => main.querySelector(".tab-wrap"), titulo: "Dia por dia", texto: "A linha clara na barra marca os 80%. Passou da linha, o dia está atingido." },
   { grupo: "Resumo", hash: "resumo", view: "resumo", opcional: true, sel: () => main.querySelector(".reforco"), titulo: "Reforço", texto: "Quando uma matéria fecha o dia abaixo de 80%, aparece um cartão aqui (e um número vermelho no menu). Passo 1: estudar o PDF da aula. Passo 2: refazer só as que errou, filtrando por Erradas no Gran, e digitar os acertos, que viram Erros refeitos no Diário. Passo 3: com o dia em 80% ou mais, rever os flashcards no Anki. Na Redação: revisar os pontos de dificuldade, refazer o texto e reavaliar." },
   { grupo: "Resumo inteligente e flashcards Anki", hash: "resumos", view: "resumos", sel: () => main.querySelector(".card"), titulo: "Resumo inteligente e flashcards Anki", texto: "Baixar PDF para ler e imprimir. Baixar flashcards (APKG) para importar no Anki (Arquivo, Importar). Ler aqui abre o resumo na tela, com as pegadinhas e os erros do Gran conferidos." },
+  { grupo: "Resumo inteligente e flashcards Anki", hash: "resumos", view: "resumos", sel: () => [...main.querySelectorAll(".card")].find((c) => c.querySelector("h3")?.textContent === "Pasta de arquivos"), titulo: "Pasta de arquivos", texto: "Todo PDF e todo flashcard fica guardado no seu computador, na pasta arquivos do projeto, separado por matéria e com o nome do tema (por exemplo: Trânsito CTB, CTB arts. 1 a 4 e Anexo I - Resumo.pdf). Atualiza ao abrir o app e a cada download. O botão Atualizar arquivos refaz tudo na hora." },
   { grupo: "Backup", hash: "backup", view: "backup", sel: () => main.querySelector(".card"), titulo: "Backup", texto: "O app salva a cada alteração na pasta de dados do projeto e guarda cópias datadas na pasta de backup. Dá para fazer um backup na hora e restaurar uma cópia antiga (o app guarda antes o estado atual)." }
 ];
 const tut = { i: 0, ativo: false };
@@ -363,7 +373,7 @@ function tutFechar() {
   document.removeEventListener("keydown", tutTecla);
   window.removeEventListener("resize", tutReposicionar);
   window.removeEventListener("scroll", tutReposicionar, true);
-  try { localStorage.setItem("tutorial_visto_2", "1"); } catch (_) {}
+  try { localStorage.setItem("tutorial_visto_3", "1"); } catch (_) {}
 }
 function tutIniciar(inicio) {
   if (tut.ativo) return;
@@ -467,7 +477,7 @@ function pintarTema() {
     pintarPerfis();
     window.addEventListener("hashchange", rotear);
     await rotear();
-    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto_2"); } catch (_) {}
+    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto_3"); } catch (_) {}
     if (!visto) tutIniciar();
   } catch (e) { main.replaceChildren(h("div", { class: "card" }, "Não consegui carregar os dados: " + e.message + ". Confira se o servidor está rodando e se a pasta coordenadas/dados existe.")); }
 })();

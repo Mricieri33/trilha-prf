@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
-from . import backup, calculo, dados, estado, exportar_anki, exportar_pdf
+from . import arquivos, backup, calculo, dados, estado, exportar_anki, exportar_pdf
 
 WEB = Path(__file__).resolve().parent / "web"
 ESTATICOS = {"/": ("index.html", "text/html; charset=utf-8"),
@@ -48,6 +48,10 @@ def _lista_resumos() -> list:
 def _info_backup() -> dict:
     return {"pasta_dados": str(estado.pasta_dados()), "pasta_backup": str(backup.pasta_backup()),
             "manter": backup.MANTER, "itens": backup.listar()}
+
+
+def _info_arquivos() -> dict:
+    return {"pasta": str(arquivos.pasta_arquivos()), "itens": arquivos.listar()}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -103,6 +107,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(_perfil_completo(m.group(1)))
             if caminho == "/api/backup":
                 return self._json(_info_backup())
+            if caminho == "/api/arquivos":
+                return self._json(_info_arquivos())
             if caminho == "/api/resumos":
                 return self._json(_lista_resumos())
             m = re.fullmatch(r"/api/resumo/([a-z0-9-]+)", caminho)
@@ -116,6 +122,10 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     corpo, _ = exportar_anki.gerar_bytes(r)
                     tipo = "application/octet-stream"
+                try:
+                    arquivos.salvar(r, m.group(2), corpo)  # guarda também uma cópia na pasta arquivos/
+                except OSError:
+                    pass
                 nome = quote(f"Resumo {r['titulo']}.{m.group(2)}")
                 return self._enviar(200, corpo, tipo,
                                     {"Content-Disposition": f"attachment; filename*=UTF-8''{nome}"})
@@ -128,6 +138,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._erro(403, "host não permitido")
         caminho = urlparse(self.path).path
         try:
+            if caminho == "/api/arquivos":
+                arquivos.atualizar_todos()
+                return self._json(_info_arquivos())
             if caminho == "/api/backup":
                 bid = backup.criar("manual")
                 if bid is None:
@@ -200,6 +213,10 @@ def servir(porta: int = 8765, rede: bool = False):
     srv = criar(porta, rede)
     try:
         backup.criar("inicio")  # cópia de segurança dos dados ao abrir o app
+    except OSError:
+        pass
+    try:
+        arquivos.atualizar_todos()  # PDFs e flashcards sempre atualizados na pasta arquivos/
     except OSError:
         pass
     print(f"Trilha PRF em http://127.0.0.1:{porta}  (Ctrl+C para sair)")

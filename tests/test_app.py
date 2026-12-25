@@ -13,7 +13,7 @@ from pathlib import Path
 _tmp = tempfile.mkdtemp()
 os.environ["COORDENADAS_DADOS"] = _tmp
 
-from coordenadas import calculo, dados, estado, exportar_anki, exportar_pdf, servidor  # noqa: E402
+from coordenadas import arquivos, calculo, dados, estado, exportar_anki, exportar_pdf, servidor  # noqa: E402
 
 
 class Dados(unittest.TestCase):
@@ -188,6 +188,25 @@ class Exportacao(unittest.TestCase):
         self.assertIn(genanki.guid_for("trilha-prf", "gran:Q1617472"), guids)
 
 
+class Arquivos(unittest.TestCase):
+    def test_nomes_pasta_e_conteudo(self):
+        n = arquivos.atualizar_todos()
+        self.assertEqual(n, 2 * len(dados.resumos()))
+        itens = arquivos.listar()
+        nomes = {(i["materia"], i["nome"]) for i in itens}
+        self.assertIn(("Trânsito CTB", "CTB arts. 1 a 4 e Anexo I - Resumo.pdf"), nomes)
+        self.assertIn(("Trânsito CTB", "CTB arts. 1 a 4 e Anexo I - Flashcards.apkg"), nomes)
+        raiz = arquivos.pasta_arquivos()
+        pdf = raiz / "Trânsito CTB" / "CTB arts. 1 a 4 e Anexo I - Resumo.pdf"
+        self.assertTrue(pdf.read_bytes().startswith(b"%PDF"))
+        self.assertTrue((raiz / "Trânsito CTB" / "CTB arts. 1 a 4 e Anexo I - Flashcards.apkg").read_bytes().startswith(b"PK"))
+        self.assertFalse([p for p in raiz.rglob(".tmp-*")])
+
+    def test_nome_seguro(self):
+        self.assertEqual(arquivos._nome('Art. 1º/2ª: "teste"?*'), "Art. 1 2 teste")
+        self.assertEqual(arquivos._nome("..."), "Sem nome")
+
+
 class Servidor(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -208,6 +227,15 @@ class Servidor(unittest.TestCase):
                 return resp.status, resp.read(), resp.headers
         except urllib.error.HTTPError as e:
             return e.code, e.read(), e.headers
+
+    def test_arquivos_api_e_download_salva_copia(self):
+        st, corpo, _ = self.req("/api/arquivos", "POST", {})
+        self.assertEqual(st, 200)
+        info = json.loads(corpo)
+        self.assertTrue(info["pasta"].endswith("arquivos"))
+        self.assertTrue(info["itens"])
+        self.assertEqual(self.req("/baixar/ctb-art-1-4.pdf")[0], 200)
+        self.assertEqual(json.loads(self.req("/api/arquivos")[1])["itens"][0]["materia"], "Trânsito CTB")
 
     def test_paginas_e_api(self):
         for c in ("/", "/app.js", "/estilo.css", "/icone.svg", "/favicon-32.png", "/icone-192.png", "/icone-512.png", "/manifesto.webmanifest", "/sw.js"):
