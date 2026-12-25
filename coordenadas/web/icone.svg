@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f3a5f"/><circle cx="32" cy="30" r="12" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 14v6M32 40v6M16 30h6M42 30h6" stroke="#f2b84b" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="30" r="3" fill="#f2b84b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Trilha PRF: caveira com quepe de policial">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#2dd4bf" stroke-opacity=".45" stroke-width="5"/>
+  <!-- caveira -->
+  <path d="M256 126 C 168 126, 124 190, 124 262 C 124 312, 150 336, 178 348 L 178 400 Q 178 428, 206 428 L 306 428 Q 334 428, 334 400 L 334 348 C 362 336, 388 312, 388 262 C 388 190, 344 126, 256 126 Z" fill="#f1f5f9"/>
+  <ellipse cx="204" cy="290" rx="36" ry="40" fill="#0f172a"/>
+  <ellipse cx="308" cy="290" rx="36" ry="40" fill="#0f172a"/>
+  <path d="M256 322 L 238 358 Q 256 366 274 358 Z" fill="#0f172a"/>
+  <path d="M214 392 V 428 M256 386 V 428 M298 392 V 428" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M190 394 H 322" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  <!-- quepe de policial -->
+  <path d="M130 204 C 130 118, 190 80, 256 80 C 322 80, 382 118, 382 204 Z" fill="#1d4ed8"/>
+  <rect x="124" y="178" width="264" height="38" rx="10" fill="#0b1220"/>
+  <path d="M144 214 Q 256 262 368 214 L 356 238 Q 256 276 156 238 Z" fill="#0b1220"/>
+  <!-- distintivo dourado -->
+  <circle cx="256" cy="134" r="30" fill="#fbbf24"/>
+  <path d="M256 114 L 262 129 L 278 130 L 266 140 L 270 156 L 256 147 L 242 156 L 246 140 L 234 130 L 250 129 Z" fill="#b45309"/>
+</svg>

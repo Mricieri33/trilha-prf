@@ -3,20 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coordenadas PRF</title>
-<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<title>Trilha PRF</title>
+<link rel="icon" type="image/svg+xml" href="/icone.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/icone-192.png">
+<link rel="manifest" href="/manifesto.webmanifest">
+<meta name="theme-color" content="#0f766e">
 <link rel="stylesheet" href="/estilo.css">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")==="dia"?"dia":"noite"}catch(_){}</script>
 </head>
 <body>
-<aside class="menu">
-  <div class="marca"><img src="/icone.svg" alt="" width="28" height="28"> Coordenadas</div>
-  <nav id="nav"></nav>
-  <div class="perfil">
-    <label for="perfil">Perfil (PRF)</label>
-    <div id="perfil" class="seletor" role="group" aria-label="Perfil"></div>
-  </div>
-</aside>
-<main id="conteudo" tabindex="-1"></main>
+<div id="app">
+  <aside id="lateral">
+    <div class="marca"><img class="logo" src="/icone.svg" alt=""><strong>Trilha PRF</strong></div>
+    <nav id="nav" aria-label="Menu"></nav>
+    <div id="lateral-baixo">
+      <div class="meta">Perfil</div>
+      <div id="perfil" class="seg-grupo" role="group" aria-label="Perfil"></div>
+      <div class="meta">Tema</div>
+      <div id="tema" class="seg-grupo" role="group" aria-label="Tema"></div>
+    </div>
+  </aside>
+  <main id="conteudo" tabindex="-1"></main>
+</div>
 <script src="/app.js"></script>
 </body>
 </html>

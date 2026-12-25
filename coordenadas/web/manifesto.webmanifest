@@ -1,0 +1,15 @@
+{
+  "name": "Trilha PRF",
+  "short_name": "Trilha PRF",
+  "description": "Coordenadas de estudo, Diário, Resumo e Anki para a PRF",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a1112",
+  "theme_color": "#0f766e",
+  "icons": [
+    {"src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

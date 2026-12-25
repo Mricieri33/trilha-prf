@@ -1,5 +1,6 @@
 """Servidor local (só 127.0.0.1). Sem login, sem internet: o app nunca acessa o Gran."""
 import json
+import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,8 +13,16 @@ ESTATICOS = {"/": ("index.html", "text/html; charset=utf-8"),
              "/index.html": ("index.html", "text/html; charset=utf-8"),
              "/app.js": ("app.js", "text/javascript; charset=utf-8"),
              "/estilo.css": ("estilo.css", "text/css; charset=utf-8"),
-             "/icone.svg": ("icone.svg", "image/svg+xml")}
-HOSTS_OK = re.compile(r"^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$")
+             "/icone.svg": ("icone.svg", "image/svg+xml"),
+             "/favicon-32.png": ("favicon-32.png", "image/png"),
+             "/icone-192.png": ("icone-192.png", "image/png"),
+             "/icone-512.png": ("icone-512.png", "image/png"),
+             "/manifesto.webmanifest": ("manifesto.webmanifest", "application/manifest+json"),
+             "/sw.js": ("sw.js", "text/javascript; charset=utf-8")}
+HOSTS_LOCAIS = re.compile(r"^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$")
+IPV4 = re.compile(r"^\d{1,3}(\.\d{1,3}){3}(:\d+)?$")
+# Modo rede (--rede): aceita também IPs e os nomes listados em COORDENADAS_HOSTS (ex.: nome do Tailscale).
+CONFIG = {"rede": False}
 
 
 def _perfil_completo(pid: str) -> dict:
@@ -37,13 +46,22 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _host_ok(self) -> bool:
-        return bool(HOSTS_OK.match(self.headers.get("Host", "")))
+        host = self.headers.get("Host", "")
+        if HOSTS_LOCAIS.match(host):
+            return True
+        if not CONFIG["rede"]:
+            return False
+        if IPV4.match(host):
+            return True
+        nome = host.rsplit(":", 1)[0].lower() if ":" in host and not host.endswith("]") else host.lower()
+        extras = {h.strip().lower() for h in os.environ.get("COORDENADAS_HOSTS", "").split(",") if h.strip()}
+        return nome in extras
 
     def _enviar(self, status, corpo: bytes, tipo, extra=None):
         self.send_response(status)
         self.send_header("Content-Type", tipo)
         self.send_header("Content-Length", str(len(corpo)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", "no-cache")
         self.send_header("X-Content-Type-Options", "nosniff")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
@@ -118,13 +136,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._erro(400, str(e))
 
 
-def criar(porta: int = 8765) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer(("127.0.0.1", porta), Handler)
+def criar(porta: int = 8765, rede: bool = False) -> ThreadingHTTPServer:
+    CONFIG["rede"] = rede
+    return ThreadingHTTPServer(("0.0.0.0" if rede else "127.0.0.1", porta), Handler)
 
 
-def servir(porta: int = 8765):
-    srv = criar(porta)
-    print(f"Coordenadas em http://127.0.0.1:{porta}  (Ctrl+C para sair)")
+def servir(porta: int = 8765, rede: bool = False):
+    srv = criar(porta, rede)
+    print(f"Trilha PRF em http://127.0.0.1:{porta}  (Ctrl+C para sair)")
+    if rede:
+        print("Modo rede ligado: outros aparelhos da sua rede podem abrir este endereço. Use só em rede de confiança.")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

@@ -29,3 +29,9 @@ O que você anota no Diário fica em `dados/` (pasta ignorada pelo Git). Para ou
 
 ## Testes
 `python3 -m unittest discover -s tests`
+
+## Instalar como app (ícone no PC e no celular)
+
+- **PC (Chrome ou Edge):** com o app rodando, abra http://127.0.0.1:8765 e clique no ícone de instalar na barra de endereço (ou menu, "Instalar Trilha PRF"). Vira um ícone com janela própria. O servidor precisa estar rodando para abrir os dados.
+- **Celular:** o celular não alcança o 127.0.0.1 do PC. Rode com `python3 -m coordenadas --rede` e abra no celular o endereço do PC pela rede (ex.: IP do Tailscale). Para instalar no celular o Chrome exige HTTPS; sem HTTPS dá para criar o atalho, mas não o app completo.
+- Variável `COORDENADAS_HOSTS` (nomes separados por vírgula) libera nomes de máquina extras no modo rede.

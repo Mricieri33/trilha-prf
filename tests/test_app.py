@@ -24,6 +24,10 @@ class Dados(unittest.TestCase):
             self.assertEqual(len(p["diario"]), 17)
             self.assertTrue(p["curso"]["link"].startswith("https://www.grancursosonline.com.br/aluno/curso/s/"))
             self.assertTrue(p["curso"]["codigo"].isdigit())
+            self.assertNotIn("outros_cursos", p)
+            for x in p["coordenadas"]:
+                if x["pdf"].startswith("Sem PDF"):
+                    self.assertIn("anote os pontos importantes", x["pdf"].lower())
 
     def test_cursos_do_perfil(self):
         self.assertEqual(dados.perfil("ingles")["curso"]["codigo"], "206563")
@@ -135,7 +139,7 @@ class Servidor(unittest.TestCase):
             return e.code, e.read(), e.headers
 
     def test_paginas_e_api(self):
-        for c in ("/", "/app.js", "/estilo.css", "/icone.svg"):
+        for c in ("/", "/app.js", "/estilo.css", "/icone.svg", "/favicon-32.png", "/icone-192.png", "/icone-512.png", "/manifesto.webmanifest", "/sw.js"):
             self.assertEqual(self.req(c)[0], 200, c)
         self.assertEqual(len(json.loads(self.req("/api/perfis")[1])), 2)
         self.assertEqual(json.loads(self.req("/api/perfil/ingles")[1])["curso"]["codigo"], "206563")
@@ -155,6 +159,14 @@ class Servidor(unittest.TestCase):
         st, corpo, _ = self.req("/baixar/ctb-art-1-4.apkg")
         self.assertEqual((st, corpo[:2]), (200, b"PK"))
         self.assertEqual(self.req("/baixar/nao-existe.pdf")[0], 404)
+
+    def test_instalavel(self):
+        m = json.loads(self.req("/manifesto.webmanifest")[1])
+        self.assertEqual(m["display"], "standalone")
+        self.assertEqual(m["name"], "Trilha PRF")
+        for ic in m["icons"]:
+            self.assertEqual(self.req(ic["src"])[0], 200, ic["src"])
+        self.assertIn(b"fetch", self.req("/sw.js")[1])
 
     def test_host_estranho_recusado(self):
         self.assertEqual(self.req("/api/perfis", host="evil.example.com")[0], 403)

@@ -7,18 +7,10 @@
    "nome": "PRF - Polícia Rodoviária Federal - Policial Rodoviário Federal - com Opção de Inglês (Com Orientações para o TAF)",
    "codigo": "206563",
    "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-prf-policial-rodoviario-federal-preparacao-total-com-opcao-de-ingles-e-taf",
-   "base": "Pré-edital. Base e data da última atualização: a confirmar na página do curso.",
-   "observacao": "Não aparece em Meus cursos: abrir pelo link."
+   "base": "Pré-edital. Base e data de atualização: a confirmar.",
+   "observacao": "Não aparece em Meus cursos: abra pelo botão."
   },
-  "outros_cursos": [
-   {
-    "nome": "2 em 1 - PF e PRF, com Opção de Inglês (Pré-edital)",
-    "codigo": "191813",
-    "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-2-em-1-pf-e-prf-preparacao-total-para-agente-de-policia-e-policial-rodoviario-federal-com-opcao-de-ingles",
-    "base": "Baseado nos editais da PF (2025 e 2021); atualizado em 06/2026"
-   }
-  ],
-  "aviso_edital": "Até 25/12/2026 não há edital novo da PRF publicado. Os cursos do Gran são pré-edital. Quando o edital sair, rever o curso e a lista de matérias.",
+  "aviso_edital": "Sem edital novo da PRF até 25/12/2026. Os cursos são pré-edital: rever quando o edital sair.",
   "coordenadas": [
    {
     "dia": 1,
@@ -37,7 +29,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 1: Apresentação e Ortografia (31:42)",
     "duracao": 32,
-    "pdf": "Sem PDF de ortografia na lista; usar só o vídeo",
+    "pdf": "Sem PDF: use só o vídeo e anote os pontos importantes",
     "caderno": "Caderno de questões de Língua Portuguesa. Fazer 10 de ortografia",
     "meta": 0.8,
     "resumo": null
@@ -70,7 +62,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 2: Acentuação (35:37)",
     "duracao": 36,
-    "pdf": "Sem PDF de acentuação na lista; usar só o vídeo",
+    "pdf": "Sem PDF: use só o vídeo e anote os pontos importantes",
     "caderno": "Caderno da aula 2. Fazer 10",
     "meta": 0.8,
     "resumo": null
@@ -103,7 +95,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 3: Acentuação - Exercícios (51:36)",
     "duracao": 52,
-    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "pdf": "Sem PDF: o vídeo já é de exercícios. Anote os pontos importantes",
     "caderno": "Caderno da aula 3. Fazer 10",
     "meta": 0.8,
     "resumo": null
@@ -136,7 +128,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 4: Hífen (32:46)",
     "duracao": 33,
-    "pdf": "Sem PDF de hífen na lista; usar só o vídeo",
+    "pdf": "Sem PDF: use só o vídeo e anote os pontos importantes",
     "caderno": "Caderno da aula 4. Fazer 10",
     "meta": 0.8,
     "resumo": null
@@ -147,7 +139,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 5: Hífen - Exercícios (27:13)",
     "duracao": 27,
-    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "pdf": "Sem PDF: o vídeo já é de exercícios. Anote os pontos importantes",
     "caderno": "Caderno da aula 5. Fazer 10",
     "meta": 0.8,
     "resumo": null
@@ -418,18 +410,10 @@
    "nome": "PRF - Polícia Rodoviária Federal - Policial Rodoviário Federal - com Opção de Espanhol (Com Orientações para o TAF) (Pré-edital)",
    "codigo": "195694",
    "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-prf-policial-rodoviario-federal-preparacao-total-com-opcao-de-espanhol-e-taf",
-   "base": "Baseado no Edital PRF nº 1, de 18/01/2021 (com adaptações). Data da última atualização: a confirmar.",
-   "observacao": "Não aparece em Meus cursos: abrir pelo link."
+   "base": "Pré-edital, base: edital PRF nº 1/2021 (com adaptações).",
+   "observacao": "Não aparece em Meus cursos: abra pelo botão."
   },
-  "outros_cursos": [
-   {
-    "nome": "PRF com Opção de Espanhol (Pré-edital)",
-    "codigo": "194522",
-    "link": "https://www.grancursosonline.com.br/aluno/curso/s/operacao-prf-policial-rodoviario-federal-preparacao-total-com-opcao-de-espanhol",
-    "base": "Atualizado em 06/2026"
-   }
-  ],
-  "aviso_edital": "Até 25/12/2026 não há edital novo da PRF publicado. Os cursos do Gran são pré-edital. Quando o edital sair, rever o curso e a lista de matérias.",
+  "aviso_edital": "Sem edital novo da PRF até 25/12/2026. Os cursos são pré-edital: rever quando o edital sair.",
   "coordenadas": [
    {
     "dia": 1,
@@ -448,7 +432,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 1: Apresentação e Ortografia (31:42)",
     "duracao": 32,
-    "pdf": "Sem PDF de ortografia na lista; usar só o vídeo",
+    "pdf": "Sem PDF: use só o vídeo e anote os pontos importantes",
     "caderno": "Caderno de questões de Língua Portuguesa. Fazer 10 de ortografia",
     "meta": 0.8,
     "resumo": null
@@ -481,7 +465,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 2: Acentuação (35:37)",
     "duracao": 36,
-    "pdf": "Sem PDF de acentuação na lista; usar só o vídeo",
+    "pdf": "Sem PDF: use só o vídeo e anote os pontos importantes",
     "caderno": "Caderno da aula 2. Fazer 10",
     "meta": 0.8,
     "resumo": null
@@ -514,7 +498,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 3: Acentuação - Exercícios (51:36)",
     "duracao": 52,
-    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "pdf": "Sem PDF: o vídeo já é de exercícios. Anote os pontos importantes",
     "caderno": "Caderno da aula 3. Fazer 10",
     "meta": 0.8,
     "resumo": null
@@ -547,7 +531,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 4: Hífen (32:46)",
     "duracao": 33,
-    "pdf": "Sem PDF de hífen na lista; usar só o vídeo",
+    "pdf": "Sem PDF: use só o vídeo e anote os pontos importantes",
     "caderno": "Caderno da aula 4. Fazer 10",
     "meta": 0.8,
     "resumo": null
@@ -558,7 +542,7 @@
     "onde": "Língua Portuguesa > Videoaulas",
     "videos": "Aula 5: Hífen - Exercícios (27:13)",
     "duracao": 27,
-    "pdf": "Sem PDF; o vídeo já é de exercícios",
+    "pdf": "Sem PDF: o vídeo já é de exercícios. Anote os pontos importantes",
     "caderno": "Caderno da aula 5. Fazer 10",
     "meta": 0.8,
     "resumo": null
