@@ -65,7 +65,7 @@ def montar(resumo: dict) -> tuple:
     for it in resumo["erros"]:
         conf = it["conferencia"]
         tags = ["PRF", "CTB", "erro"] + it["tags"]
-        if conf["veredito"] != "confere" or "gabarito" in conf["gabarito_gran"]:
+        if conf["veredito"] != "confere" or not conf.get("gabarito_conferido"):
             tags.append("conferir-gabarito")
         erros.add_note(_nota("gran:" + it["id"], it["frente"], it["gabarito"], it["motivo"], it["fonte"], tags))
         n += 1

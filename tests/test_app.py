@@ -99,6 +99,8 @@ class Exportacao(unittest.TestCase):
         self.assertEqual((total, unicos), (48, 48))
         self.assertEqual(c.execute("select count(*) from notes where tags like '% erro %'").fetchone()[0], 6)
         self.assertEqual(c.execute("select count(*) from notes where flds like '%Q4785079%'").fetchone()[0], 1)
+        # gabarito dos 6 erros confirmado pelo Gran: sem etiqueta de conferência nos erros
+        self.assertEqual(c.execute("select count(*) from notes where tags like '% erro %' and tags like '%conferir%'").fetchone()[0], 0)
 
     def test_guids_iguais_aos_do_baralho_anterior(self):
         # mesmo identificador de antes: importar de novo atualiza, não duplica
