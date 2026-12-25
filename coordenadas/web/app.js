@@ -9,6 +9,7 @@ const ICONES = {
 };
 const MENU = [["coordenadas", "Coordenadas"], ["diario", "Diário"], ["resumo", "Resumo"], ["resumos", "Resumo inteligente e flashcards Anki"]];
 const VEREDITOS = { confere: ["Confere com a lei", "ok"], erro_gran: ["Erro do Gran", "erro"], informacao_antiga: ["Informação antiga", "aviso"], a_confirmar: ["A confirmar", "aviso"] };
+const NIVEIS = [["muito_facil", "Muito fácil", 1.0], ["facil", "Fácil", 0.8], ["medio", "Médio", 0.6], ["dificil", "Difícil", 0.4], ["muito_dificil", "Muito difícil", 0.2]];
 let perfis = [], perfilId = null, perfil = null;
 
 function h(tag, attrs, ...filhos) {
@@ -78,6 +79,8 @@ function viewCoordenadas() {
 /* ---------- Diário ---------- */
 function calcLinha(i) {
   const e = perfil.estado[String(i)] || {};
+  const nv = (perfil.niveis || {})[String(i)];
+  if (nv) return nv.percentual;
   const ef = (perfil.efetivos || {})[String(i)];
   return e.questoes ? (ef ? ef.acertos : e.acertos || 0) / e.questoes : null;
 }
@@ -92,6 +95,12 @@ function bannerReforco() {
   return pend ? h("div", { class: "card aviso-reforco" }, h("b", {}, pend + (pend === 1 ? " reforço pendente. " : " reforços pendentes. ")), h("a", { href: "#resumo" }, "Ver os passos no Resumo")) : null;
 }
 function atualizarBannerReforco() { const b = $("#banner-reforco"); if (b) b.replaceChildren(...[bannerReforco()].filter(Boolean)); }
+function dicaRedacao(i) {
+  const nv = (perfil.niveis || {})[String(i)];
+  if (!nv) return "";
+  if (nv.percentual >= 0.8) return "Pode passar para o próximo tema.";
+  return "Revise os principais pontos de dificuldade e refaça o texto (veja o reforço no Resumo).";
+}
 function viewDiario() {
   const linhas = []; let ultimo = null;
   perfil.diario.forEach((l, i) => {
@@ -113,10 +122,26 @@ function viewDiario() {
     };
     [q, a, g].forEach((x) => x.addEventListener("change", salvar));
     setTimeout(() => pintar(i));
+    if (l.materia === "Redação") {
+      const sel = h("select", { "aria-label": "Como foi o tema", class: "nivel" },
+        h("option", { value: "" }, "Como foi o tema?"),
+        NIVEIS.map(([k, nome, v]) => h("option", { value: k, selected: e.nivel === k ? true : null }, nome + " (" + Math.round(v * 100) + "%)")));
+      sel.addEventListener("change", async () => {
+        try {
+          perfil = await api(`/api/perfil/${perfilId}/diario/${i}`, { method: "PUT", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nivel: sel.value, obs: e.obs ?? "" }) });
+          pintar(i); atualizarNav(); atualizarBannerReforco(); dica.replaceChildren(dicaRedacao(i)); aviso("Salvo.", true);
+        } catch (err) { sel.value = e.nivel ?? ""; aviso(err.message); }
+      });
+      const dica = h("div", { class: "mut" }, dicaRedacao(i));
+      linhas.push(h("tr", {}, h("td", {}, h("b", {}, l.materia), h("div", { class: "mut" }, l.atividade)), h("td", { class: "num" }, l.min_previstos),
+        h("td", { colspan: 3 }, sel, dica), h("td", { "data-p": i, class: "num" })));
+      return;
+    }
     linhas.push(h("tr", {}, h("td", {}, h("b", {}, l.materia), h("div", { class: "mut" }, l.atividade)), h("td", { class: "num" }, l.min_previstos),
       h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { class: "num" }, g), h("td", { "data-p": i, class: "num" })));
   });
-  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Erros refeitos: quantas das que você errou acertou ao refazer (o reforço preenche sozinho, e você pode ajustar). Salva sozinho. Verde = 80% ou mais."),
+  return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Na Redação, escolha como foi o tema. Erros refeitos: quantas das que você errou acertou ao refazer (o reforço preenche sozinho, e você pode ajustar). Salva sozinho. Verde = 80% ou mais."),
     h("div", { id: "banner-reforco" }, bannerReforco()),
     tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "Erros refeitos", "%"], linhas, [1, 2, 3, 4, 5]));
 }
@@ -126,12 +151,35 @@ function pendentes() { return (perfil.reforcos || []).filter((r) => !r.feito).le
 async function salvarReforco(r, campos) {
   try {
     perfil = await api(`/api/perfil/${perfilId}/reforco`, { method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ dia: r.dia, materia: r.materia, leitura: campos.leitura, flashcards: campos.flashcards, questoes: campos.questoes, acertos: campos.acertos }) });
+      body: JSON.stringify({ dia: r.dia, materia: r.materia, ...campos }) });
     aviso("Salvo.", true);
     await rotear(true);
   } catch (err) { aviso(err.message); await rotear(true); }
 }
+function cartaoRedacao(r) {
+  const rv = h("input", { type: "checkbox", id: `rv-${r.dia}`, checked: r.revisado ? true : null });
+  const rf = h("input", { type: "checkbox", id: `rf-${r.dia}`, checked: r.refeito ? true : null });
+  const pt = h("input", { type: "text", class: "obs", maxlength: 1000, value: r.pontos || "", placeholder: "ex.: estrutura da conclusão, coesão entre parágrafos", "aria-label": "Pontos de dificuldade" });
+  const nr = h("select", { "aria-label": "Como ficou o texto refeito", disabled: r.refeito ? null : true },
+    h("option", { value: "" }, "Como ficou o texto refeito?"),
+    NIVEIS.map(([k, nome, v]) => h("option", { value: k, selected: r.nivel_refeito === k ? true : null }, nome + " (" + Math.round(v * 100) + "%)")));
+  const enviar = () => salvarReforco(r, { revisado: rv.checked, refeito: rf.checked, pontos: pt.value, nivel_refeito: nr.value });
+  [rv, rf, pt, nr].forEach((x) => x.addEventListener("change", enviar));
+  return h("div", { class: "card reforco" },
+    h("div", { class: "dia-topo", style: "margin:-16px -18px 12px;border-radius:14px 14px 0 0" }, "Redação · Dia " + r.dia,
+      h("span", { class: r.feito ? "ok" : "erro" }, r.feito ? "Reforço feito" : "Pendente · " + r.nivel_nome + " (" + pct(r.percentual) + ")")),
+    r.tema ? h("p", { class: "mut", style: "margin-top:0" }, "Tema: " + r.tema) : null,
+    h("ol", { class: "passos" },
+      h("li", {}, h("b", {}, "Revise os principais pontos de dificuldade"), h("div", { class: "mut" }, "Anote o que pesou e releia o PDF da aula nesses pontos."), pt,
+        h("label", { class: "marca-feito", for: rv.id }, rv, " Pontos revistos")),
+      h("li", {}, h("b", {}, "Refaça o texto"), h("div", { class: "mut" }, "Escreva de novo, aplicando o que revisou (até 30 linhas)."),
+        h("label", { class: "marca-feito", for: rf.id }, rf, " Texto refeito")),
+      h("li", {}, h("b", {}, "Avalie o texto refeito"), h("div", { class: "linha-nova" }, nr),
+        h("div", { class: "pct-dia " + classePct(r.percentual_depois, 0.8) }, "% do tema agora: " + pct(r.percentual_depois), r.nivel_refeito ? h("span", { class: "mut" }, " (era " + pct(r.percentual) + ")") : null),
+        h("div", { class: "mut" }, "O reforço fecha quando o texto refeito chegar a Fácil (80%) ou mais."))));
+}
 function cartaoReforco(r) {
+  if (r.tipo === "redacao") return cartaoRedacao(r);
   // Ordem: 1) ler o artigo no PDF, 2) refazer as erradas até o dia chegar a 80%, 3) rever os flashcards.
   const travaF = !(r.percentual_depois >= 0.8);
   const lt = h("input", { type: "checkbox", id: `lt-${r.dia}-${r.materia}`, checked: r.leitura ? true : null });
@@ -189,7 +237,9 @@ function viewResumo() {
     h("div", { class: "grade" },
       h("div", { class: "card" }, h("div", { class: "meta" }, "Acertos na semana"), h("div", { class: "grande " + classePct(s.percentual, c.meta) }, pct(s.percentual) || "sem dados")),
       h("div", { class: "card" }, h("div", { class: "meta" }, "Questões feitas"), h("div", { class: "grande" }, s.questoes)),
-      h("div", { class: "card" }, h("div", { class: "meta" }, "Minutos previstos"), h("div", { class: "grande" }, s.min_previstos))),
+      h("div", { class: "card" }, h("div", { class: "meta" }, "Minutos previstos"), h("div", { class: "grande" }, s.min_previstos)),
+      c.redacao && c.redacao.textos ? h("div", { class: "card" }, h("div", { class: "meta" }, "Redação: média de " + c.redacao.textos + (c.redacao.textos === 1 ? " texto" : " textos")),
+        h("div", { class: "grande " + classePct(c.redacao.media, c.meta) }, pct(c.redacao.media))) : null),
     tabela(["Dia", "Questões", "Acertos", "%", "", "Resultado"], linhas, [1, 2, 3]));
 }
 

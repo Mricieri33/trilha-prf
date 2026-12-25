@@ -84,7 +84,7 @@ class Estado(unittest.TestCase):
 
     def test_salva_e_le(self):
         estado.salvar_linha("espanhol", 2, 17, {"questoes": "20", "acertos": "17", "obs": "art. 1"})
-        self.assertEqual(estado.ler("espanhol")["2"], {"questoes": 20, "acertos": 17, "agregados": None, "obs": "art. 1"})
+        self.assertEqual(estado.ler("espanhol")["2"], {"questoes": 20, "acertos": 17, "agregados": None, "nivel": None, "obs": "art. 1"})
 
 
 class Exportacao(unittest.TestCase):
@@ -213,7 +213,7 @@ class Servidor(unittest.TestCase):
         PUTL = lambda c: self.req("/api/perfil/ingles/diario/0", "PUT", c)
         PUTL({"questoes": 20, "acertos": 10})
         st, corpo, _ = self.req("/api/perfil/ingles")
-        r = json.loads(corpo)["reforcos"]
+        r = [x for x in json.loads(corpo)["reforcos"] if x.get("tipo") != "redacao"]  # (o estado é compartilhado entre os testes do servidor)
         self.assertEqual(len(r), 1)
         self.assertEqual(r[0]["materia"], "Trânsito (CTB)")
         self.assertTrue(r[0]["baralho"].startswith("PRF::"))
@@ -221,6 +221,7 @@ class Servidor(unittest.TestCase):
         # os acertos do reforço vão para a coluna Erros refeitos do Diário e atualizam o %
         self.assertEqual(PUT({"leitura": False, "flashcards": False, "questoes": 10, "acertos": 4}), 200)
         pf = json.loads(self.req("/api/perfil/ingles")[1])
+        pf["reforcos"] = [x for x in pf["reforcos"] if x.get("tipo") != "redacao"]
         self.assertEqual(pf["estado"]["0"]["agregados"], 4)
         self.assertEqual(pf["efetivos"]["0"]["acertos"], 14)
         self.assertEqual(pf["calculo"]["dias"][0]["acertos"], 14)
@@ -228,17 +229,54 @@ class Servidor(unittest.TestCase):
         self.assertEqual(PUT({"leitura": False, "flashcards": True, "questoes": 10, "acertos": 6}), 400)  # falta estudar o PDF
         self.assertEqual(PUT({"leitura": True, "flashcards": True, "questoes": 10, "acertos": 6}), 200)   # 16/20 = 80%
         pf = json.loads(self.req("/api/perfil/ingles")[1])
-        self.assertTrue(pf["reforcos"][0]["feito"])
+        self.assertTrue([x for x in pf["reforcos"] if x.get("tipo") != "redacao"][0]["feito"])
         self.assertEqual(pf["efetivos"]["0"]["acertos"], 16)
         self.assertEqual(PUT({"leitura": True, "flashcards": True, "questoes": 10, "acertos": 11}), 400)  # mais que as erradas
         # edição manual da coluna no Diário continua valendo
         self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 7})[0], 200)
-        self.assertEqual(json.loads(self.req("/api/perfil/ingles")[1])["reforcos"][0]["bonus"], 7)
+        self.assertEqual([x for x in json.loads(self.req("/api/perfil/ingles")[1])["reforcos"] if x.get("tipo") != "redacao"][0]["bonus"], 7)
         self.assertEqual(PUTL({"questoes": 20, "acertos": 10, "agregados": 11})[0], 400)
         for ruim in ({"dia": 1, "materia": "Inventada", "leitura": True, "flashcards": True},
                      {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": "sim"},
                      {"dia": 1, "materia": "Trânsito (CTB)", "leitura": True, "flashcards": True, "questoes": 5, "acertos": 9}):
             self.assertEqual(self.req("/api/perfil/ingles/reforco", "PUT", ruim)[0], 400)
+
+    def test_redacao_niveis_e_reforco(self):
+        from coordenadas import calculo
+        diario = [{"dia": 1, "materia": "Redação", "min_previstos": 70}, {"dia": 3, "materia": "Redação", "min_previstos": 80}]
+        coord = [{"dia": 1, "materia": "Redação", "pdf": "PDF + tema 1 da tabela Redação abaixo"}]
+        temas = [["2018", "PRF", "Tema Um", "aspectos", "A fazer"]]
+        est = {"0": {"nivel": "medio"}, "1": {"nivel": "facil"}}
+        nv = calculo.niveis(diario, est)
+        self.assertEqual((nv["0"]["percentual"], nv["1"]["percentual"]), (0.6, 0.8))
+        r = calculo.reforcos_redacao(diario, coord, temas, est)
+        self.assertEqual(len(r), 1)  # só o Médio (60%) pede reforço; Fácil (80%) passa
+        self.assertEqual((r[0]["dia"], r[0]["tema"], r[0]["nivel_nome"], r[0]["feito"]), (1, "Tema Um", "Médio", False))
+        est["reforcos"] = {"1|Redação": {"revisado": True, "refeito": True, "nivel_refeito": "medio", "pontos": "conclusão"}}
+        self.assertFalse(calculo.reforcos_redacao(diario, coord, temas, est)[0]["feito"])  # refez e ainda ficou em 60%
+        est["reforcos"]["1|Redação"]["nivel_refeito"] = "muito_facil"
+        r = calculo.reforcos_redacao(diario, coord, temas, est)[0]
+        self.assertTrue(r["feito"])
+        self.assertEqual(r["percentual_depois"], 1.0)
+        self.assertEqual(calculo.resumo_redacao(diario, est), {"textos": 2, "media": 0.9})  # (100% refeito + 80%) / 2
+        est["reforcos"]["1|Redação"]["revisado"] = False
+        self.assertFalse(calculo.reforcos_redacao(diario, coord, temas, est)[0]["feito"])
+
+    def test_redacao_servidor(self):
+        idx = next(i for i, l in enumerate(json.loads(self.req("/api/perfil/ingles")[1])["diario"]) if l["materia"] == "Redação")
+        self.assertEqual(self.req(f"/api/perfil/ingles/diario/{idx}", "PUT", {"nivel": "ótimo"})[0], 400)
+        self.assertEqual(self.req(f"/api/perfil/ingles/diario/{idx}", "PUT", {"nivel": "dificil"})[0], 200)
+        pf = json.loads(self.req("/api/perfil/ingles")[1])
+        self.assertEqual(pf["niveis"][str(idx)]["percentual"], 0.4)
+        red = [r for r in pf["reforcos"] if r["tipo"] == "redacao"]
+        self.assertEqual(len(red), 1)
+        dia = red[0]["dia"]
+        PUT = lambda c: self.req("/api/perfil/ingles/reforco", "PUT", {"dia": dia, "materia": "Redação", **c})[0]
+        self.assertEqual(PUT({"revisado": True, "refeito": False, "nivel_refeito": "facil", "pontos": "x"}), 400)  # avaliar antes de refazer
+        self.assertEqual(PUT({"revisado": True, "refeito": True, "nivel_refeito": "facil", "pontos": "estrutura"}), 200)
+        pf = json.loads(self.req("/api/perfil/ingles")[1])
+        self.assertTrue([r for r in pf["reforcos"] if r["tipo"] == "redacao"][0]["feito"])
+        self.assertEqual(pf["calculo"]["redacao"]["media"], 0.8)
 
     def test_instalavel(self):
         m = json.loads(self.req("/manifesto.webmanifest")[1])

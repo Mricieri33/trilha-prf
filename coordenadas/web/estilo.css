@@ -96,3 +96,7 @@ a{color:var(--acento)}
 .mini-passos li{margin:2px 0}
 
 .pct-dia{font-size:20px;font-weight:800;margin:6px 0}
+
+select{font:inherit;color:var(--txt);background:var(--campo);border:1px solid var(--borda);border-radius:8px;padding:6px 8px;max-width:100%}
+select:disabled{opacity:.5}
+.reforco input.obs{margin:6px 0}

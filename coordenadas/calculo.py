@@ -99,3 +99,52 @@ def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> l
                       "baralho": baralho, "flashcards": flash, "leitura": leitura, "material": coord.get("pdf", "") if coord else "", "novo_questoes": q, "novo_acertos": a,
                       "feito": feito, "bonus": bonus, "faltam": faltam, "restantes": g["q"] - g["a"] - bonus, "percentual_depois": depois})
     return lista
+
+
+# Redação não tem gabarito: o aluno escolhe como foi o tema e cada nível vale um %.
+NIVEIS = {"muito_facil": 1.0, "facil": 0.8, "medio": 0.6, "dificil": 0.4, "muito_dificil": 0.2}
+NOMES_NIVEL = {"muito_facil": "Muito fácil", "facil": "Fácil", "medio": "Médio", "dificil": "Difícil", "muito_dificil": "Muito difícil"}
+
+
+def niveis(diario: list, estado: dict) -> dict:
+    """% de cada linha de Redação: o nível refeito (se houver) vale no lugar do primeiro."""
+    saida = {}
+    for idx, linha in enumerate(diario):
+        if linha.get("materia") != "Redação":
+            continue
+        n = estado.get(str(idx), {}).get("nivel")
+        if n not in NIVEIS:
+            continue
+        refeito = estado.get("reforcos", {}).get(f"{linha['dia']}|Redação", {}).get("nivel_refeito")
+        saida[str(idx)] = {"nivel": n, "original": NIVEIS[n],
+                           "percentual": NIVEIS[refeito] if refeito in NIVEIS else NIVEIS[n]}
+    return saida
+
+
+def resumo_redacao(diario: list, estado: dict) -> dict:
+    v = [x["percentual"] for x in niveis(diario, estado).values()]
+    return {"textos": len(v), "media": sum(v) / len(v) if v else None}
+
+
+def reforcos_redacao(diario: list, coordenadas: list, temas: list, estado: dict) -> list:
+    """Redação abaixo de 80%: rever os pontos de dificuldade e refazer o texto. Fecha quando o texto refeito chega a 80%."""
+    import re
+    lista = []
+    for idx, x in sorted(niveis(diario, estado).items(), key=lambda kv: int(kv[0])):
+        if x["original"] >= META:
+            continue
+        linha = diario[int(idx)]
+        sv = estado.get("reforcos", {}).get(f"{linha['dia']}|Redação", {})
+        coord = next((c for c in coordenadas if c["dia"] == linha["dia"] and c["materia"] == "Redação"), None)
+        m = re.search(r"tema (\d+)", coord.get("pdf", "")) if coord else None
+        tema = ""
+        if m and 0 < int(m.group(1)) <= len(temas):
+            tema = temas[int(m.group(1)) - 1][2]
+        revisado, refeito = bool(sv.get("revisado")), bool(sv.get("refeito"))
+        nr = sv.get("nivel_refeito") if sv.get("nivel_refeito") in NIVEIS else None
+        lista.append({"tipo": "redacao", "dia": linha["dia"], "materia": "Redação", "tema": tema,
+                      "nivel": x["nivel"], "nivel_nome": NOMES_NIVEL[x["nivel"]], "percentual": x["original"],
+                      "pontos": sv.get("pontos", ""), "revisado": revisado, "refeito": refeito, "nivel_refeito": nr,
+                      "percentual_depois": NIVEIS[nr] if nr else x["original"],
+                      "feito": revisado and refeito and nr is not None and NIVEIS[nr] >= META})
+    return lista

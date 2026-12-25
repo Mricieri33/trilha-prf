@@ -32,7 +32,10 @@ def _perfil_completo(pid: str) -> dict:
     p["calculo"] = calculo.resumo_dias(p["diario"], est)
     baralhos = {r["materia"]: r["deck"] for r in dados.resumos().values() if r.get("deck")}
     p["efetivos"] = calculo.efetivos(p["diario"], est)
-    p["reforcos"] = calculo.reforcos(p["diario"], p["coordenadas"], est, baralhos)
+    p["niveis"] = calculo.niveis(p["diario"], est)
+    p["reforcos"] = (calculo.reforcos(p["diario"], p["coordenadas"], est, baralhos)
+                     + calculo.reforcos_redacao(p["diario"], p["coordenadas"], p["temas_redacao"], est))
+    p["calculo"]["redacao"] = calculo.resumo_redacao(p["diario"], est)
     return p
 
 
@@ -139,6 +142,9 @@ class Handler(BaseHTTPRequestHandler):
                 item = next((x for x in _perfil_completo(pid)["reforcos"] if x["dia"] == dia and x["materia"] == materia), None)
                 if item is None:
                     raise ValueError("essa matéria não está abaixo de 80% neste dia")
+                if item.get("tipo") == "redacao":
+                    estado.salvar_reforco_redacao(pid, dia, corpo)
+                    return self._json(_perfil_completo(pid))
                 na = int(corpo.get("acertos") or 0)
                 if na > item["erradas"]:
                     raise ValueError(f"acertos não pode passar das questões que você errou ({item['erradas']})")

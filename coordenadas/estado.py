@@ -6,6 +6,7 @@ import threading
 from pathlib import Path
 
 _trava = threading.Lock()
+NIVEIS_VALIDOS = {"muito_facil", "facil", "medio", "dificil", "muito_dificil"}
 
 
 def pasta_dados() -> Path:
@@ -59,10 +60,13 @@ def salvar_linha(pid: str, idx: int, total_linhas: int, corpo: dict) -> dict:
             raise ValueError("informe as questões feitas antes dos erros refeitos")
         if agregados > questoes - (acertos or 0):
             raise ValueError("erros refeitos não pode passar das questões que você errou")
+    nivel = corpo.get("nivel") or None
+    if nivel is not None and nivel not in NIVEIS_VALIDOS:
+        raise ValueError("nível inválido")
     obs = str(corpo.get("obs") or "")[:2000]
     with _trava:
         estado = ler(pid)
-        estado[str(idx)] = {"questoes": questoes, "acertos": acertos, "agregados": agregados, "obs": obs}
+        estado[str(idx)] = {"questoes": questoes, "acertos": acertos, "agregados": agregados, "nivel": nivel, "obs": obs}
         arq = _arquivo(pid)
         fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -124,3 +128,27 @@ def distribuir_erros_refeitos(pid: str, diario: list, dia: int, materia: str, ac
             json.dump(estado, f, ensure_ascii=False, indent=1)
         os.replace(tmp, arq)
     return gravados
+
+
+def salvar_reforco_redacao(pid: str, dia: int, corpo: dict) -> dict:
+    """Andamento do reforço de Redação: pontos de dificuldade, texto refeito e como ficou o novo texto."""
+    for campo in ("revisado", "refeito"):
+        if not isinstance(corpo.get(campo), bool):
+            raise ValueError(f"{campo} deve ser verdadeiro ou falso")
+    nr = corpo.get("nivel_refeito") or None
+    if nr is not None and nr not in NIVEIS_VALIDOS:
+        raise ValueError("nível inválido")
+    if nr is not None and not corpo["refeito"]:
+        raise ValueError("marque que refez o texto antes de avaliar o novo texto")
+    pontos = str(corpo.get("pontos") or "")[:1000]
+    chave = f"{dia}|Redação"
+    with _trava:
+        estado = ler(pid)
+        estado.setdefault("reforcos", {})[chave] = {"revisado": corpo["revisado"], "refeito": corpo["refeito"],
+                                                    "nivel_refeito": nr, "pontos": pontos}
+        arq = _arquivo(pid)
+        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(estado, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, arq)
+    return estado["reforcos"][chave]
