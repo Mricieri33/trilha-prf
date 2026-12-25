@@ -9,17 +9,27 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-# Cores do app (tema Dia): destaque azul-esverdeado, fundo suave, bordas claras.
-ACENTO = colors.HexColor("#0b7a75")
-SOFT = colors.HexColor("#dff3f1")
-BORDA = colors.HexColor("#dce5e3")
-TXT = colors.HexColor("#102524")
-MUDO = colors.HexColor("#4f6663")
-ERRO = colors.HexColor("#b3362f")
+# Cores do app (tema Noite): fundo escuro, destaque azul-esverdeado, texto claro.
+FUNDO = colors.HexColor("#0a1112")
+CARD = colors.HexColor("#121c1d")
+CARD2 = colors.HexColor("#0f1819")
+ACENTO = colors.HexColor("#3cc9bf")
+SOFT = colors.HexColor("#123533")
+BORDA = colors.HexColor("#213133")
+TXT = colors.HexColor("#e6f1f0")
+MUDO = colors.HexColor("#9db3b1")
+ERRO = colors.HexColor("#f07f78")
 ICONE = Path(__file__).parent / "web" / "icone-192.png"
 
 VEREDITOS = {"confere": "Confere com a lei", "erro_gran": "Erro do Gran",
              "informacao_antiga": "Informação antiga", "a_confirmar": "A confirmar"}
+
+
+def _fundo(canvas, doc):
+    canvas.saveState()
+    canvas.setFillColor(FUNDO)
+    canvas.rect(0, 0, A4[0], A4[1], stroke=0, fill=1)
+    canvas.restoreState()
 
 
 def _limpa(t: str) -> str:
@@ -50,7 +60,7 @@ def gerar_bytes(r: dict) -> bytes:
             ("BOX", (0, 0), (-1, -1), 0.6, BORDA),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f6f9f8")]),
+            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [CARD, CARD2]),
         ]))
         return t
 
@@ -64,12 +74,12 @@ def gerar_bytes(r: dict) -> bytes:
     linhas = []
     for it in r["pegadinhas"]:
         frente = it["frente"].replace("Certo ou Errado? ", "")
-        linhas.append([frente, "<b><font color=\"#b3362f\">" + _limpa(it["gabarito"].capitalize()) + "</font></b>", it["motivo"] + " (" + it["fonte"] + ")"])
+        linhas.append([frente, "<b><font color=\"#f07f78\">" + _limpa(it["gabarito"].capitalize()) + "</font></b>", it["motivo"] + " (" + it["fonte"] + ")"])
     s.append(tabela(["Se a questão diz...", "Gabarito", "Por quê"], linhas, [larg * .42, larg * .13, larg * .45]))
 
     s.append(P("Decorar", h2))
     s.append(ListFlowable([ListItem(P(it["frente"] + " " + it["gabarito"], corpo), leftIndent=12) for it in r["decorar"]],
-                          bulletType="bullet", start="-", leftIndent=12))
+                          bulletType="bullet", start="-", leftIndent=12, bulletColor=ACENTO))
     for t in r["tabelas"]:
         s.append(P(t["titulo"], h2))
         if t["nota"]:
@@ -80,7 +90,7 @@ def gerar_bytes(r: dict) -> bytes:
             s.append(Spacer(1, 3)); s.append(P(t["rodape"]))
     for lst in r["listas"]:
         s.append(P(lst["titulo"], h2))
-        s.append(ListFlowable([ListItem(P(i), leftIndent=12) for i in lst["itens"]], bulletType="bullet", start="-", leftIndent=12))
+        s.append(ListFlowable([ListItem(P(i), leftIndent=12) for i in lst["itens"]], bulletType="bullet", start="-", leftIndent=12, bulletColor=ACENTO))
 
     s.append(P("Itens em dúvida: antes e agora", h2))
     s.append(tabela(["Item", "Antes (suas notas)", "Agora (texto oficial)", "Situação"],
@@ -99,9 +109,9 @@ def gerar_bytes(r: dict) -> bytes:
 
     f = r["fonte"]
     s.append(Spacer(1, 8))
-    s.append(Paragraph(_limpa("Fonte: ") + f'<link href="{escape(f["url"])}" color="#0b7a75">{_limpa(f["texto"])}</link>'
+    s.append(Paragraph(_limpa("Fonte: ") + f'<link href="{escape(f["url"])}" color="#3cc9bf">{_limpa(f["texto"])}</link>'
                        + _limpa(f", lido em {f['lido_em']}. {f['lidos_em_resumo']}"), peq))
     buf = io.BytesIO()
     SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.6 * cm,
-                      bottomMargin=1.6 * cm, title=r["titulo"], author="Coordenadas").build(s)
+                      bottomMargin=1.6 * cm, title=r["titulo"], author="Coordenadas").build(s, onFirstPage=_fundo, onLaterPages=_fundo)
     return buf.getvalue()
