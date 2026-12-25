@@ -74,7 +74,7 @@ def reforcos(diario: list, coordenadas: list, estado: dict, baralhos: dict) -> l
         baralho = baralhos.get(materia)
         feito = (flash or not baralho) and novo is not None and novo >= META
         lista.append({"dia": dia, "materia": materia, "percentual": p, "questoes": g["q"], "acertos": g["a"],
-                      "refazer": min(MAX_REFORCO, g["q"] - g["a"]), "caderno": coord["caderno"] if coord else "",
+                      "erradas": g["q"] - g["a"], "refazer": min(MAX_REFORCO, g["q"] - g["a"]), "caderno": coord["caderno"] if coord else "",
                       "baralho": baralho, "flashcards": flash, "novo_questoes": q, "novo_acertos": a,
                       "novo_percentual": novo, "feito": feito})
     return lista

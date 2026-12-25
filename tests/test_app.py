@@ -188,6 +188,7 @@ class Servidor(unittest.TestCase):
         self.assertEqual(len(r), 1)
         self.assertEqual(r[0]["materia"], "Trânsito (CTB)")
         self.assertTrue(r[0]["baralho"].startswith("PRF::"))
+        self.assertEqual(self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": False, "questoes": 10, "acertos": 9})[0], 400)  # flashcards primeiro
         st, corpo, _ = self.req("/api/perfil/ingles/reforco", "PUT", {"dia": 1, "materia": "Trânsito (CTB)", "flashcards": True, "questoes": 10, "acertos": 9})
         self.assertEqual(st, 200)
         self.assertTrue(json.loads(corpo)["reforcos"][0]["feito"])

@@ -130,26 +130,30 @@ async function salvarReforco(r, campos) {
   } catch (err) { aviso(err.message); await rotear(true); }
 }
 function cartaoReforco(r) {
+  const trava = !!r.baralho && !r.flashcards;  // com baralho, primeiro os flashcards; depois as questões
   const fl = h("input", { type: "checkbox", id: `fl-${r.dia}-${r.materia}`, checked: r.flashcards ? true : null });
-  const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas" });
-  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço" });
+  const q = h("input", { type: "number", min: 0, max: 1000, value: r.novo_questoes ?? "", "aria-label": "Questões refeitas", disabled: trava ? true : null });
+  const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço", disabled: trava ? true : null });
   const enviar = () => salvarReforco(r, { flashcards: fl.checked, questoes: q.value, acertos: a.value });
   [fl, q, a].forEach((x) => x.addEventListener("change", enviar));
   const novo = r.novo_percentual;
+  const ordem = r.baralho ? 2 : 1;
+  const corte = r.erradas > r.refazer ? " Você errou " + r.erradas + "; refaça " + r.refazer + " delas." : "";
+  const passos = [];
+  if (r.baralho) passos.push(h("li", {}, h("b", {}, "Primeiro, rever os flashcards no Anki"), h("div", { class: "mut" }, "Baralho: " + r.baralho),
+    h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos")));
+  passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, (r.baralho ? "Depois, refazer " : "Refazer ") + "só as " + r.refazer + (r.refazer === 1 ? " questão que você errou" : " questões que você errou")),
+    h("div", { class: "mut" }, "Use o mesmo caderno do Dia " + r.dia + " (aba Coordenadas), trocando o filtro Não resolvidas por Erradas." + corte),
+    trava ? h("div", { class: "mut" }, "Libera depois de marcar os flashcards revistos.") : null));
+  passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, "Digite o resultado do reforço"),
+    h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a),
+      h("span", { class: "grande " + (novo === null ? "" : classePct(novo, 0.8)) }, novo === null ? "" : pct(novo))),
+    h("div", { class: "mut" }, "O reforço fecha quando o novo % chegar a 80% ou mais.")));
+  if (!r.baralho) passos.push(h("li", {}, h("span", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria. Refaça só as questões.")));
   return h("div", { class: "card reforco" },
     h("div", { class: "dia-topo", style: "margin:-16px -18px 12px;border-radius:14px 14px 0 0" }, r.materia + " · Dia " + r.dia,
       h("span", { class: r.feito ? "ok" : "erro" }, r.feito ? "Reforço feito" : "Pendente · " + pct(r.percentual) + " no dia")),
-    h("ol", { class: "passos" },
-      h("li", {}, h("b", {}, "Refazer " + r.refazer + (r.refazer === 1 ? " questão errada" : " questões erradas")),
-        h("div", { class: "mut" }, "Use o mesmo caderno do Dia " + r.dia + " (aba Coordenadas), trocando o filtro Não resolvidas por Erradas.")),
-      h("li", {}, r.baralho
-        ? [h("b", {}, "Rever os flashcards no Anki"), h("div", { class: "mut" }, "Baralho: " + r.baralho),
-           h("label", { class: "marca-feito", for: fl.id }, fl, " Flashcards revistos")]
-        : [h("b", {}, "Flashcards"), h("div", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria. Refaça só as questões.")]),
-      h("li", {}, h("b", {}, "Digite o resultado do reforço"),
-        h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a),
-          h("span", { class: "grande " + (novo === null ? "" : classePct(novo, 0.8)) }, novo === null ? "" : pct(novo))),
-        h("div", { class: "mut" }, "O reforço fecha quando o novo % chegar a 80% ou mais" + (r.baralho ? " e os flashcards estiverem revistos." : ".")))));
+    h("ol", { class: "passos" }, passos));
 }
 function blocoReforcos() {
   const lista = perfil.reforcos || [];

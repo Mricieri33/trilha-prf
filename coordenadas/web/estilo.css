@@ -87,3 +87,5 @@ a{color:var(--acento)}
 .linha-nova .grande{font-size:20px}
 .marca-feito{display:inline-flex;gap:8px;align-items:center;margin-top:4px;cursor:pointer;font-weight:600}
 .marca-feito input{width:18px;height:18px;accent-color:var(--acento)}
+
+.reforco li.travado{opacity:.5}

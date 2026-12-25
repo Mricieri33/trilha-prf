@@ -135,6 +135,9 @@ class Handler(BaseHTTPRequestHandler):
                 dia, materia = corpo.get("dia"), corpo.get("materia")
                 if not any(l["dia"] == dia and l["materia"] == materia for l in p["diario"]):
                     raise ValueError("reforço inexistente")
+                tem_baralho = any(r["materia"] == materia and r.get("deck") for r in dados.resumos().values())
+                if tem_baralho and corpo.get("questoes") not in (None, "") and corpo.get("flashcards") is not True:
+                    raise ValueError("reveja os flashcards no Anki antes de refazer as questões")
                 estado.salvar_reforco(pid, dia, materia, corpo)
             else:
                 estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
