@@ -145,14 +145,14 @@ function cartaoReforco(r) {
   const corte = r.erradas > r.refazer ? " Você errou " + r.erradas + "; refaça " + r.refazer + " delas." : "";
   const semPdf = /^sem pdf/i.test(r.material || "");
   const passos = [];
-  passos.push(h("li", {}, h("b", {}, semPdf ? "Primeiro, rever suas anotações do vídeo" : "Primeiro, ler o artigo no PDF"),
+  passos.push(h("li", {}, h("b", {}, semPdf ? "Primeiro, rever suas anotações do vídeo" : "Primeiro, estudar o PDF da aula"),
     h("div", { class: "mut" }, r.material || "Releia o trecho da aula deste dia."),
-    h("label", { class: "marca-feito", for: lt.id }, lt, semPdf ? " Anotações revistas" : " Artigo lido")));
+    h("label", { class: "marca-feito", for: lt.id }, lt, semPdf ? " Anotações revistas" : " PDF estudado")));
   passos.push(h("li", { class: travaQ ? "travado" : "" }, h("b", {}, "Depois, refazer só " + (r.refazer === 1 ? "a questão que você errou" : "as " + r.refazer + " questões que você errou")),
     h("div", { class: "mut" }, "Use o mesmo caderno do Dia " + r.dia + " (aba Coordenadas), trocando o filtro Não resolvidas por Erradas." + corte),
     h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
     h("div", { class: "mut" }, "Os acertos entram na matéria do dia no Diário. Libera os flashcards quando o dia chegar a 80%."),
-    travaQ ? h("div", { class: "mut" }, "Libera depois de marcar a leitura.") : null,
+    travaQ ? h("div", { class: "mut" }, "Libera depois de marcar o primeiro passo.") : null,
     r.bonus ? h("div", { class: r.faltam === 0 ? "ok" : "aviso", style: "margin-top:6px" },
       "Somado no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
   if (r.baralho) passos.push(h("li", { class: travaF && !r.flashcards ? "travado" : "" }, h("b", {}, "Por fim, rever os flashcards no Anki"),

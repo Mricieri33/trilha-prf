@@ -142,14 +142,14 @@ class Handler(BaseHTTPRequestHandler):
                 nq = corpo.get("questoes")
                 if nq not in (None, ""):
                     if corpo.get("leitura") is not True:
-                        raise ValueError("leia o artigo no PDF antes de refazer as questões")
+                        raise ValueError("estude o PDF da aula antes de refazer as questões")
                     if int(nq) > item["refazer"]:
                         raise ValueError(f"refaça só as questões que errou: no máximo {item['refazer']}")
                 if corpo.get("flashcards") is True:
                     na = int(corpo.get("acertos") or 0)
                     depois = (item["acertos"] + max(0, min(na, item["erradas"]))) / item["questoes"]
                     if corpo.get("leitura") is not True or depois < calculo.META:
-                        raise ValueError("os flashcards vêm depois: leia o artigo e chegue a 80% no dia")
+                        raise ValueError("os flashcards vêm depois: estude o PDF e chegue a 80% no dia")
                 estado.salvar_reforco(pid, dia, materia, corpo)
             else:
                 estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
