@@ -7,7 +7,7 @@ const ICONES = {
   resumo: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
   resumos: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>'
 };
-const MENU = [["coordenadas", "Coordenadas"], ["diario", "Diário"], ["resumo", "Resumo"], ["resumos", "Resumos e Anki"]];
+const MENU = [["coordenadas", "Coordenadas"], ["diario", "Diário"], ["resumo", "Resumo"], ["resumos", "Resumo inteligente e flashcards Anki"]];
 const VEREDITOS = { confere: ["Confere com a lei", "ok"], erro_gran: ["Erro do Gran", "erro"], informacao_antiga: ["Informação antiga", "aviso"], a_confirmar: ["A confirmar", "aviso"] };
 let perfis = [], perfilId = null, perfil = null;
 
@@ -193,14 +193,14 @@ function viewResumo() {
     tabela(["Dia", "Questões", "Acertos", "%", "", "Resultado"], linhas, [1, 2, 3]));
 }
 
-/* ---------- Resumos e Anki ---------- */
+/* ---------- Resumo inteligente e flashcards Anki ---------- */
 async function viewResumos(rid) {
   const lista = await api("/api/resumos");
-  const raiz = h("div", {}, h("h1", {}, "Resumos e Anki"),
+  const raiz = h("div", {}, h("h1", {}, "Resumo inteligente e flashcards Anki"),
     h("p", { class: "sub" }, "Só pontos importantes e pegadinhas. O APKG se importa no Anki (Arquivo, Importar)."));
   lista.forEach((r) => raiz.append(h("div", { class: "card" }, h("h3", {}, r.titulo), h("div", { class: "mut" }, r.materia + " · " + r.aula + " · " + r.n_pegadinhas + " pegadinhas, " + r.n_decorar + " para decorar, " + r.n_erros + " erros do Gran"),
     h("div", { style: "margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" },
-      h("a", { class: "botao", href: `/baixar/${r.id}.pdf` }, "Baixar PDF"), h("a", { class: "botao", href: `/baixar/${r.id}.apkg` }, "Baixar APKG (Anki)"),
+      h("a", { class: "botao", href: `/baixar/${r.id}.pdf` }, "Baixar PDF"), h("a", { class: "botao", href: `/baixar/${r.id}.apkg` }, "Baixar flashcards (APKG)"),
       h("a", { class: "botao sec", href: "#resumos/" + r.id }, "Ler aqui")))));
   if (rid) raiz.append(await detalheResumo(rid));
   return raiz;
@@ -234,7 +234,7 @@ async function detalheResumo(rid) {
 
 /* ---------- Tutorial passo a passo (caixa em foco) ---------- */
 const PASSOS = [
-  { hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Quatro telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos) e Resumos e Anki (material pronto)." },
+  { hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Quatro telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos e o reforço) e Resumo inteligente e flashcards Anki (material pronto)." },
   { hash: "coordenadas", sel: () => $("#perfil"), titulo: "Perfil", texto: "Escolha Inglês ou Espanhol. Cada perfil tem o seu Diário e o seu Resumo." },
   { hash: "coordenadas", sel: () => $("#tema"), titulo: "Tema", texto: "Noite (escuro) ou Dia (claro). A escolha fica guardada." },
   { hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".curso")?.closest(".card"), titulo: "Curso do Gran", texto: "O botão abre o curso certo no Gran. O aviso em amarelo diz se já saiu edital novo." },
@@ -244,7 +244,7 @@ const PASSOS = [
   { hash: "diario", view: "diario", sel: () => main.querySelector('[data-p="0"]'), titulo: "Seu percentual", texto: "O % aparece na hora. Verde = 80% ou mais, que é a meta do dia. Vermelho = abaixo da meta." },
   { hash: "resumo", view: "resumo", sel: () => main.querySelector(".grade"), titulo: "Resumo da semana", texto: "Seu % de acertos na semana, o total de questões e os minutos previstos." },
   { hash: "resumo", view: "resumo", sel: () => main.querySelector(".tab-wrap"), titulo: "Dia por dia", texto: "A linha clara na barra marca os 80%. Passou da linha, o dia está atingido." },
-  { hash: "resumos", view: "resumos", sel: () => main.querySelector(".card"), titulo: "Resumo e Anki", texto: "Baixar PDF para ler e imprimir. Baixar APKG para importar no Anki (Arquivo, Importar). Ler aqui abre o resumo na tela." }
+  { hash: "resumos", view: "resumos", sel: () => main.querySelector(".card"), titulo: "Resumo inteligente e flashcards Anki", texto: "Baixar PDF para ler e imprimir. Baixar APKG para importar no Anki (Arquivo, Importar). Ler aqui abre o resumo na tela." }
 ];
 const tut = { i: 0, ativo: false };
 function tutEsperar(p) {
