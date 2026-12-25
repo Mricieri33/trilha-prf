@@ -174,12 +174,17 @@ class Servidor(unittest.TestCase):
         self.assertFalse(r[0]["feito"])
         est["0"] = {"questoes": 30, "acertos": 10}
         self.assertEqual(calculo.reforcos(diario, coord, est, bar)[0]["refazer"], 10)  # teto de 10
+        est["0"] = {"questoes": 20, "acertos": 12}
         est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": True, "questoes": 10, "acertos": 8}}
         self.assertTrue(calculo.reforcos(diario, coord, est, bar)[0]["feito"])
         est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": False, "questoes": 10, "acertos": 9}}
         self.assertFalse(calculo.reforcos(diario, coord, est, bar)[0]["feito"])  # falta rever os flashcards
-        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": True, "questoes": 10, "acertos": 7}}
-        self.assertFalse(calculo.reforcos(diario, coord, est, bar)[0]["feito"])  # novo % ainda abaixo de 80%
+        est["reforcos"] = {"1|Trânsito (CTB)": {"flashcards": True, "questoes": 3, "acertos": 1}}
+        r = calculo.reforcos(diario, coord, est, bar)[0]
+        self.assertFalse(r["feito"])  # o dia (12/20 + 1) ainda está abaixo de 80%
+        self.assertEqual(r["bonus"], 1)
+        self.assertEqual(r["faltam"], 3)  # 80% de 20 = 16; tem 12 + 1
+        self.assertNotIn("novo_percentual", r)  # o reforço não tem % próprio
 
     def test_reforco_corrige_diario_e_resumo(self):
         from coordenadas import calculo

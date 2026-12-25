@@ -139,8 +139,6 @@ function cartaoReforco(r) {
   const a = h("input", { type: "number", min: 0, max: 1000, value: r.novo_acertos ?? "", "aria-label": "Acertos no reforço", disabled: trava ? true : null });
   const enviar = () => salvarReforco(r, { flashcards: fl.checked, questoes: q.value, acertos: a.value });
   [fl, q, a].forEach((x) => x.addEventListener("change", enviar));
-  const novo = r.novo_percentual;
-  const ordem = r.baralho ? 2 : 1;
   const corte = r.erradas > r.refazer ? " Você errou " + r.erradas + "; refaça " + r.refazer + " delas." : "";
   const passos = [];
   if (r.baralho) passos.push(h("li", {}, h("b", {}, "Primeiro, rever os flashcards no Anki"), h("div", { class: "mut" }, "Baralho: " + r.baralho),
@@ -148,11 +146,11 @@ function cartaoReforco(r) {
   passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, (r.baralho ? "Depois, refazer " : "Refazer ") + "só as " + r.refazer + (r.refazer === 1 ? " questão que você errou" : " questões que você errou")),
     h("div", { class: "mut" }, "Use o mesmo caderno do Dia " + r.dia + " (aba Coordenadas), trocando o filtro Não resolvidas por Erradas." + corte),
     trava ? h("div", { class: "mut" }, "Libera depois de marcar os flashcards revistos.") : null));
-  passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, "Digite o resultado do reforço"),
-    h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a),
-      h("span", { class: "grande " + (novo === null ? "" : classePct(novo, 0.8)) }, novo === null ? "" : pct(novo))),
-    h("div", { class: "mut" }, "O reforço fecha quando o novo % chegar a 80% ou mais."),
-    r.bonus ? h("div", { class: "ok", style: "margin-top:6px" }, "Corrigido no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + ".") : null));
+  passos.push(h("li", { class: trava ? "travado" : "" }, h("b", {}, "Digite quantas refez e quantas acertou"),
+    h("div", { class: "linha-nova" }, h("label", {}, "Questões refeitas ", q), h("label", {}, "Acertos ", a)),
+    h("div", { class: "mut" }, "Os acertos entram na matéria do dia no Diário. O reforço fecha quando o dia chegar a 80%."),
+    r.bonus ? h("div", { class: r.feito || r.faltam === 0 ? "ok" : "aviso", style: "margin-top:6px" },
+      "Somado no Diário: +" + r.bonus + (r.bonus === 1 ? " acerto" : " acertos") + ". A matéria no dia foi de " + pct(r.percentual) + " para " + pct(r.percentual_depois) + "." + (r.faltam ? " Faltam " + r.faltam + (r.faltam === 1 ? " acerto" : " acertos") + " para 80%." : "")) : null));
   if (!r.baralho) passos.push(h("li", {}, h("span", { class: "mut" }, "Ainda não há baralho no Anki para esta matéria. Refaça só as questões.")));
   return h("div", { class: "card reforco" },
     h("div", { class: "dia-topo", style: "margin:-16px -18px 12px;border-radius:14px 14px 0 0" }, r.materia + " · Dia " + r.dia,
