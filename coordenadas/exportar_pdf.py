@@ -1,12 +1,22 @@
 """Gera o PDF do resumo inteligente (mesmo padrão aprovado: pegadinhas, decorar, tabelas, dúvidas, fonte)."""
 import io
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+# Cores do app (tema Dia): destaque azul-esverdeado, fundo suave, bordas claras.
+ACENTO = colors.HexColor("#0b7a75")
+SOFT = colors.HexColor("#dff3f1")
+BORDA = colors.HexColor("#dce5e3")
+TXT = colors.HexColor("#102524")
+MUDO = colors.HexColor("#4f6663")
+ERRO = colors.HexColor("#b3362f")
+ICONE = Path(__file__).parent / "web" / "icone-192.png"
 
 VEREDITOS = {"confere": "Confere com a lei", "erro_gran": "Erro do Gran",
              "informacao_antiga": "Informação antiga", "a_confirmar": "A confirmar"}
@@ -18,33 +28,43 @@ def _limpa(t: str) -> str:
 
 def gerar_bytes(r: dict) -> bytes:
     ss = getSampleStyleSheet()
-    corpo = ParagraphStyle("corpo", parent=ss["BodyText"], fontSize=9.5, leading=12.5)
+    corpo = ParagraphStyle("corpo", parent=ss["BodyText"], fontSize=9.5, leading=12.5, textColor=TXT)
     cel = ParagraphStyle("cel", parent=corpo, fontSize=9, leading=11.5)
-    cab = ParagraphStyle("cab", parent=cel, fontName="Helvetica-Bold", textColor=colors.white)
-    h1 = ParagraphStyle("h1", parent=ss["Heading1"], fontSize=17, spaceAfter=6)
-    h2 = ParagraphStyle("h2", parent=ss["Heading2"], fontSize=12.5, spaceBefore=10, spaceAfter=4)
-    peq = ParagraphStyle("peq", parent=corpo, fontSize=8.5, textColor=colors.HexColor("#555555"))
+    cab = ParagraphStyle("cab", parent=cel, fontName="Helvetica-Bold", textColor=ACENTO)
+    h1 = ParagraphStyle("h1", parent=ss["Heading1"], fontSize=18, leading=21, spaceAfter=2, textColor=TXT)
+    h2 = ParagraphStyle("h2", parent=ss["Heading2"], fontSize=12.5, spaceBefore=12, spaceAfter=4, textColor=ACENTO)
+    peq = ParagraphStyle("peq", parent=corpo, fontSize=8.5, textColor=MUDO)
 
     def P(t, e=corpo):
+        if t.startswith("<b><font"):  # marcação interna fixa (gabarito), já segura
+            return Paragraph(t, e)
         return Paragraph(_limpa(t), e)
 
     def tabela(cabecalho, linhas, larguras):
         dados = [[P(c, cab) for c in cabecalho]] + [[P(c, cel) for c in lin] for lin in linhas]
         t = Table(dados, colWidths=larguras, repeatRows=1)
         t.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1f3a5f")),
-            ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#b8c0cc")),
+            ("BACKGROUND", (0, 0), (-1, 0), SOFT),
+            ("LINEBELOW", (0, 0), (-1, 0), 1, ACENTO),
+            ("INNERGRID", (0, 1), (-1, -1), 0.4, BORDA),
+            ("BOX", (0, 0), (-1, -1), 0.6, BORDA),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f3f5f8")]),
+            ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f6f9f8")]),
         ]))
         return t
 
     larg = A4[0] - 3.6 * cm
-    s = [P(r["titulo"] + ": resumo de estudo", h1), P(r["nota"], peq), P("Pegadinhas: item, gabarito e motivo", h2)]
+    topo = Table([[Image(str(ICONE), 1.1 * cm, 1.1 * cm),
+                   [P("Trilha PRF", ParagraphStyle("marca", parent=peq, fontName="Helvetica-Bold", textColor=ACENTO, fontSize=9)),
+                    P(r["titulo"] + ": resumo de estudo", h1)]]], colWidths=[1.5 * cm, larg - 1.5 * cm])
+    topo.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LINEBELOW", (0, 0), (-1, 0), 1.2, ACENTO),
+                              ("BOTTOMPADDING", (0, 0), (-1, -1), 8), ("LEFTPADDING", (0, 0), (0, 0), 0)]))
+    s = [topo, Spacer(1, 6), P(r["nota"], peq), P("Pegadinhas: item, gabarito e motivo", h2)]
     linhas = []
     for it in r["pegadinhas"]:
         frente = it["frente"].replace("Certo ou Errado? ", "")
-        linhas.append([frente, it["gabarito"].capitalize(), it["motivo"] + " (" + it["fonte"] + ")"])
+        linhas.append([frente, "<b><font color=\"#b3362f\">" + _limpa(it["gabarito"].capitalize()) + "</font></b>", it["motivo"] + " (" + it["fonte"] + ")"])
     s.append(tabela(["Se a questão diz...", "Gabarito", "Por quê"], linhas, [larg * .42, larg * .13, larg * .45]))
 
     s.append(P("Decorar", h2))
@@ -79,7 +99,7 @@ def gerar_bytes(r: dict) -> bytes:
 
     f = r["fonte"]
     s.append(Spacer(1, 8))
-    s.append(Paragraph(_limpa("Fonte: ") + f'<link href="{escape(f["url"])}" color="blue">{_limpa(f["texto"])}</link>'
+    s.append(Paragraph(_limpa("Fonte: ") + f'<link href="{escape(f["url"])}" color="#0b7a75">{_limpa(f["texto"])}</link>'
                        + _limpa(f", lido em {f['lido_em']}. {f['lidos_em_resumo']}"), peq))
     buf = io.BytesIO()
     SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.6 * cm,

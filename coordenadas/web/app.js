@@ -64,7 +64,6 @@ function viewCoordenadas() {
       h("div", { class: "dia-topo" }, "Dia " + d, h("span", {}, min + " min de vídeo e revisão")),
       dias[d].map((x) => h("div", { class: "tarefa" },
         h("div", { class: "t-mat" }, h("b", {}, x.materia), h("span", { class: "mut" }, x.onde),
-          x.meta === "Enviar" ? h("span", { class: "tag env" }, "Enviar foto") : null,
           x.resumo ? h("div", {}, h("a", { class: "botao sec peq", href: "#resumos/" + x.resumo }, "Meu resumo")) : null),
         h("div", {}, h("span", { class: "rot" }, "Assistir · " + x.duracao + " min"), x.videos),
         h("div", {}, h("span", { class: "rot" }, "Material"), x.pdf),
@@ -90,29 +89,28 @@ function pintar(i) {
 function viewDiario() {
   const linhas = []; let ultimo = null;
   perfil.diario.forEach((l, i) => {
-    if (l.dia !== ultimo) { ultimo = l.dia; linhas.push(h("tr", { class: "grupo" }, h("td", { colspan: 6 }, "Dia " + l.dia + " · " + l.data.split("-").reverse().join("/")))); }
+    if (l.dia !== ultimo) { ultimo = l.dia; linhas.push(h("tr", { class: "grupo" }, h("td", { colspan: 5 }, "Dia " + l.dia + " · " + l.data.split("-").reverse().join("/")))); }
     const e = perfil.estado[String(i)] || {};
     const q = h("input", { type: "number", min: 0, max: 1000, value: e.questoes ?? "", "aria-label": "Questões feitas" });
     const a = h("input", { type: "number", min: 0, max: 1000, value: e.acertos ?? "", "aria-label": "Acertos" });
-    const o = h("input", { type: "text", class: "obs", value: e.obs ?? "", "aria-label": "Observação", placeholder: "erros, dúvidas" });
     const salvar = async () => {
       try {
         perfil = await api(`/api/perfil/${perfilId}/diario/${i}`, { method: "PUT", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ questoes: q.value, acertos: a.value, obs: o.value }) });
+          body: JSON.stringify({ questoes: q.value, acertos: a.value, obs: (perfil.estado[String(i)] || {}).obs ?? "" }) });
         pintar(i); aviso("Salvo.", true);
       } catch (err) {
         const s = perfil.estado[String(i)] || {};
-        q.value = s.questoes ?? ""; a.value = s.acertos ?? ""; o.value = s.obs ?? "";
+        q.value = s.questoes ?? ""; a.value = s.acertos ?? "";
         aviso(err.message);
       }
     };
-    [q, a, o].forEach((x) => x.addEventListener("change", salvar));
+    [q, a].forEach((x) => x.addEventListener("change", salvar));
     setTimeout(() => pintar(i));
     linhas.push(h("tr", {}, h("td", {}, h("b", {}, l.materia), h("div", { class: "mut" }, l.atividade)), h("td", { class: "num" }, l.min_previstos),
-      h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { "data-p": i, class: "num" }), h("td", {}, o)));
+      h("td", { class: "num" }, q), h("td", { class: "num" }, a), h("td", { "data-p": i, class: "num" })));
   });
   return h("div", {}, h("h1", {}, "Diário"), h("p", { class: "sub" }, "Anote as questões feitas e os acertos. Salva sozinho. Verde = 80% ou mais."),
-    tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "%", "Observação"], linhas, [1, 2, 3, 4]));
+    tabela(["Aula / atividade", "Min.", "Questões", "Acertos", "%"], linhas, [1, 2, 3, 4]));
 }
 
 /* ---------- Resumo ---------- */

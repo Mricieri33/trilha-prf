@@ -41,8 +41,8 @@
     "videos": "Aula 1: Modalidades de Texto (30:39) + Aula 11: Como é o Processo de Aplicação de Prova de Redação Pelo Cebraspe (19:12)",
     "duracao": 50,
     "pdf": "PDF de cada aula (ícone de documento na linha da aula) + tema 1 da tabela Redação abaixo",
-    "caderno": "Assistir as duas aulas e depois escrever 1 texto à mão (até 30 linhas) e me enviar a foto. Professora: Vânia Araújo",
-    "meta": "Enviar",
+    "caderno": "Assistir as duas aulas e depois escrever 1 texto à mão (até 30 linhas). Professora: Vânia Araújo",
+    "meta": 0.8,
     "resumo": null
    },
    {
@@ -107,8 +107,8 @@
     "videos": "Aula 2: Texto Dissertativo Expositivo, Estrutura e Características (32:43) + Aula 3: Texto Dissertativo Expositivo, Como Elaborar (28:49)",
     "duracao": 62,
     "pdf": "PDFs das aulas 2 e 3 (ícone de documento na linha da aula) + tema 2 da tabela Redação abaixo",
-    "caderno": "Aplicar a estrutura expositiva em 1 texto à mão e enviar a foto",
-    "meta": "Enviar",
+    "caderno": "Aplicar a estrutura expositiva em 1 texto à mão",
+    "meta": 0.8,
     "resumo": null
    },
    {
@@ -173,8 +173,8 @@
     "videos": "Aula 4: Texto Dissertativo Argumentativo, Estrutura e Características (30:47) + Aula 5: Texto Dissertativo Argumentativo, Como Elaborar (31:10)",
     "duracao": 62,
     "pdf": "PDFs das aulas 4 e 5 (ícone de documento na linha da aula) + tema 3 da tabela Redação abaixo",
-    "caderno": "Aplicar a estrutura argumentativa em 1 texto à mão e enviar a foto. Semana 2: aulas 6 a 10 e a aula 12 (Considerações Finais e Sugestões de Temas, 29:02)",
-    "meta": "Enviar",
+    "caderno": "Aplicar a estrutura argumentativa em 1 texto à mão. Semana 2: aulas 6 a 10 e a aula 12 (Considerações Finais e Sugestões de Temas, 29:02)",
+    "meta": 0.8,
     "resumo": null
    },
    {
@@ -219,7 +219,7 @@
     "dia": 1,
     "data": "2026-12-24",
     "materia": "Redação",
-    "atividade": "Redação: Aulas 1 e 11 (Modalidades de Texto; Processo de Aplicação da Prova pelo Cebraspe) + 1 texto à mão; enviar foto",
+    "atividade": "Redação: Aulas 1 e 11 (Modalidades de Texto; Processo de Aplicação da Prova pelo Cebraspe) + 1 texto à mão",
     "min_previstos": 70
    },
    {
@@ -261,7 +261,7 @@
     "dia": 3,
     "data": "2026-12-26",
     "materia": "Redação",
-    "atividade": "Redação: Aulas 2 e 3 (Dissertativo Expositivo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "atividade": "Redação: Aulas 2 e 3 (Dissertativo Expositivo: Estrutura; Como Elaborar) + 1 texto à mão",
     "min_previstos": 82
    },
    {
@@ -303,7 +303,7 @@
     "dia": 5,
     "data": "2026-12-28",
     "materia": "Redação",
-    "atividade": "Redação: Aulas 4 e 5 (Dissertativo Argumentativo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "atividade": "Redação: Aulas 4 e 5 (Dissertativo Argumentativo: Estrutura; Como Elaborar) + 1 texto à mão",
     "min_previstos": 82
    },
    {
@@ -444,8 +444,8 @@
     "videos": "Aula 1: Modalidades de Texto (30:39) + Aula 11: Como é o Processo de Aplicação de Prova de Redação Pelo Cebraspe (19:12)",
     "duracao": 50,
     "pdf": "PDF de cada aula (ícone de documento na linha da aula) + tema 1 da tabela Redação abaixo",
-    "caderno": "Assistir as duas aulas e depois escrever 1 texto à mão (até 30 linhas) e me enviar a foto. Professora: Vânia Araújo",
-    "meta": "Enviar",
+    "caderno": "Assistir as duas aulas e depois escrever 1 texto à mão (até 30 linhas). Professora: Vânia Araújo",
+    "meta": 0.8,
     "resumo": null
    },
    {
@@ -510,8 +510,8 @@
     "videos": "Aula 2: Texto Dissertativo Expositivo, Estrutura e Características (32:43) + Aula 3: Texto Dissertativo Expositivo, Como Elaborar (28:49)",
     "duracao": 62,
     "pdf": "PDFs das aulas 2 e 3 (ícone de documento na linha da aula) + tema 2 da tabela Redação abaixo",
-    "caderno": "Aplicar a estrutura expositiva em 1 texto à mão e enviar a foto",
-    "meta": "Enviar",
+    "caderno": "Aplicar a estrutura expositiva em 1 texto à mão",
+    "meta": 0.8,
     "resumo": null
    },
    {
@@ -576,8 +576,8 @@
     "videos": "Aula 4: Texto Dissertativo Argumentativo, Estrutura e Características (30:47) + Aula 5: Texto Dissertativo Argumentativo, Como Elaborar (31:10)",
     "duracao": 62,
     "pdf": "PDFs das aulas 4 e 5 (ícone de documento na linha da aula) + tema 3 da tabela Redação abaixo",
-    "caderno": "Aplicar a estrutura argumentativa em 1 texto à mão e enviar a foto. Semana 2: aulas 6 a 10 e a aula 12 (Considerações Finais e Sugestões de Temas, 29:02)",
-    "meta": "Enviar",
+    "caderno": "Aplicar a estrutura argumentativa em 1 texto à mão. Semana 2: aulas 6 a 10 e a aula 12 (Considerações Finais e Sugestões de Temas, 29:02)",
+    "meta": 0.8,
     "resumo": null
    },
    {
@@ -622,7 +622,7 @@
     "dia": 1,
     "data": "2026-12-24",
     "materia": "Redação",
-    "atividade": "Redação: Aulas 1 e 11 (Modalidades de Texto; Processo de Aplicação da Prova pelo Cebraspe) + 1 texto à mão; enviar foto",
+    "atividade": "Redação: Aulas 1 e 11 (Modalidades de Texto; Processo de Aplicação da Prova pelo Cebraspe) + 1 texto à mão",
     "min_previstos": 70
    },
    {
@@ -664,7 +664,7 @@
     "dia": 3,
     "data": "2026-12-26",
     "materia": "Redação",
-    "atividade": "Redação: Aulas 2 e 3 (Dissertativo Expositivo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "atividade": "Redação: Aulas 2 e 3 (Dissertativo Expositivo: Estrutura; Como Elaborar) + 1 texto à mão",
     "min_previstos": 82
    },
    {
@@ -706,7 +706,7 @@
     "dia": 5,
     "data": "2026-12-28",
     "materia": "Redação",
-    "atividade": "Redação: Aulas 4 e 5 (Dissertativo Argumentativo: Estrutura; Como Elaborar) + 1 texto à mão; enviar foto",
+    "atividade": "Redação: Aulas 4 e 5 (Dissertativo Argumentativo: Estrutura; Como Elaborar) + 1 texto à mão",
     "min_previstos": 82
    },
    {
