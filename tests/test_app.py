@@ -1,0 +1,162 @@
+import io
+import json
+import os
+import sqlite3
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path
+
+_tmp = tempfile.mkdtemp()
+os.environ["COORDENADAS_DADOS"] = _tmp
+
+from coordenadas import calculo, dados, estado, exportar_anki, exportar_pdf, servidor  # noqa: E402
+
+
+class Dados(unittest.TestCase):
+    def test_perfis_embutidos(self):
+        self.assertEqual(set(dados.perfis()), {"ingles", "espanhol"})
+        for p in dados.perfis().values():
+            self.assertEqual(len(p["coordenadas"]), 17)
+            self.assertEqual(len(p["diario"]), 17)
+            self.assertTrue(p["curso"]["link"].startswith("https://www.grancursosonline.com.br/aluno/curso/s/"))
+            self.assertTrue(p["curso"]["codigo"].isdigit())
+
+    def test_cursos_do_perfil(self):
+        self.assertEqual(dados.perfil("ingles")["curso"]["codigo"], "206563")
+        self.assertEqual(dados.perfil("espanhol")["curso"]["codigo"], "195694")
+
+    def test_sem_pmpr_nem_banco(self):
+        txt = json.dumps(dados.perfis(), ensure_ascii=False).lower()
+        self.assertNotIn("pmpr", txt)
+        self.assertNotIn("app trilha", txt)
+
+    def test_resumo_contagens(self):
+        r = dados.resumo("ctb-art-1-4")
+        self.assertEqual((len(r["pegadinhas"]), len(r["decorar"]), len(r["erros"])), (12, 30, 6))
+        for e in r["erros"]:
+            self.assertIn(e["conferencia"]["veredito"], {"confere", "erro_gran", "informacao_antiga", "a_confirmar"})
+            self.assertTrue(e["conferencia"]["referencia"])
+
+    def test_minutos_somam_como_na_planilha_sem_a_linha_do_app_antigo(self):
+        for pid, esperado in (("ingles", [177, 149, 219, 113, 185, 147]), ("espanhol", [177, 149, 219, 113, 185, 150])):
+            dias = calculo.resumo_dias(dados.perfil(pid)["diario"], {})["dias"]
+            self.assertEqual([d["min_previstos"] for d in dias], esperado, pid)
+
+
+class Calculo(unittest.TestCase):
+    def test_percentual_e_meta(self):
+        diario = [{"dia": 1, "min_previstos": 10}, {"dia": 1, "min_previstos": 20}, {"dia": 2, "min_previstos": 5}]
+        est = {"0": {"questoes": 10, "acertos": 9}, "1": {"questoes": 10, "acertos": 7}, "2": {"questoes": 5, "acertos": 5}}
+        r = calculo.resumo_dias(diario, est)
+        self.assertAlmostEqual(r["dias"][0]["percentual"], 0.8)
+        self.assertEqual(r["dias"][0]["resultado"], "Meta atingida")
+        self.assertEqual(r["dias"][1]["percentual"], 1.0)
+        self.assertAlmostEqual(r["semana"]["percentual"], 21 / 25)
+
+    def test_abaixo_da_meta_e_sem_dados(self):
+        r = calculo.resumo_dias([{"dia": 1, "min_previstos": 1}], {"0": {"questoes": 10, "acertos": 7}})
+        self.assertEqual(r["dias"][0]["resultado"], "Repetir o trecho")
+        vazio = calculo.resumo_dias([{"dia": 1, "min_previstos": 1}], {})
+        self.assertIsNone(vazio["semana"]["percentual"])
+        self.assertEqual(vazio["semana"]["resultado"], "")
+
+
+class Estado(unittest.TestCase):
+    def test_validacoes(self):
+        with self.assertRaises(ValueError):
+            estado.salvar_linha("ingles", 0, 17, {"questoes": 5, "acertos": 6})
+        with self.assertRaises(ValueError):
+            estado.salvar_linha("ingles", 0, 17, {"questoes": -1})
+        with self.assertRaises(ValueError):
+            estado.salvar_linha("ingles", 99, 17, {"questoes": 1})
+        with self.assertRaises(ValueError):
+            estado.salvar_linha("ingles", 0, 17, {"acertos": 3})
+        with self.assertRaises(ValueError):
+            estado.salvar_linha("../x", 0, 17, {})
+
+    def test_salva_e_le(self):
+        estado.salvar_linha("espanhol", 2, 17, {"questoes": "20", "acertos": "17", "obs": "art. 1"})
+        self.assertEqual(estado.ler("espanhol")["2"], {"questoes": 20, "acertos": 17, "obs": "art. 1"})
+
+
+class Exportacao(unittest.TestCase):
+    def test_pdf(self):
+        pdf = exportar_pdf.gerar_bytes(dados.resumo("ctb-art-1-4"))
+        self.assertTrue(pdf.startswith(b"%PDF"))
+        self.assertGreater(len(pdf), 5000)
+
+    def test_apkg(self):
+        corpo, n = exportar_anki.gerar_bytes(dados.resumo("ctb-art-1-4"))
+        self.assertEqual(n, 48)
+        d = tempfile.mkdtemp()
+        zipfile.ZipFile(io.BytesIO(corpo)).extract("collection.anki2", d)
+        c = sqlite3.connect(os.path.join(d, "collection.anki2"))
+        total, unicos = c.execute("select count(*), count(distinct guid) from notes").fetchone()
+        self.assertEqual((total, unicos), (48, 48))
+        self.assertEqual(c.execute("select count(*) from notes where tags like '% erro %'").fetchone()[0], 6)
+        self.assertEqual(c.execute("select count(*) from notes where flds like '%Q4785079%'").fetchone()[0], 1)
+
+    def test_guids_iguais_aos_do_baralho_anterior(self):
+        # mesmo identificador de antes: importar de novo atualiza, não duplica
+        import genanki
+        corpo, _ = exportar_anki.gerar_bytes(dados.resumo("ctb-art-1-4"))
+        d = tempfile.mkdtemp()
+        zipfile.ZipFile(io.BytesIO(corpo)).extract("collection.anki2", d)
+        c = sqlite3.connect(os.path.join(d, "collection.anki2"))
+        guids = {g for (g,) in c.execute("select guid from notes")}
+        self.assertIn(genanki.guid_for("trilha-prf", "gran:Q1617472"), guids)
+
+
+class Servidor(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = servidor.criar(0)
+        cls.porta = cls.srv.server_address[1]
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown(); cls.srv.server_close()
+
+    def req(self, caminho, metodo="GET", corpo=None, host=None):
+        r = urllib.request.Request(f"http://127.0.0.1:{self.porta}{caminho}", method=metodo,
+                                   data=json.dumps(corpo).encode() if corpo is not None else None,
+                                   headers={"Content-Type": "application/json", **({"Host": host} if host else {})})
+        try:
+            with urllib.request.urlopen(r) as resp:
+                return resp.status, resp.read(), resp.headers
+        except urllib.error.HTTPError as e:
+            return e.code, e.read(), e.headers
+
+    def test_paginas_e_api(self):
+        for c in ("/", "/app.js", "/estilo.css", "/icone.svg"):
+            self.assertEqual(self.req(c)[0], 200, c)
+        self.assertEqual(len(json.loads(self.req("/api/perfis")[1])), 2)
+        self.assertEqual(json.loads(self.req("/api/perfil/ingles")[1])["curso"]["codigo"], "206563")
+        self.assertEqual(self.req("/api/perfil/pmpr")[0], 404)
+
+    def test_diario_ponta_a_ponta(self):
+        st, corpo, _ = self.req("/api/perfil/ingles/diario/0", "PUT", {"questoes": 20, "acertos": 17, "obs": "ok"})
+        self.assertEqual(st, 200)
+        self.assertAlmostEqual(json.loads(corpo)["calculo"]["dias"][0]["percentual"], 0.85)
+        self.assertEqual(self.req("/api/perfil/ingles/diario/0", "PUT", {"questoes": 5, "acertos": 9})[0], 400)
+        self.assertEqual(self.req("/api/perfil/ingles/diario/500", "PUT", {"questoes": 5})[0], 400)
+
+    def test_downloads(self):
+        st, corpo, h = self.req("/baixar/ctb-art-1-4.pdf")
+        self.assertEqual((st, corpo[:4]), (200, b"%PDF"))
+        self.assertIn("attachment", h["Content-Disposition"])
+        st, corpo, _ = self.req("/baixar/ctb-art-1-4.apkg")
+        self.assertEqual((st, corpo[:2]), (200, b"PK"))
+        self.assertEqual(self.req("/baixar/nao-existe.pdf")[0], 404)
+
+    def test_host_estranho_recusado(self):
+        self.assertEqual(self.req("/api/perfis", host="evil.example.com")[0], 403)
+
+
+if __name__ == "__main__":
+    unittest.main()

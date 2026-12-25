@@ -1,0 +1,65 @@
+"""Guarda o que o aluno anota no Diário (questões, acertos, observação), um arquivo por perfil."""
+import json
+import os
+import tempfile
+import threading
+from pathlib import Path
+
+_trava = threading.Lock()
+
+
+def pasta_dados() -> Path:
+    p = Path(os.environ.get("COORDENADAS_DADOS") or Path(__file__).resolve().parent.parent / "dados")
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def _arquivo(pid: str) -> Path:
+    if not pid.isalnum():
+        raise ValueError("perfil inválido")
+    return pasta_dados() / f"diario_{pid}.json"
+
+
+def ler(pid: str) -> dict:
+    arq = _arquivo(pid)
+    if not arq.exists():
+        return {}
+    try:
+        return json.loads(arq.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def _inteiro(v, nome):
+    if v in (None, ""):
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float, str)):
+        raise ValueError(f"{nome} inválido")
+    try:
+        n = int(v)
+    except (TypeError, ValueError):
+        raise ValueError(f"{nome} inválido")
+    if n < 0 or n > 1000:
+        raise ValueError(f"{nome} deve ficar entre 0 e 1000")
+    return n
+
+
+def salvar_linha(pid: str, idx: int, total_linhas: int, corpo: dict) -> dict:
+    if not 0 <= idx < total_linhas:
+        raise ValueError("linha inexistente")
+    questoes = _inteiro(corpo.get("questoes"), "questões")
+    acertos = _inteiro(corpo.get("acertos"), "acertos")
+    if acertos is not None and questoes is None:
+        raise ValueError("informe as questões feitas antes dos acertos")
+    if questoes is not None and acertos is not None and acertos > questoes:
+        raise ValueError("acertos não pode ser maior que as questões feitas")
+    obs = str(corpo.get("obs") or "")[:2000]
+    with _trava:
+        estado = ler(pid)
+        estado[str(idx)] = {"questoes": questoes, "acertos": acertos, "obs": obs}
+        arq = _arquivo(pid)
+        fd, tmp = tempfile.mkstemp(dir=str(arq.parent), suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(estado, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, arq)
+    return estado[str(idx)]

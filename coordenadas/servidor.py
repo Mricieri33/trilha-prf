@@ -1,0 +1,133 @@
+"""Servidor local (só 127.0.0.1). Sem login, sem internet: o app nunca acessa o Gran."""
+import json
+import re
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import quote, urlparse
+
+from . import calculo, dados, estado, exportar_anki, exportar_pdf
+
+WEB = Path(__file__).resolve().parent / "web"
+ESTATICOS = {"/": ("index.html", "text/html; charset=utf-8"),
+             "/index.html": ("index.html", "text/html; charset=utf-8"),
+             "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+             "/estilo.css": ("estilo.css", "text/css; charset=utf-8"),
+             "/icone.svg": ("icone.svg", "image/svg+xml")}
+HOSTS_OK = re.compile(r"^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$")
+
+
+def _perfil_completo(pid: str) -> dict:
+    p = dict(dados.perfil(pid))
+    est = estado.ler(pid)
+    p["estado"] = est
+    p["calculo"] = calculo.resumo_dias(p["diario"], est)
+    return p
+
+
+def _lista_resumos() -> list:
+    return [{"id": r["id"], "titulo": r["titulo"], "materia": r["materia"], "aula": r["aula"],
+             "n_pegadinhas": len(r["pegadinhas"]), "n_decorar": len(r["decorar"]), "n_erros": len(r["erros"])}
+            for r in dados.resumos().values()]
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "Coordenadas"
+
+    def log_message(self, fmt, *args):  # silencioso
+        pass
+
+    def _host_ok(self) -> bool:
+        return bool(HOSTS_OK.match(self.headers.get("Host", "")))
+
+    def _enviar(self, status, corpo: bytes, tipo, extra=None):
+        self.send_response(status)
+        self.send_header("Content-Type", tipo)
+        self.send_header("Content-Length", str(len(corpo)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(corpo)
+
+    def _json(self, obj, status=200):
+        self._enviar(status, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+
+    def _erro(self, status, msg):
+        self._json({"erro": msg}, status)
+
+    def do_GET(self):
+        if not self._host_ok():
+            return self._erro(403, "host não permitido")
+        caminho = urlparse(self.path).path
+        if caminho in ESTATICOS:
+            nome, tipo = ESTATICOS[caminho]
+            arq = WEB / nome
+            if not arq.exists():
+                return self._erro(404, "não encontrado")
+            return self._enviar(200, arq.read_bytes(), tipo)
+        try:
+            if caminho == "/api/perfis":
+                return self._json([{"id": p["id"], "nome": p["nome"]} for p in dados.perfis().values()])
+            m = re.fullmatch(r"/api/perfil/([a-z0-9]+)", caminho)
+            if m:
+                return self._json(_perfil_completo(m.group(1)))
+            if caminho == "/api/resumos":
+                return self._json(_lista_resumos())
+            m = re.fullmatch(r"/api/resumo/([a-z0-9-]+)", caminho)
+            if m:
+                return self._json(dados.resumo(m.group(1)))
+            m = re.fullmatch(r"/baixar/([a-z0-9-]+)\.(pdf|apkg)", caminho)
+            if m:
+                r = dados.resumo(m.group(1))
+                if m.group(2) == "pdf":
+                    corpo, tipo = exportar_pdf.gerar_bytes(r), "application/pdf"
+                else:
+                    corpo, _ = exportar_anki.gerar_bytes(r)
+                    tipo = "application/octet-stream"
+                nome = quote(f"Resumo {r['titulo']}.{m.group(2)}")
+                return self._enviar(200, corpo, tipo,
+                                    {"Content-Disposition": f"attachment; filename*=UTF-8''{nome}"})
+        except KeyError as e:
+            return self._erro(404, str(e).strip("'\""))
+        return self._erro(404, "não encontrado")
+
+    def do_PUT(self):
+        if not self._host_ok():
+            return self._erro(403, "host não permitido")
+        caminho = urlparse(self.path).path
+        m = re.fullmatch(r"/api/perfil/([a-z0-9]+)/diario/(\d+)", caminho)
+        if not m:
+            return self._erro(404, "não encontrado")
+        if "application/json" not in self.headers.get("Content-Type", ""):
+            return self._erro(415, "use JSON")
+        try:
+            tam = int(self.headers.get("Content-Length", "0"))
+            if tam > 10_000:
+                return self._erro(413, "corpo grande demais")
+            corpo = json.loads(self.rfile.read(tam) or b"{}")
+            if not isinstance(corpo, dict):
+                raise ValueError("corpo inválido")
+            pid = m.group(1)
+            p = dados.perfil(pid)
+            estado.salvar_linha(pid, int(m.group(2)), len(p["diario"]), corpo)
+            return self._json(_perfil_completo(pid))
+        except KeyError as e:
+            return self._erro(404, str(e).strip("'\""))
+        except (ValueError, json.JSONDecodeError) as e:
+            return self._erro(400, str(e))
+
+
+def criar(porta: int = 8765) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer(("127.0.0.1", porta), Handler)
+
+
+def servir(porta: int = 8765):
+    srv = criar(porta)
+    print(f"Coordenadas em http://127.0.0.1:{porta}  (Ctrl+C para sair)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()

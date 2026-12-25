@@ -1,0 +1,31 @@
+# Coordenadas PRF
+
+Guia de estudo para a PRF (Polícia Rodoviária Federal), com um perfil de Inglês e outro de Espanhol.
+
+## O que tem
+- **Coordenadas**: dia a dia, onde clicar no Gran, quais aulas, PDF e caderno de questões. Botão "Abrir curso no Gran" em cada perfil.
+- **Diário**: questões feitas e acertos por atividade. O % e a meta de 80% saem sozinhos.
+- **Resumo**: % de acertos por dia e na semana.
+- **Resumos e Anki**: resumo inteligente de cada aula (pegadinhas, decorar, dúvidas "antes e agora", fonte oficial), com PDF e baralho `.apkg` prontos para baixar, e a ficha de conferência de cada erro do Gran.
+
+## Como usar
+```
+./iniciar.sh            # abre http://127.0.0.1:8765
+python3 -m coordenadas --porta 8800 --sem-navegador
+```
+Instalação: `pip install -r requirements.txt` (genanki e reportlab). Python 3.10 ou mais novo.
+O que você anota no Diário fica em `dados/` (pasta ignorada pelo Git). Para outra pasta: variável `COORDENADAS_DADOS`.
+
+## Regras do projeto
+- O app **nunca acessa o Gran**: sem login, sem coleta. As coordenadas são montadas por leitura manual e ficam embutidas em `coordenadas/dados/perfis.json`.
+- Nada para importar à mão: perfis e resumos já vêm no pacote. Só o `.apkg` é importado no Anki.
+- Resumos seguem o padrão aprovado e só trazem o que tem fonte oficial. O que não tem fonte fica em "Itens em dúvida".
+- Cada erro do Gran tem uma ficha: gabarito pela lei, referência oficial e veredito (Confere com a lei, Erro do Gran, Informação antiga ou A confirmar).
+- Os cartões do Anki têm identificador fixo: importar de novo atualiza, não duplica.
+
+## Como acrescentar uma aula
+1. Crie `coordenadas/dados/resumos/<id>.json` no mesmo formato de `ctb-art-1-4.json`.
+2. Aponte `"resumo": "<id>"` na linha da coordenada em `perfis.json`.
+
+## Testes
+`python3 -m unittest discover -s tests`
