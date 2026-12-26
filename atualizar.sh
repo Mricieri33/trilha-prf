@@ -6,6 +6,10 @@
 # Seus dados (dados/, backup/, arquivos/) não são mexidos.
 set -uo pipefail
 
+# Tudo dentro de uma função: o bash lê o script inteiro antes de rodar, então o git pull
+# pode trocar este arquivo no meio da execução sem quebrar nada.
+principal() {
+
 PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJ" || exit 1
 SERVICO="trilha-prf.service"
@@ -80,3 +84,7 @@ if [ "$USOU_SERVICO" = 1 ]; then
 else
   exec python3 -m coordenadas "$@"
 fi
+}
+
+principal "$@"
+exit $?
