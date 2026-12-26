@@ -40,7 +40,7 @@ class Dados(unittest.TestCase):
 
     def test_resumo_contagens(self):
         r = dados.resumo("ctb-art-1-4")
-        self.assertEqual((len(r["pegadinhas"]), len(r["decorar"]), len(r["erros"])), (12, 30, 6))
+        self.assertEqual((len(r["pegadinhas"]), len(r["decorar"]), len(r["erros"])), (12, 15, 6))
         for e in r["erros"]:
             self.assertIn(e["conferencia"]["veredito"], {"confere", "erro_gran", "informacao_antiga", "a_confirmar"})
             self.assertTrue(e["conferencia"]["referencia"])
@@ -166,12 +166,12 @@ class Exportacao(unittest.TestCase):
 
     def test_apkg(self):
         corpo, n = exportar_anki.gerar_bytes(dados.resumo("ctb-art-1-4"))
-        self.assertEqual(n, 48)
+        self.assertEqual(n, 33)
         d = tempfile.mkdtemp()
         zipfile.ZipFile(io.BytesIO(corpo)).extract("collection.anki2", d)
         c = sqlite3.connect(os.path.join(d, "collection.anki2"))
         total, unicos = c.execute("select count(*), count(distinct guid) from notes").fetchone()
-        self.assertEqual((total, unicos), (48, 48))
+        self.assertEqual((total, unicos), (33, 33))
         self.assertEqual(c.execute("select count(*) from notes where tags like '% erro %'").fetchone()[0], 6)
         self.assertEqual(c.execute("select count(*) from notes where flds like '%Q4785079%'").fetchone()[0], 1)
         # gabarito dos 6 erros confirmado pelo Gran: sem etiqueta de conferência nos erros

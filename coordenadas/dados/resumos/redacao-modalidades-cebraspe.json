@@ -11,7 +11,7 @@
    "frente": "Certo ou Errado? Se o comando pede um texto dissertativo e lista aspectos a abordar, o candidato deve defender uma opinião e ligar os argumentos com vínculos lógicos.",
    "gabarito": "ERRADO",
    "motivo": "Com aspectos listados o texto é dissertação expositiva: explicar e esclarecer cada aspecto, sem argumentar e sem vínculos lógicos de dissertação argumentativa.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe); Sua anotação da aula (Gran)",
+   "fonte": "PDF da Aula 11; Sua anotação da aula (Gran)",
    "tags": [
     "expositivo"
    ]
@@ -29,7 +29,7 @@
    "frente": "Certo ou Errado? Na dissertação argumentativa sem aspectos listados, a banca avalia só a abordagem do tema.",
    "gabarito": "ERRADO",
    "motivo": "Sem aspectos, o Cebraspe avaliou três quesitos: abordagem do tema, atendimento ao tipo textual e coesão e coerência. Mais a apresentação (legibilidade, margens, parágrafos).",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe); Espelho de correção do PDF da Aula 11 (imagem, p. 4)",
+   "fonte": "PDF da Aula 11; Espelho do PDF (p. 4)",
    "tags": [
     "espelho"
    ]
@@ -38,7 +38,7 @@
    "frente": "Certo ou Errado? Para ter nota máxima na argumentação é obrigatório citar dados numéricos, fontes ou testemunhos de autoridade.",
    "gabarito": "ERRADO",
    "motivo": "No texto-modelo da aula não houve fonte, número nem testemunho de autoridade. Valeu fundamentação teórica: informação de senso comum, legitimada pelo contexto, que ninguém refutaria.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe)",
+   "fonte": "PDF da Aula 11",
    "tags": [
     "argumentacao"
    ]
@@ -65,7 +65,7 @@
    "frente": "Certo ou Errado? Na prova de 2025 o uso incorreto da crase (“à outros efeitos”) não custou nota à candidata.",
    "gabarito": "ERRADO",
    "motivo": "Custou: a candidata recebeu pequena penalização no trecho, por crase indevida antes de palavra masculina plural.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe); Espelho de correção do PDF da Aula 11 (imagem, p. 4)",
+   "fonte": "PDF da Aula 11; Espelho do PDF (p. 4)",
    "tags": [
     "gramatica"
    ]
@@ -74,7 +74,7 @@
    "frente": "Certo ou Errado? Na correção da aula, todo erro apontado na primeira correção ficou valendo na nota.",
    "gabarito": "ERRADO",
    "motivo": "O erro de morfossintaxe da linha 11 foi revertido depois e a nota subiu. Ficou a apenação da linha 20, por erro de grafia.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe)",
+   "fonte": "PDF da Aula 11",
    "tags": [
     "correcao"
    ]
@@ -82,190 +82,102 @@
  ],
  "decorar": [
   {
-   "frente": "Quais as 3 modalidades de dissertação cobradas?",
-   "gabarito": "Expositiva (com roteiro), argumentativa (sem roteiro) e híbrida (mescla das duas).",
-   "motivo": "A primeira coisa na prova é identificar qual das três o comando pede.",
+   "frente": "Como identificar o tipo de texto no comando?",
+   "gabarito": "Aspectos listados e verbo “aborde”: expositiva. Sem aspectos e verbo “discuta”: argumentativa. Pede posição e lista aspectos: híbrida.",
+   "motivo": "Com aspectos listados, o texto é expositivo mesmo que o comando diga só “dissertativo”.",
+   "fonte": "Sua anotação da aula (Gran); PDF da Aula 11",
+   "tags": [
+    "comando"
+   ]
+  },
+  {
+   "frente": "O que fazer em cada tipo?",
+   "gabarito": "Expositiva: explicar cada aspecto, sem opinião. Argumentativa: opinião na introdução e argumentos sólidos, coerentes e pertinentes. Híbrida: opinião na introdução e aspectos no desenvolvimento.",
+   "motivo": "Expositiva: você é o guia que descreve a sala. Argumentativa: você é o juiz que dá o voto.",
    "fonte": "Sua anotação da aula (Gran)",
    "tags": [
     "modalidades"
    ]
   },
   {
-   "frente": "Dissertação expositiva (com roteiro): como identificar e o que fazer?",
-   "gabarito": "Traz aspectos elencados. Você só explica e esclarece cada um. É conceitual e informativa.",
-   "motivo": "Sem posicionamento. Analogia: você é o guia que descreve a sala, não o juiz que dá nota.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "expositivo"
-   ]
-  },
-  {
-   "frente": "Dissertação argumentativa (sem roteiro): como identificar e o que fazer?",
-   "gabarito": "Não traz aspectos. Tem um único tema: você emite um ponto de vista e o sustenta com argumentos sólidos, coerentes e pertinentes.",
-   "motivo": "O ponto de vista vem logo na introdução.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "argumentativo"
-   ]
-  },
-  {
-   "frente": "Dissertação híbrida: o que a banca pede?",
-   "gabarito": "Opinião na introdução e esclarecimento, no desenvolvimento, dos aspectos que ela elenca. Frase típica: posicione-se nitidamente e aborde os seguintes aspectos.",
-   "motivo": "A parte argumentativa fica na introdução. A parte expositiva cobre os aspectos.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "hibrido"
-   ]
-  },
-  {
-   "frente": "Comando “redija um texto dissertativo” sem dizer se é expositivo ou argumentativo: o que decide?",
-   "gabarito": "Os aspectos elencados. Se houver aspectos, o texto é expositivo.",
-   "motivo": "Leia o comando com atenção e veja exatamente o que o examinador solicita.",
-   "fonte": "Sua anotação da aula (Gran); PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe)",
-   "tags": [
-    "comando"
-   ]
-  },
-  {
-   "frente": "Verbo “discuta” e verbo “aborde”: qual a diferença?",
-   "gabarito": "“Discuta” normalmente indica texto argumentativo. “Aborde” indica mencionar e esclarecer, sem posicionamento.",
-   "motivo": "Palavra do comando é pista do tipo de texto.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "comando"
-   ]
-  },
-  {
-   "frente": "Textos motivadores: para que servem?",
-   "gabarito": "Só de pretexto e motivação. Informação que não seja de domínio público não se extrai deles.",
-   "motivo": "Exemplo da aula: o art. 144 da Constituição de 1988 é domínio público e pode ser usado.",
+   "frente": "Textos motivadores: o que se pode usar?",
+   "gabarito": "São só pretexto. O que não for de domínio público não se extrai deles. Domínio público pode (ex.: art. 144 da Constituição).",
+   "motivo": "",
    "fonte": "Sua anotação da aula (Gran)",
    "tags": [
     "motivador"
    ]
   },
   {
-   "frente": "Exemplo de comando híbrido da aula: tema, posição e aspectos?",
-   "gabarito": "Notícia sobre projeto de lei que criminaliza a misoginia. Posicione-se na introdução. Aspectos: manifestações de misoginia na sociedade brasileira e possíveis consequências se o PL for aprovado.",
-   "motivo": "No primeiro aspecto a banca cobra atualidade: casos recentes de repercussão nacional.",
+   "frente": "Exemplos de comando da aula?",
+   "gabarito": "Híbrido: PL que criminaliza a misoginia. Posicione-se; aspectos: manifestações no Brasil (cobra atualidade) e consequências se o PL passar. Expositivo: investigação policial na era dos dados; só explicar a importância de cada aspecto.",
+   "motivo": "",
    "fonte": "Sua anotação da aula (Gran)",
    "tags": [
     "hibrido",
-    "atualidade"
-   ]
-  },
-  {
-   "frente": "Exemplo de comando expositivo da aula: tema e o que fazer nos 3 aspectos?",
-   "gabarito": "Tema: investigação policial na era dos dados e da diluição de fronteiras. Para cada aspecto, só explicar a importância para a investigação policial nos tempos modernos.",
-   "motivo": "Nada de opinião, só explicação.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
     "expositivo"
    ]
   },
   {
-   "frente": "Tema da prova de 2025 e tipo de texto?",
-   "gabarito": "“A importância da competência de leitura para o exercício da cidadania na era digital”. Texto dissertativo-argumentativo, sem aspectos listados.",
-   "motivo": "Os textos de apoio tinham caráter unicamente motivador.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe)",
-   "tags": [
-    "2025"
-   ]
-  },
-  {
-   "frente": "Como a banca avaliou a redação argumentativa sem aspectos?",
-   "gabarito": "Quatro quesitos: apresentação (0 a 1), atendimento ao tipo textual (0 a 2), coesão e coerência (0 a 3) e abordagem do tema (0 a 14). Conteúdo máximo: 20.",
-   "motivo": "Quando o comando lista aspectos, as notas são atribuídas aos aspectos.",
-   "fonte": "Espelho de correção do PDF da Aula 11 (imagem, p. 4)",
+   "frente": "Espelho (argumentativa sem aspectos): quesitos e faixas?",
+   "gabarito": "Apresentação 0 a 1. Tipo textual 0 a 2. Coesão e coerência 0 a 3. Abordagem do tema 0 a 14. Conteúdo máximo 20.",
+   "motivo": "Com aspectos listados, as notas são dadas aos aspectos.",
+   "fonte": "Espelho do PDF (p. 4); PDF da Aula 11",
    "tags": [
     "espelho"
    ]
   },
   {
-   "frente": "Apresentação: o que entra e quanto vale?",
-   "gabarito": "Legibilidade, respeito às margens, indicação de parágrafos e estrutura textual. Vale de 0 a 1.",
-   "motivo": "A candidata do exemplo tirou a nota máxima por letra legível e fácil de ler. O edital cobra letra legível.",
-   "fonte": "Espelho de correção do PDF da Aula 11 (imagem, p. 4); Sua anotação da aula (Gran)",
+   "frente": "Apresentação: o que conta?",
+   "gabarito": "Legibilidade, margens, indicação de parágrafos e estrutura. Vale 0 a 1, e o edital cobra letra legível.",
+   "motivo": "",
+   "fonte": "Espelho do PDF (p. 4); Sua anotação da aula (Gran)",
    "tags": [
     "apresentacao"
    ]
   },
   {
-   "frente": "Como o texto de nota máxima mostrou coesão e coerência?",
-   "gabarito": "Conectores entre os argumentos: “por outro lado” no 2º parágrafo e o conclusivo “desse modo” na conclusão.",
-   "motivo": "Conexão lógica entre os argumentos é o que o quesito mede.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe)",
+   "frente": "Texto de nota máxima (tema de 2025): estrutura?",
+   "gabarito": "Introdução (4 linhas) anuncia benefícios, desafios e medidas. 1º argumento: benefícios. “Por outro lado”: desafios (redes sociais, “brain rot”). “Desse modo”: medidas (leitura nas escolas e uso de celulares regulado, Lei 15.100/2025).",
+   "motivo": "Cada parágrafo cumpre o que a introdução anunciou. Conclusão um pouco prolixa: condense.",
+   "fonte": "PDF da Aula 11",
    "tags": [
+    "estrutura",
     "coesao"
    ]
   },
   {
-   "frente": "Estrutura do texto de nota máxima: o que fez cada parágrafo?",
-   "gabarito": "Introdução: apresenta o assunto e anuncia benefícios, desafios e medidas. 1º argumento: benefícios da leitura. 2º argumento: desafios. Conclusão: propostas de intervenção.",
-   "motivo": "Cada parágrafo cumpre uma função anunciada na introdução.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe); Sua anotação da aula (Gran)",
+   "frente": "O argumento precisa de dados, fontes ou autoridades?",
+   "gabarito": "Não. No texto-modelo bastou fundamentação teórica: senso comum legitimado pelo contexto, que ninguém refuta. Contou também a atualidade (“brain rot”, palavra do ano de 2024).",
+   "motivo": "",
+   "fonte": "PDF da Aula 11",
    "tags": [
-    "estrutura"
+    "argumentacao"
    ]
   },
   {
-   "frente": "Que tipos de erro a banca marca por linha?",
-   "gabarito": "Grafia, morfossintaxe e propriedade vocabular.",
-   "motivo": "Na candidata do exemplo: grafia na linha 20 e morfossintaxe na linha 11 (esta foi revertida).",
-   "fonte": "Espelho de correção do PDF da Aula 11 (imagem, p. 4)",
+   "frente": "Que erros a banca marca por linha, e o exemplo da aula?",
+   "gabarito": "Grafia, morfossintaxe e propriedade vocabular. Exemplo: crase indevida (“à outros efeitos”) na linha 20; morfossintaxe na linha 11, depois revertida e a nota subiu.",
+   "motivo": "",
+   "fonte": "PDF da Aula 11; Espelho do PDF (p. 4)",
    "tags": [
-    "espelho"
-   ]
-  },
-  {
-   "frente": "O que mostrou domínio do tema e atualidade no 2º argumento?",
-   "gabarito": "Citou o “brain rot” (apodrecimento cerebral), expressão que foi a palavra do ano de 2024, para falar do excesso de redes sociais.",
-   "motivo": "Argumento atual e bem desenvolvido. Cuidado: a crase errada no mesmo trecho custou nota.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe)",
-   "tags": [
-    "atualidade"
-   ]
-  },
-  {
-   "frente": "Qual a proposta de intervenção do texto de nota máxima?",
-   "gabarito": "Fomentar a cultura da leitura em crianças e adolescentes nas escolas, de forma coordenada entre sociedade civil e poder público, e regular o uso de dispositivos eletrônicos nas escolas (Lei 15.100, de 2025, sobre celulares).",
-   "motivo": "Observação da aula: conclusão um pouco prolixa. Sugestão: condensar.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe)",
-   "tags": [
-    "conclusao"
-   ]
-  },
-  {
-   "frente": "Por que a aula diz que a banca pode estar usando IA nas provas?",
-   "gabarito": "Pelo jeito como o padrão de resposta definitivo foi redigido. Nas 3 últimas provas o tema começou com “A importância de…”.",
-   "motivo": "É um indício apontado pela professora, não uma confirmação da banca.",
-   "fonte": "PDF da Aula 11 (Como é o processo de prova de redação pelo Cebraspe); Sua anotação da aula (Gran)",
-   "tags": [
-    "ia"
+    "espelho",
+    "gramatica"
    ]
   },
   {
    "frente": "O que o padrão de resposta de 2025 esperava?",
-   "gabarito": "Discorrer, de forma coerente e inter-relacionada, sobre a competência de leitura e sua importância para a cidadania na era digital: formação de cidadãos críticos, desinformação como desafio, queda de leitores no Brasil e leitura desde a infância.",
-   "motivo": "Sua estratégia: entender o padrão que a correção aceita e treinar em cima dele.",
+   "gabarito": "Discorrer, de forma coerente e inter-relacionada, sobre a competência de leitura e sua importância para a cidadania na era digital (cidadãos críticos, desinformação, queda de leitores, leitura desde a infância).",
+   "motivo": "Estratégia sua: treinar em cima do padrão que a correção aceita.",
    "fonte": "Sua anotação da aula (Gran)",
    "tags": [
     "padrao"
    ]
   },
   {
-   "frente": "O que mais falta hoje na escrita, segundo a aula?",
-   "gabarito": "Fluência, letra legível, estrutura gramatical melhor, vocabulário e norma culta.",
-   "motivo": "Digitar no computador e no celular enfraquece a letra e a fluência.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "treino"
-   ]
-  },
-  {
    "frente": "Como melhorar fluência, letra e vocabulário?",
-   "gabarito": "Treinar textos manuscritos. O aspecto estético conta nota no Cebraspe.",
-   "motivo": "Escrever à mão é o treino mais parecido com a prova.",
+   "gabarito": "Treinar textos manuscritos. O aspecto estético conta nota no Cebraspe, e digitar enfraquece a letra e a fluência.",
+   "motivo": "",
    "fonte": "Sua anotação da aula (Gran)",
    "tags": [
     "treino"

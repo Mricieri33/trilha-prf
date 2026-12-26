@@ -119,9 +119,9 @@
  ],
  "decorar": [
   {
-   "frente": "O CTB vale em quais vias?",
-   "gabarito": "Vias terrestres, urbanas e rurais, abertas à circulação.",
-   "motivo": "O art. 2º inclui também praias abertas à circulação pública, vias de condomínio e estacionamento de uso coletivo.",
+   "frente": "Vias em que o CTB vale?",
+   "gabarito": "Vias terrestres, urbanas e rurais, abertas à circulação. Inclui praias abertas, vias de condomínio e estacionamento de uso coletivo.",
+   "motivo": "",
    "fonte": "Arts. 1º e 2º",
    "tags": [
     "art1",
@@ -129,18 +129,18 @@
    ]
   },
   {
-   "frente": "Conceito de trânsito (§1º)?",
+   "frente": "Trânsito (art. 1º, §1º)?",
    "gabarito": "Circulação + parada + estacionamento + carga e descarga, de pessoas, veículos e animais.",
-   "motivo": "Veículo parado ou estacionado irregular continua em trânsito.",
+   "motivo": "Parado ou estacionado irregular continua em trânsito.",
    "fonte": "Art. 1º, §1º",
    "tags": [
     "art1"
    ]
   },
   {
-   "frente": "Parada: definição?",
-   "gabarito": "Imobilização pelo tempo estritamente necessário ao embarque ou desembarque de passageiros.",
-   "motivo": "",
+   "frente": "Parada x estacionamento x carga e descarga?",
+   "gabarito": "Parada: só o tempo necessário a embarque ou desembarque. Estacionamento: tempo superior a esse. Carga e descarga: tempo estritamente necessário para carregar ou descarregar; o órgão com circunscrição regulamenta e a lei trata como estacionamento.",
+   "motivo": "Passou do embarque rápido, virou estacionamento.",
    "fonte": "Anexo I e art. 47",
    "tags": [
     "anexoI",
@@ -148,63 +148,17 @@
    ]
   },
   {
-   "frente": "Estacionamento: definição?",
-   "gabarito": "Imobilização por tempo superior ao necessário ao embarque ou desembarque de passageiros.",
+   "frente": "Art. 1º, §§2º a 5º: o que decorar?",
+   "gabarito": "§2º: trânsito seguro é direito de TODOS e dever dos órgãos do SNT. §3º: responsabilidade OBJETIVA, por ação, omissão ou erro. §4º: vetado. §5º: prioridade é a defesa da VIDA (saúde e meio ambiente).",
    "motivo": "",
-   "fonte": "Anexo I",
-   "tags": [
-    "anexoI"
-   ]
-  },
-  {
-   "frente": "Operação de carga e descarga: definição, e como a lei a trata?",
-   "gabarito": "Imobilização pelo tempo estritamente necessário ao carregamento ou descarregamento de animais ou carga. É regulamentada pelo órgão com circunscrição e considerada estacionamento.",
-   "motivo": "",
-   "fonte": "Anexo I e art. 47, parágrafo único",
-   "tags": [
-    "anexoI",
-    "art47"
-   ]
-  },
-  {
-   "frente": "§2º: trânsito seguro é direito de quem e dever de quem?",
-   "gabarito": "Direito de TODOS, dever dos órgãos e entidades do SNT.",
-   "motivo": "",
-   "fonte": "Art. 1º, §2º",
+   "fonte": "Art. 1º, §§2º a 5º",
    "tags": [
     "art1"
    ]
   },
   {
-   "frente": "§3º: tipo de responsabilidade dos órgãos do SNT?",
-   "gabarito": "OBJETIVA, por ação, omissão ou erro na execução de programas e serviços.",
-   "motivo": "",
-   "fonte": "Art. 1º, §3º",
-   "tags": [
-    "art1"
-   ]
-  },
-  {
-   "frente": "§5º: prioridade dos órgãos do SNT?",
-   "gabarito": "A defesa da VIDA, incluídas a saúde e o meio ambiente.",
-   "motivo": "",
-   "fonte": "Art. 1º, §5º",
-   "tags": [
-    "art1"
-   ]
-  },
-  {
-   "frente": "§4º do art. 1º?",
-   "gabarito": "Vetado.",
-   "motivo": "",
-   "fonte": "Art. 1º, §4º",
-   "tags": [
-    "art1"
-   ]
-  },
-  {
-   "frente": "Art. 326-A (Pnatrans): qual meta os integrantes do SNT priorizam?",
-   "gabarito": "A meta anual de redução do índice de mortes por grupo de habitantes, apurado por Estado e pelo Distrito Federal.",
+   "frente": "Art. 326-A: qual meta o SNT prioriza?",
+   "gabarito": "Meta anual de redução da mortalidade por grupo de habitantes, apurada por Estado e pelo Distrito Federal.",
    "motivo": "",
    "fonte": "Art. 326-A",
    "tags": [
@@ -212,44 +166,17 @@
    ]
   },
   {
-   "frente": "Velocidade sem placa em via urbana de trânsito rápido?",
-   "gabarito": "80 km/h",
-   "motivo": "",
+   "frente": "Sem placa, via urbana: trânsito rápido, arterial, coletora, local?",
+   "gabarito": "80, 60, 40 e 30 km/h.",
+   "motivo": "Cai 20 km/h a cada tipo. Só a local desce 10.",
    "fonte": "Art. 61",
    "tags": [
     "art61"
    ]
   },
   {
-   "frente": "Velocidade sem placa em via urbana arterial?",
-   "gabarito": "60 km/h",
-   "motivo": "",
-   "fonte": "Art. 61",
-   "tags": [
-    "art61"
-   ]
-  },
-  {
-   "frente": "Velocidade sem placa em via urbana coletora?",
-   "gabarito": "40 km/h",
-   "motivo": "",
-   "fonte": "Art. 61",
-   "tags": [
-    "art61"
-   ]
-  },
-  {
-   "frente": "Velocidade sem placa em via urbana local?",
-   "gabarito": "30 km/h",
-   "motivo": "",
-   "fonte": "Art. 61",
-   "tags": [
-    "art61"
-   ]
-  },
-  {
-   "frente": "Rodovia de pista dupla, sem placa: limite para automóveis, camionetas, caminhonetes e motocicletas?",
-   "gabarito": "110 km/h",
+   "frente": "Sem placa, rodovia: pista dupla, pista simples e demais veículos?",
+   "gabarito": "Automóveis, camionetas, caminhonetes e motos: 110 km/h (pista dupla) e 100 km/h (pista simples). Demais veículos: 90 km/h.",
    "motivo": "",
    "fonte": "Art. 61, §1º",
    "tags": [
@@ -257,35 +184,18 @@
    ]
   },
   {
-   "frente": "Rodovia de pista simples, sem placa: limite para automóveis, camionetas, caminhonetes e motocicletas?",
-   "gabarito": "100 km/h",
-   "motivo": "",
-   "fonte": "Art. 61, §1º",
+   "frente": "Estrada x rodovia, e o limite da estrada sem placa?",
+   "gabarito": "Estrada: via rural NÃO pavimentada, 60 km/h. Rodovia: via rural pavimentada.",
+   "motivo": "Rodovia tem asfalto. Estrada, não.",
+   "fonte": "Art. 61, §1º, e Anexo I",
    "tags": [
-    "art61"
+    "art61",
+    "anexoI"
    ]
   },
   {
-   "frente": "Rodovia, pista dupla ou simples, sem placa: limite para os demais veículos?",
-   "gabarito": "90 km/h",
-   "motivo": "",
-   "fonte": "Art. 61, §1º",
-   "tags": [
-    "art61"
-   ]
-  },
-  {
-   "frente": "Estrada (via rural não pavimentada), sem placa: limite?",
-   "gabarito": "60 km/h",
-   "motivo": "",
-   "fonte": "Art. 61, §1º",
-   "tags": [
-    "art61"
-   ]
-  },
-  {
-   "frente": "Havendo placa de velocidade, vale qual limite?",
-   "gabarito": "O da placa. O limite do CTB vale onde não há sinalização regulamentadora.",
+   "frente": "Há placa de velocidade: qual limite vale?",
+   "gabarito": "O da placa. O limite do CTB só vale onde não há sinalização regulamentadora.",
    "motivo": "",
    "fonte": "Arts. 60 a 62",
    "tags": [
@@ -293,17 +203,8 @@
    ]
   },
   {
-   "frente": "Estrada x rodovia?",
-   "gabarito": "Estrada = via rural NÃO pavimentada. Rodovia = via rural pavimentada.",
-   "motivo": "",
-   "fonte": "Anexo I",
-   "tags": [
-    "anexoI"
-   ]
-  },
-  {
    "frente": "Motocicleta x motoneta?",
-   "gabarito": "Motocicleta: duas rodas, condutor em posição montada. Motoneta: duas rodas, condutor em posição sentada.",
+   "gabarito": "Duas rodas. Motocicleta: condutor em posição montada. Motoneta: condutor sentado.",
    "motivo": "",
    "fonte": "Anexo I",
    "tags": [
@@ -320,7 +221,7 @@
    ]
   },
   {
-   "frente": "Ciclomotor: definição?",
+   "frente": "Ciclomotor?",
    "gabarito": "Duas ou três rodas, motor de combustão até 50 cm³ ou elétrico até 4 kW, velocidade máxima de fabricação de 50 km/h.",
    "motivo": "",
    "fonte": "Anexo I",
@@ -329,8 +230,8 @@
    ]
   },
   {
-   "frente": "Acostamento: definição?",
-   "gabarito": "Parte da via, fora da pista de rolamento, destinada a parada ou estacionamento em emergências.",
+   "frente": "Acostamento?",
+   "gabarito": "Parte da via, fora da pista de rolamento, para parada ou estacionamento em emergências.",
    "motivo": "",
    "fonte": "Anexo I",
    "tags": [
@@ -338,17 +239,8 @@
    ]
   },
   {
-   "frente": "Noite: definição no CTB?",
-   "gabarito": "Período do dia entre o pôr do sol e o nascer do sol.",
-   "motivo": "O conceito do CTB difere do Código Penal.",
-   "fonte": "Anexo I",
-   "tags": [
-    "anexoI"
-   ]
-  },
-  {
-   "frente": "A lei define DIA no Anexo I?",
-   "gabarito": "Não. O Anexo I define só NOITE; não existe verbete DIA.",
+   "frente": "Noite e dia no CTB?",
+   "gabarito": "Noite: do pôr do sol ao nascer do sol (difere do Código Penal). O Anexo I não define DIA.",
    "motivo": "",
    "fonte": "Anexo I",
    "tags": [
@@ -356,35 +248,8 @@
    ]
   },
   {
-   "frente": "Via urbana de trânsito rápido: característica?",
-   "gabarito": "Acessos especiais, trânsito livre, sem interseções em nível e sem acesso direto aos lotes lindeiros.",
-   "motivo": "",
-   "fonte": "Anexo I",
-   "tags": [
-    "anexoI"
-   ]
-  },
-  {
-   "frente": "Via urbana arterial: característica?",
-   "gabarito": "Interseções em nível, geralmente com semáforo, com acesso aos lotes lindeiros e às vias secundárias.",
-   "motivo": "",
-   "fonte": "Anexo I",
-   "tags": [
-    "anexoI"
-   ]
-  },
-  {
-   "frente": "Via urbana coletora: característica?",
-   "gabarito": "Coleta e distribui o trânsito que entra ou sai de vias de trânsito rápido ou arteriais.",
-   "motivo": "",
-   "fonte": "Anexo I",
-   "tags": [
-    "anexoI"
-   ]
-  },
-  {
-   "frente": "Via urbana local: característica?",
-   "gabarito": "Interseções em nível sem semáforo, só para acesso local ou a áreas restritas.",
+   "frente": "Vias urbanas: característica de cada uma?",
+   "gabarito": "Trânsito rápido: acessos especiais, sem interseção em nível, sem acesso aos lotes. Arterial: interseções em nível (geralmente semáforo), com acesso aos lotes e às vias secundárias. Coletora: coleta e distribui o trânsito de e para as vias rápidas e arteriais. Local: interseções sem semáforo, só acesso local ou áreas restritas.",
    "motivo": "",
    "fonte": "Anexo I",
    "tags": [

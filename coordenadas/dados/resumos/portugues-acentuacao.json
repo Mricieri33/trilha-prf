@@ -59,204 +59,121 @@
  "decorar": [
   {
    "frente": "Ortografia em concurso: o que mais cai?",
-   "gabarito": "1º acentuação gráfica. 2º uso do hífen. Emprego das letras (J ou G, C ou Ç) quase não cai.",
-   "motivo": "Emprego das letras se aprende por assimilação: ver o texto escrito e repetir (leitura). Não gaste energia decorando essas regras.",
+   "gabarito": "1º acentuação gráfica. 2º hífen. Emprego das letras (j ou g, c ou ç) quase não cai: aprende lendo.",
+   "motivo": "",
    "fonte": "Sua anotação da aula (Gran)",
    "tags": [
     "ortografia"
    ]
   },
   {
-   "frente": "O Acordo Ortográfico muda o quê?",
-   "gabarito": "Só a escrita das palavras. Não muda pronúncia, sintaxe, sujeito nem predicado.",
-   "motivo": "Finalidade: unificar a ortografia do português do Brasil com a dos outros países de língua portuguesa.",
-   "fonte": "Sua anotação da aula (Gran)",
+   "frente": "Acordo Ortográfico: o que muda e quando?",
+   "gabarito": "Muda só a escrita, para unificar o português dos países de língua portuguesa. Decreto 6.583/2008; efeitos em 01/01/2009; transição até 31/12/2015; só a nova norma vale desde 01/01/2016.",
+   "motivo": "",
+   "fonte": "Decretos 6.583/2008 e 7.875/2012; Sua anotação da aula (Gran)",
    "tags": [
     "acordo"
    ]
   },
   {
-   "frente": "Acordo Ortográfico: quais as datas?",
-   "gabarito": "Decreto 6.583 de 29/09/2008. Efeitos a partir de 01/01/2009. Transição até 31/12/2015. Só a nova norma vale desde 01/01/2016.",
-   "motivo": "Na transição valiam a norma antiga e a nova ao mesmo tempo.",
-   "fonte": "Decreto 6.583/2008, art. 2º, com a redação do Decreto 7.875/2012",
-   "tags": [
-    "acordo"
-   ]
-  },
-  {
-   "frente": "Sílaba tônica e sílaba átona: qual a diferença?",
-   "gabarito": "Tônica é a sílaba mais forte da palavra. Átonas são as fracas.",
-   "motivo": "A posição da tônica dá o nome: oxítona, paroxítona ou proparoxítona.",
+   "frente": "Onde fica a sílaba tônica?",
+   "gabarito": "Oxítona: última (além, país). Paroxítona: penúltima (mesa, saúde). Proparoxítona: antepenúltima (exército).",
+   "motivo": "Tônica é a sílaba falada com mais força.",
    "fonte": "Sua anotação da aula (Gran)",
    "tags": [
     "tonicidade"
    ]
   },
   {
-   "frente": "Onde fica a tônica na oxítona, na paroxítona e na proparoxítona?",
-   "gabarito": "Oxítona: última (além, parati, país). Paroxítona: penúltima (mesa, responsável, saúde). Proparoxítona: antepenúltima (exército).",
-   "motivo": "Na proparoxítona, acentuação e tonicidade andam juntas: toda proparoxítona é acentuada.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "tonicidade"
-   ]
-  },
-  {
-   "frente": "As 3 regras básicas da acentuação gráfica?",
-   "gabarito": "1ª: toda proparoxítona é acentuada. 2ª: oxítona terminada em A, E, O ou EM (com ou sem S) é acentuada (Paraná, cafés, mocotó, armazém). 3ª: paroxítona terminada em A, E, O ou EM (com ou sem S) não é acentuada (mesa, parede, quadro, item).",
-   "motivo": "O acento marca o grupo menor de palavras. Por isso a paroxítona que termina em outra coisa é que leva acento.",
-   "fonte": "PDF da Aula 2 (Ortografia - Acentuação); Bases VIII, IX e XI",
+   "frente": "As 3 regras básicas do acento?",
+   "gabarito": "Proparoxítona: sempre acentuada. Oxítona em a, e, o, em (com ou sem s): acentuada (café, armazém). Paroxítona em a, e, o, em (com ou sem s): NÃO acentuada (mesa, item).",
+   "motivo": "Quem termina em a, e, o, em só leva acento se for oxítona.",
+   "fonte": "PDF da Aula 2",
    "tags": [
     "regras"
    ]
   },
   {
-   "frente": "Paroxítona fora de A, E, O, EM: leva acento?",
-   "gabarito": "Leva. Ex.: caráter, táxi, hífen, amável, tórax, bíceps, álbum, órfão, ânus.",
-   "motivo": "Não existe sílaba sem vogal: bíceps se separa bí-ceps e é paroxítona.",
-   "fonte": "PDF da Aula 2 (Ortografia - Acentuação); Base IX, 2º e 5º",
+   "frente": "Paroxítona: quando leva acento?",
+   "gabarito": "Quando NÃO termina em a, e, o, em (caráter, táxi, álbum, órfão) e quando termina em ditongo (necessário, série, bactéria).",
+   "motivo": "“mesário” pode ser justificado por duas regras (paroxítona em ditongo ou eventual proparoxítona).",
+   "fonte": "PDF da Aula 2; Base IX",
    "tags": [
-    "paroxitona"
+    "paroxitona",
+    "ditongo"
    ]
   },
   {
-   "frente": "Paroxítona terminada em ditongo: leva acento?",
-   "gabarito": "Leva. Ex.: necessário (ne-ces-sá-rio), mesário, série, bactéria.",
-   "motivo": "É a regra que mais aparece em prova. Ditongo = encontro vocálico na mesma sílaba.",
-   "fonte": "PDF da Aula 2 (Ortografia - Acentuação); Base XI, 1º, b (Acordo Ortográfico)",
+   "frente": "Vogal x semivogal?",
+   "gabarito": "Vogal: som forte, base da sílaba. Semivogal (i ou u): som fraco, apoiado na vogal na mesma sílaba. Juntas formam o ditongo.",
+   "motivo": "",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo"
+   ]
+  },
+  {
+   "frente": "Ditongo crescente x decrescente?",
+   "gabarito": "Decrescente: vogal + semivogal (mãe, deu, viu). Crescente: semivogal + vogal (colégio, série).",
+   "motivo": "Crescente: a força sobe. Decrescente: a força desce.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo"
+   ]
+  },
+  {
+   "frente": "Final -ia, -io, -ie: que ditongo é, e leva acento?",
+   "gabarito": "Crescente, e a paroxítona leva acento: assistência, vestiário, história, obrigatória. São as proparoxítonas aparentes.",
+   "motivo": "Pegadinha: chamar de decrescente.",
+   "fonte": "Base XI, 1º, b",
    "tags": [
     "ditongo",
     "paroxitona"
    ]
   },
   {
-   "frente": "Eventual proparoxítona: o que é?",
-   "gabarito": "Palavra que se separa de dois jeitos: me-sá-rio (paroxítona em ditongo) ou me-sá-ri-o (eventual proparoxítona). Ex.: mesário, série, bactéria.",
-   "motivo": "Sem o enunciado pedir, trate como paroxítona terminada em ditongo. Já caiu a banca aceitar as duas regras para justificar o acento de “mesário”.",
-   "fonte": "PDF da Aula 2 (Ortografia - Acentuação)",
-   "tags": [
-    "ditongo",
-    "proparoxitona"
-   ]
-  },
-  {
-   "frente": "Encontro vocálico: ditongo, tritongo e hiato?",
-   "gabarito": "Ditongo: duas vogais na mesma sílaba. Tritongo: três. Hiato: as vogais se separam em sílabas diferentes.",
-   "motivo": "Para acentuar, é preciso separar as sílabas e ver se o final é ditongo ou hiato.",
-   "fonte": "PDF da Aula 2 (Ortografia - Acentuação)",
+   "frente": "Ditongo, tritongo e hiato?",
+   "gabarito": "Ditongo: duas vogais na mesma sílaba. Tritongo: três. Hiato: vogais em sílabas diferentes.",
+   "motivo": "",
+   "fonte": "PDF da Aula 2",
    "tags": [
     "ditongo"
    ]
   },
   {
-   "frente": "Quantos acentos existem? O til é acento?",
-   "gabarito": "Três: agudo (som aberto), circunflexo (som fechado) e grave (crase). O til não é acento: marca nasalização.",
-   "motivo": "Uma palavra não leva dois acentos. Em “órfão” há o agudo e o til.",
-   "fonte": "PDF da Aula 2 (Ortografia - Acentuação)",
-   "tags": [
-    "regras"
-   ]
-  },
-  {
-   "frente": "Vogal e semivogal: qual a diferença?",
-   "gabarito": "Vogal é o som forte da sílaba. Semivogal (i ou u) é o som fraco, apoiado na vogal.",
-   "motivo": "Juntas, na mesma sílaba, formam o ditongo. Quem vem primeiro define o tipo.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "ditongo"
-   ]
-  },
-  {
-   "frente": "Como descobrir se o ditongo é crescente ou decrescente?",
-   "gabarito": "1º ache a vogal (som forte). 2º ache a semivogal (i ou u, som fraco). 3º veja quem vem antes: vogal antes = decrescente; semivogal antes = crescente.",
-   "motivo": "Crescente: a força sobe (fraco, forte). Decrescente: a força desce (forte, fraco).",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "ditongo"
-   ]
-  },
-  {
-   "frente": "Ditongo decrescente: qual a ordem?",
-   "gabarito": "Vogal + semivogal. Ex.: mãe, deu, viu.",
-   "motivo": "A vogal forte vem primeiro e a semivogal fraca depois.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "ditongo"
-   ]
-  },
-  {
-   "frente": "Ditongo crescente: qual a ordem?",
-   "gabarito": "Semivogal + vogal. Ex.: colégio, série, cárie.",
-   "motivo": "A semivogal fraca vem antes da vogal forte.",
-   "fonte": "Sua anotação da aula (Gran)",
-   "tags": [
-    "ditongo"
-   ]
-  },
-  {
-   "frente": "Paroxítona terminada em -ia, -io, -ie: que ditongo é?",
-   "gabarito": "Crescente (semivogal i + vogal). A palavra é acentuada.",
-   "motivo": "Cai em prova: assistência, vestiário, história, obrigatória. Chamar de “decrescente” é a pegadinha.",
-   "fonte": "Base XI, 1º, b (Acordo Ortográfico)",
-   "tags": [
-    "ditongo",
-    "paroxitona"
-   ]
-  },
-  {
-   "frente": "Proparoxítona aparente: o que é?",
-   "gabarito": "Paroxítona terminada em sequência tratada como ditongo crescente. Ex. da lei: glória, mágoa, amêndoa, Islândia.",
-   "motivo": "Parece proparoxítona, mas a tônica é a penúltima sílaba.",
-   "fonte": "Base XI, 1º, b e 2º, b (Acordo Ortográfico)",
-   "tags": [
-    "proparoxitona",
-    "ditongo"
-   ]
-  },
-  {
-   "frente": "Toda proparoxítona é acentuada?",
-   "gabarito": "Sim. Agudo se a tônica é aberta (árabe, músico, último). Circunflexo se é fechada (cânfora, lâmpada, sonâmbulo).",
-   "motivo": "Por isso, duas proparoxítonas sempre seguem a mesma regra geral.",
-   "fonte": "Base XI, 1º e 2º (Acordo Ortográfico)",
-   "tags": [
-    "proparoxitona"
-   ]
-  },
-  {
-   "frente": "Paroxítona com vogal aberta: quando leva acento agudo?",
-   "gabarito": "Terminada em -l, -n, -r, -x, -ps (amável, dólmen, córtex) ou em -ã(s), -ão(s), -ei(s), -i(s), -um(s), -us (órfã, acórdão, jóquei, fáceis, álbum, vírus).",
-   "motivo": "“níveis” entra aqui, por terminar em -eis.",
-   "fonte": "Base IX, 2º, a e b (Acordo Ortográfico)",
-   "tags": [
-    "paroxitona"
-   ]
-  },
-  {
-   "frente": "Paroxítona com vogal fechada: quando leva circunflexo?",
-   "gabarito": "Terminada em -l, -n, -r, -x (cônsul, âmbar), -ão(s), -eis, -i(s), -us (bênção, ânus). Também têm e vêm (3ª pessoa do plural).",
-   "motivo": "É a mesma lista das terminações, com vogal fechada.",
-   "fonte": "Base IX, 5º (Acordo Ortográfico)",
+   "frente": "Paroxítona: quando o acento é agudo e quando é circunflexo?",
+   "gabarito": "Terminada em -l, -n, -r, -x, -ps, -ã(s), -ão(s), -ei(s), -i(s), -um(s), -us: agudo se a vogal é aberta (amável, órfã, jóquei, níveis), circunflexo se é fechada (cônsul, bênção). Também têm e vêm (plural).",
+   "motivo": "“níveis” é paroxítona em -eis, não proparoxítona.",
+   "fonte": "Base IX, 2º e 5º",
    "tags": [
     "paroxitona"
    ]
   },
   {
    "frente": "“ideia” e “jiboia” levam acento?",
-   "gabarito": "Não. Os ditongos abertos ei e oi da tônica de paroxítonas não são acentuados (ideia, boia, jiboia).",
-   "motivo": "Em oxítona o acento continua (herói, anéis).",
-   "fonte": "Base IX, 3º (Acordo Ortográfico)",
+   "gabarito": "Não. Ditongos abertos ei e oi na tônica de paroxítonas perdem o acento. Na oxítona ele fica (herói, anéis).",
+   "motivo": "",
+   "fonte": "Base IX, 3º",
    "tags": [
     "paroxitona"
    ]
   },
   {
-   "frente": "Verbo com pronome (trazê-las): é oxítona ou paroxítona?",
-   "gabarito": "Conta só o verbo. “trazê” é oxítona, então segue a regra das oxítonas: a, e, o abertos levam agudo (adorá-lo, dá-la), e, o fechados levam circunflexo (fazê-la, fê-lo).",
-   "motivo": "Pegadinha: tratar “trazê-las” como paroxítona.",
-   "fonte": "Base VIII (Acordo Ortográfico)",
+   "frente": "Verbo com pronome (trazê-las): oxítona ou paroxítona?",
+   "gabarito": "Conta só o verbo: “trazê” é oxítona. Agudo com a, e, o abertos (dá-la); circunflexo com e, o fechados (fazê-la, fê-lo).",
+   "motivo": "Pegadinha: tratar como paroxítona.",
+   "fonte": "Base VIII",
    "tags": [
     "oxitona"
+   ]
+  },
+  {
+   "frente": "Quantos acentos existem?",
+   "gabarito": "Três: agudo (som aberto), circunflexo (som fechado) e grave (crase). O til não é acento: marca nasalização.",
+   "motivo": "Uma palavra não leva dois acentos.",
+   "fonte": "PDF da Aula 2",
+   "tags": [
+    "regras"
    ]
   }
  ],

@@ -78,7 +78,7 @@ def gerar_bytes(r: dict) -> bytes:
     s.append(tabela(["Se a questão diz...", "Gabarito", "Por quê"], linhas, [larg * .42, larg * .13, larg * .45]))
 
     s.append(P("Decorar", h2))
-    s.append(ListFlowable([ListItem(P(it["frente"] + " " + it["gabarito"], corpo), leftIndent=12) for it in r["decorar"]],
+    s.append(ListFlowable([ListItem(Paragraph("<b>" + _limpa(it["frente"]) + "</b> " + _limpa(it["gabarito"]), corpo), leftIndent=12) for it in r["decorar"]],
                           bulletType="bullet", start="-", leftIndent=12, bulletColor=ACENTO))
     for t in r["tabelas"]:
         s.append(P(t["titulo"], h2))
