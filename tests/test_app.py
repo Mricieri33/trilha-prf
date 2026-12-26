@@ -238,10 +238,37 @@ class PerfilPMPR(unittest.TestCase):
         self.assertEqual(pm["prova"]["total"]["questoes"], 60)
         self.assertEqual(len(pm["prova"]["materias"]), 9)
 
-    def test_perfil_sem_plano_ainda_nao_quebra_o_calculo(self):
+    def test_plano_por_dia_vem_do_curso_190194(self):
         pm = dados.perfil("pmpr")
-        self.assertEqual((pm["coordenadas"], pm["diario"], pm["temas_redacao"]), ([], [], []))
+        self.assertEqual(pm["curso"]["codigo"], "190194")
+        self.assertTrue(pm["curso"]["link"].startswith("https://www.grancursosonline.com.br/aluno/curso/s/"))
+        self.assertEqual(pm["temas_redacao"], [])
         self.assertEqual(set(dados.perfis()), {"ingles", "espanhol", "pmpr"})
+        dias = sorted({c["dia"] for c in pm["coordenadas"]})
+        self.assertEqual(dias, list(range(1, len(dias) + 1)))
+        # dia 6 de cada semana e so revisao
+        for d in dias:
+            mats = {c["materia"] for c in pm["coordenadas"] if c["dia"] == d}
+            self.assertEqual(mats == {"Revisão"}, d % 6 == 0, d)
+        for c in pm["coordenadas"]:
+            self.assertGreater(c["duracao"], 0)
+            self.assertEqual(c["meta"], 0.8)
+            self.assertTrue(c["onde"] and c["videos"])
+        # nenhum dia passa de 3h20 de video
+        for d in dias:
+            self.assertLessEqual(sum(c["duracao"] for c in pm["coordenadas"] if c["dia"] == d), 200, d)
+
+    def test_diario_da_semana_1_e_datas(self):
+        pm = dados.perfil("pmpr")
+        self.assertEqual({r["dia"] for r in pm["diario"]}, set(range(1, 7)))
+        datas = {r["dia"]: r["data"] for r in pm["diario"]}
+        self.assertEqual(datas[1], "2026-12-28")
+        self.assertEqual(datas[6], "2027-01-02")
+
+    def test_resumo_acentuacao_no_dia_da_aula_2(self):
+        pm = dados.perfil("pmpr")
+        lig = [(c["dia"], c["materia"]) for c in pm["coordenadas"] if c.get("resumo") == "portugues-acentuacao"]
+        self.assertEqual(lig, [(1, "Português")])
 
 
 class ResumoRedacao(unittest.TestCase):
