@@ -806,5 +806,119 @@
    ]
   ],
   "obs_redacao": "Observação: a PRF teve prova discursiva em 2018 e 2021 (texto dissertativo, até 30 linhas, com 2 a 3 aspectos pedidos pela banca). O próximo edital ainda não saiu: confirme se haverá discursiva. Os temas marcados como prováveis vêm de sites de preparação, não são previsão da banca."
+ },
+ {
+  "id": "pmpr",
+  "nome": "PMPR",
+  "concurso": "PMPR - Polícia Militar do Paraná - Soldado",
+  "curso": {
+   "nome": "Curso do Gran ainda não escolhido",
+   "codigo": "",
+   "link": "",
+   "base": "O plano por dia vai ser montado a partir do curso do Gran, como na PRF.",
+   "observacao": ""
+  },
+  "aviso_edital": "Edital previsto para janeiro de 2027, banca FGV (comunicado da PMPR de 27/11/2026, segundo a imprensa). Enquanto ele não sai, vale o Termo de Referência.",
+  "edital_conferido_em": "2026-12-26",
+  "coordenadas": [],
+  "diario": [],
+  "temas_redacao": [],
+  "obs_redacao": "",
+  "prova": {
+   "titulo": "Prova da PMPR (FGV): matérias, metas e o que estudar",
+   "situacao": [
+    "Banca: FGV. Cargo: Aluno-Soldado de 3ª Classe (Soldado PM), 1.000 vagas iniciais. Provas previstas para o 1º semestre de 2027, em Curitiba, Londrina e Foz do Iguaçu.",
+    "Prova objetiva de 60 questões e redação de 20 a 25 linhas. Edital previsto para janeiro de 2027.",
+    "O número de questões de cada matéria vem do Termo de Referência da PMPR com a FGV, divulgado pela imprensa e pelo Gran."
+   ],
+   "materias": [
+    {
+     "nome": "Noções de Direito Constitucional e Direitos Humanos",
+     "questoes": 10,
+     "minimo": "6",
+     "meta": "8"
+    },
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 8,
+     "minimo": "4",
+     "meta": "5 a 6"
+    },
+    {
+     "nome": "Legislação Institucional da PMPR",
+     "questoes": 8,
+     "minimo": "5",
+     "meta": "6 a 7"
+    },
+    {
+     "nome": "Legislação Especial de Proteção à Criança, Mulher e Idoso",
+     "questoes": 8,
+     "minimo": "5",
+     "meta": "6 a 7"
+    },
+    {
+     "nome": "Raciocínio Matemático",
+     "questoes": 7,
+     "minimo": "3",
+     "meta": "4"
+    },
+    {
+     "nome": "Geografia",
+     "questoes": 5,
+     "minimo": "3",
+     "meta": "4"
+    },
+    {
+     "nome": "História",
+     "questoes": 5,
+     "minimo": "3",
+     "meta": "4"
+    },
+    {
+     "nome": "Informática",
+     "questoes": 5,
+     "minimo": "2",
+     "meta": "3 a 4"
+    },
+    {
+     "nome": "Direitos Humanos Fundamentais",
+     "questoes": 4,
+     "minimo": "2",
+     "meta": "3"
+    }
+   ],
+   "total": {
+    "questoes": 60,
+    "minimo": "33 (55%)",
+    "meta": "43 a 46 (72% a 77%)"
+   },
+   "nota_metas": "Mínimo e meta por matéria são estimativas do material que você colou, não do edital. O Termo de Referência ainda não fixou nota mínima por disciplina.",
+   "a_confirmar": [
+    "Nota mínima por disciplina e no total, e peso de cada questão: só no edital de 2027.",
+    "Valor e nota mínima da redação em 2027. No edital de 2025 (IBFC), a redação valia 0 a 20, com mínimo de 10, e tinha de 20 a 25 linhas.",
+    "Edital de 2025 como referência: 40 questões de conhecimentos gerais (1 ponto) e 20 de específicos (2 pontos), com mínimo de 12 em gerais, 12 em específicos e 32 no total. Seu material diz que a regra de corte era zerar uma disciplina: o edital lido fala em mínimos por bloco e no total."
+   ],
+   "estudo": [
+    {
+     "materia": "Legislação Institucional da PMPR (8 questões)",
+     "itens": [
+      "Lei Estadual 1.943/1954 (Código da PMPR): Título II, Capítulo IV (Da Hierarquia) e Capítulo XI (Do Compromisso); Título V, Capítulo I (Dos Deveres) e Capítulo II (Das Responsabilidades). Itens do edital de 2025.",
+      "Lei Federal 14.751/2023 (Lei Orgânica Nacional das PMs e dos Corpos de Bombeiros): Capítulo I, Disposições Gerais. Item do edital de 2025. Seu material sugere ler também as regras gerais de ingresso e carreira.",
+      "Decreto Estadual 5.075/1998 (Regulamento de Ética Profissional dos Militares Estaduais): texto integral e o Anexo. Item do edital de 2025.",
+      "Leitura de apoio sugerida pelo seu material, fora do edital de 2025: Constituição do Estado do Paraná, arts. 45 a 49."
+     ]
+    },
+    {
+     "materia": "Proteção à Criança, Mulher e Idoso (8 questões)",
+     "itens": [
+      "ECA (Lei 8.069/1990), edital de 2025: arts. 1º a 6º; 98 a 102 (medidas de proteção); 103 a 128 (ato infracional); 129 e 130 (medidas aos pais ou responsável). Seu material acrescenta os crimes, arts. 225 a 244-B, caso a FGV amplie o recorte.",
+      "Lei Maria da Penha (Lei 11.340/2006), edital de 2025: medidas protetivas de urgência e o crime de descumprimento. Seu material indica arts. 18 a 24 e 24-A, e sugere também os arts. 5º, 7º e 10 a 12-C.",
+      "Estatuto da Pessoa Idosa (Lei 10.741/2003): o edital de 2025 cita só a lei. Seu material sugere direitos fundamentais, medidas de proteção e crimes (arts. 95 a 109)."
+     ]
+    }
+   ],
+   "como_estudar": "Leia o texto atualizado da lei (Planalto para as federais, Casa Civil do Paraná para as estaduais) e grife prazos, exceções e palavras como “somente”, “exceto”, “vedado” e “obrigatório”. Segundo o seu material, a FGV gosta de casos curtos em que um policial atua na rua e pergunta se a conduta respeitou a letra da lei.",
+   "fonte": "Matérias e quantidades: Termo de Referência PMPR/FGV (Gran e Qconcursos, 21/12/2026). Itens da legislação e regras de 2025: Edital nº 01/2025 Soldado PMPR, no site da PMPR. Metas, mínimos e sugestões extras: material que você colou (estimativa, não oficial)."
+  }
  }
 ]

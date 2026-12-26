@@ -1,6 +1,6 @@
 # Coordenadas PRF
 
-Guia de estudo para a PRF (Polícia Rodoviária Federal), com um perfil de Inglês e outro de Espanhol.
+Guia de estudo para a PRF (Polícia Rodoviária Federal), com um perfil de Inglês e outro de Espanhol, e para a PMPR (Polícia Militar do Paraná, banca FGV), com a prova, as metas e o que estudar nas leis. O plano por dia da PMPR vem do curso do Gran.
 
 ## O que tem
 - **Coordenadas**: dia a dia, onde clicar no Gran, quais aulas, PDF e caderno de questões. Botão "Abrir curso no Gran" em cada perfil.

@@ -18,8 +18,8 @@ from coordenadas import arquivos, calculo, dados, estado, exportar_anki, exporta
 
 class Dados(unittest.TestCase):
     def test_perfis_embutidos(self):
-        self.assertEqual(set(dados.perfis()), {"ingles", "espanhol"})
-        for p in dados.perfis().values():
+        self.assertEqual(set(dados.perfis()), {"ingles", "espanhol", "pmpr"})
+        for p in (dados.perfil("ingles"), dados.perfil("espanhol")):
             self.assertEqual(len(p["coordenadas"]), 17)
             self.assertEqual(len(p["diario"]), 17)
             self.assertTrue(p["curso"]["link"].startswith("https://www.grancursosonline.com.br/aluno/curso/s/"))
@@ -33,8 +33,8 @@ class Dados(unittest.TestCase):
         self.assertEqual(dados.perfil("ingles")["curso"]["codigo"], "206563")
         self.assertEqual(dados.perfil("espanhol")["curso"]["codigo"], "195694")
 
-    def test_sem_pmpr_nem_banco(self):
-        txt = json.dumps(dados.perfis(), ensure_ascii=False).lower()
+    def test_prf_sem_pmpr_nem_app_antigo(self):
+        txt = json.dumps([dados.perfil("ingles"), dados.perfil("espanhol")], ensure_ascii=False).lower()
         self.assertNotIn("pmpr", txt)
         self.assertNotIn("app trilha", txt)
 
@@ -231,6 +231,19 @@ class ConteudoRecarrega(unittest.TestCase):
         self.assertEqual(dados.perfis()["ingles"]["nome"], antes)
 
 
+class PerfilPMPR(unittest.TestCase):
+    def test_prova_fecha_60_questoes(self):
+        pm = dados.perfil("pmpr")
+        self.assertEqual(sum(m["questoes"] for m in pm["prova"]["materias"]), 60)
+        self.assertEqual(pm["prova"]["total"]["questoes"], 60)
+        self.assertEqual(len(pm["prova"]["materias"]), 9)
+
+    def test_perfil_sem_plano_ainda_nao_quebra_o_calculo(self):
+        pm = dados.perfil("pmpr")
+        self.assertEqual((pm["coordenadas"], pm["diario"], pm["temas_redacao"]), ([], [], []))
+        self.assertEqual(set(dados.perfis()), {"ingles", "espanhol", "pmpr"})
+
+
 class ResumoRedacao(unittest.TestCase):
     def test_resumo_redacao_sem_erros_do_gran(self):
         r = dados.resumo("redacao-modalidades-cebraspe")
@@ -351,9 +364,10 @@ class Servidor(unittest.TestCase):
     def test_paginas_e_api(self):
         for c in ("/", "/app.js", "/estilo.css", "/icone.svg", "/favicon-32.png", "/icone-192.png", "/icone-512.png", "/manifesto.webmanifest", "/sw.js"):
             self.assertEqual(self.req(c)[0], 200, c)
-        self.assertEqual(len(json.loads(self.req("/api/perfis")[1])), 2)
+        self.assertEqual(len(json.loads(self.req("/api/perfis")[1])), 3)
         self.assertEqual(json.loads(self.req("/api/perfil/ingles")[1])["curso"]["codigo"], "206563")
-        self.assertEqual(self.req("/api/perfil/pmpr")[0], 404)
+        self.assertEqual(self.req("/api/perfil/pmpr")[0], 200)
+        self.assertEqual(self.req("/api/perfil/inexistente")[0], 404)
 
     def test_diario_ponta_a_ponta(self):
         st, corpo, _ = self.req("/api/perfil/ingles/diario/0", "PUT", {"questoes": 20, "acertos": 17, "obs": "ok"})

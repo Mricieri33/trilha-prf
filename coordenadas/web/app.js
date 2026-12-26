@@ -56,9 +56,11 @@ function viewCoordenadas() {
     h("p", { class: "sub" }, "Perfil " + perfil.nome + ". Meta de cada dia: 80% de acertos."),
     h("div", { class: "card" },
       h("div", { class: "curso" },
-        h("div", {}, h("div", { class: "nome" }, c.nome), h("div", { class: "mut" }, "Código " + c.codigo + ". " + c.base + " " + c.observacao)),
-        externo(c.link, "Abrir curso no Gran", "botao")),
+        h("div", {}, h("div", { class: "nome" }, c.nome), h("div", { class: "mut" }, (c.codigo ? "Código " + c.codigo + ". " : "") + c.base + " " + c.observacao)),
+        c.link ? externo(c.link, "Abrir curso no Gran", "botao") : null),
       h("div", { class: "aviso-ed" }, perfil.aviso_edital + " " + statusConferencia(perfil.edital_conferido_em))));
+  if (perfil.prova) raiz.append(cartaoProva(perfil.prova));
+  if (!perfil.coordenadas.length) raiz.append(h("div", { class: "card" }, h("b", {}, "Plano por dia: ainda não montado."), h("p", { class: "mut" }, "Ele vem do curso do Gran, vídeo por vídeo, como no PRF. Enquanto isso, use a prova e as metas acima.")));
   const dias = {};
   perfil.coordenadas.forEach((x) => (dias[x.dia] = dias[x.dia] || []).push(x));
   Object.keys(dias).forEach((d) => {
@@ -72,10 +74,24 @@ function viewCoordenadas() {
         h("div", {}, h("span", { class: "rot" }, "Material"), x.pdf),
         h("div", {}, h("span", { class: "rot" }, "Questões"), x.caderno)))));
   });
-  raiz.append(h("details", {}, h("summary", {}, "Temas de redação"),
+  if (perfil.temas_redacao.length) raiz.append(h("details", {}, h("summary", {}, "Temas de redação"),
     h("div", { style: "margin-top:10px" }, tabela(["Quando", "Origem", "Tema", "Aspectos a abordar", "Situação"], perfil.temas_redacao.map((t) => h("tr", {}, t.map((v) => h("td", {}, v)))))),
     h("p", { class: "mut" }, perfil.obs_redacao)));
   return raiz;
+}
+
+function cartaoProva(pv) {
+  const lin = pv.materias.map((m) => h("tr", {}, h("td", {}, m.nome), h("td", { class: "num" }, String(m.questoes)), h("td", { class: "num" }, m.minimo), h("td", { class: "num" }, m.meta)));
+  lin.push(h("tr", {}, h("td", {}, h("b", {}, "Total da objetiva")), h("td", { class: "num" }, h("b", {}, String(pv.total.questoes))), h("td", { class: "num" }, h("b", {}, pv.total.minimo)), h("td", { class: "num" }, h("b", {}, pv.total.meta))));
+  return h("div", { class: "card" }, h("h3", {}, pv.titulo),
+    h("ul", { class: "lista" }, pv.situacao.map((t) => h("li", {}, t))),
+    tabela(["Matéria", "Questões", "Mínimo (estimativa)", "Meta segura (estimativa)"], lin, [1, 2, 3]),
+    h("p", { class: "mut" }, pv.nota_metas),
+    h("h3", {}, "A confirmar no edital"), h("ul", { class: "lista" }, pv.a_confirmar.map((t) => h("li", {}, t))),
+    h("details", {}, h("summary", {}, "O que estudar nas leis"),
+      pv.estudo.map((e) => [h("h3", {}, e.materia), h("ul", { class: "lista" }, e.itens.map((t) => h("li", {}, t)))]),
+      h("p", {}, h("b", {}, "Como estudar: "), pv.como_estudar)),
+    h("p", { class: "mut" }, "Fontes: " + pv.fonte));
 }
 
 /* ---------- Diário ---------- */
@@ -268,6 +284,8 @@ async function viewResumos(rid) {
     h("a", { class: "botao peq", href: `/baixar/${r.id}.pdf` }, "PDF"), h("a", { class: "botao peq", href: `/baixar/${r.id}.apkg` }, "Flashcards (APKG)"),
     h("a", { class: "botao sec peq", href: "#resumos/" + r.id }, "Ler aqui"));
   // Bloco "Documentos por dia": para cada dia, os arquivos (resumo, PDF e flashcards) da matéria.
+  if (perfil.prova) raiz.append(cartaoProva(perfil.prova));
+  if (!perfil.coordenadas.length) raiz.append(h("div", { class: "card" }, h("b", {}, "Plano por dia: ainda não montado."), h("p", { class: "mut" }, "Ele vem do curso do Gran, vídeo por vídeo, como no PRF. Enquanto isso, use a prova e as metas acima.")));
   const dias = {};
   perfil.coordenadas.forEach((x) => (dias[x.dia] = dias[x.dia] || []).push(x));
   const blocoDias = h("div", { id: "docs-dia" }, h("h2", {}, "Documentos por dia"));
@@ -340,7 +358,7 @@ async function detalheResumo(rid) {
 /* ---------- Tutorial passo a passo (caixa em foco) ---------- */
 const PASSOS = [
   { grupo: "Geral", hash: "coordenadas", sel: () => $("#nav"), titulo: "Menu", texto: "Seis telas: Coordenadas (o que estudar), Diário (suas questões), Resumo (seu % de acertos e o reforço), Resumo inteligente e flashcards Anki (material pronto), Backup (cópias dos seus dados) e Tutorial (esta ajuda, para rever quando quiser)." },
-  { grupo: "Geral", hash: "coordenadas", sel: () => $("#perfil"), titulo: "Perfil", texto: "Escolha Inglês ou Espanhol. Cada perfil tem o seu Diário, o seu Resumo e os seus reforços." },
+  { grupo: "Geral", hash: "coordenadas", sel: () => $("#perfil"), titulo: "Perfil", texto: "Escolha o perfil: Inglês e Espanhol (PRF) ou PMPR. Cada perfil tem o seu Diário, o seu Resumo e os seus reforços." },
   { grupo: "Geral", hash: "coordenadas", sel: () => $("#tema"), titulo: "Tema", texto: "Noite (escuro) ou Dia (claro). A escolha fica guardada." },
   { grupo: "Coordenadas", hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".curso")?.closest(".card"), titulo: "Curso do Gran", texto: "O botão abre o curso certo no Gran. O aviso em amarelo diz se já saiu edital novo." },
   { grupo: "Coordenadas", hash: "coordenadas", view: "coordenadas", sel: () => main.querySelector(".dia"), titulo: "Um dia de estudo", texto: "Cada bloco é um dia, com o total de minutos. Faça as tarefas de cima para baixo." },
@@ -418,7 +436,7 @@ function tutFechar() {
   document.removeEventListener("keydown", tutTecla);
   window.removeEventListener("resize", tutReposicionar);
   window.removeEventListener("scroll", tutReposicionar, true);
-  try { localStorage.setItem("tutorial_visto_6", "1"); } catch (_) {}
+  try { localStorage.setItem("tutorial_visto_7", "1"); } catch (_) {}
 }
 function tutIniciar(inicio) {
   if (tut.ativo) return;
@@ -522,7 +540,7 @@ function pintarTema() {
     pintarPerfis();
     window.addEventListener("hashchange", rotear);
     await rotear();
-    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto_6"); } catch (_) {}
+    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto_7"); } catch (_) {}
     if (!visto) tutIniciar();
   } catch (e) { main.replaceChildren(h("div", { class: "card" }, "Não consegui carregar os dados: " + e.message + ". Confira se o servidor está rodando e se a pasta coordenadas/dados existe.")); }
 })();
