@@ -203,7 +203,7 @@ class ResumoPortugues(unittest.TestCase):
     def test_aulas_de_acentuacao_ligadas_ao_resumo_e_deck_do_reforco(self):
         for pid in ("ingles", "espanhol"):
             lig = [c for c in dados.perfil(pid)["coordenadas"] if c.get("resumo") == "portugues-acentuacao"]
-            self.assertEqual({c["dia"] for c in lig}, {2, 3})
+            self.assertEqual({c["dia"] for c in lig}, {1, 2, 3})
         baralhos = {x["materia"]: x["deck"] for x in dados.resumos().values() if x.get("deck")}
         self.assertEqual(baralhos["Português"], "PRF::Língua Portuguesa::Acentuação gráfica")
 
