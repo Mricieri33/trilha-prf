@@ -58,6 +58,107 @@
  ],
  "decorar": [
   {
+   "frente": "Ortografia em concurso: o que mais cai?",
+   "gabarito": "1º acentuação gráfica. 2º uso do hífen. Emprego das letras (J ou G, C ou Ç) quase não cai.",
+   "motivo": "Emprego das letras se aprende por assimilação: ver o texto escrito e repetir (leitura). Não gaste energia decorando essas regras.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "ortografia"
+   ]
+  },
+  {
+   "frente": "O Acordo Ortográfico muda o quê?",
+   "gabarito": "Só a escrita das palavras. Não muda pronúncia, sintaxe, sujeito nem predicado.",
+   "motivo": "Finalidade: unificar a ortografia do português do Brasil com a dos outros países de língua portuguesa.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "acordo"
+   ]
+  },
+  {
+   "frente": "Acordo Ortográfico: quais as datas?",
+   "gabarito": "Decreto 6.583 de 29/09/2008. Efeitos a partir de 01/01/2009. Transição até 31/12/2015. Só a nova norma vale desde 01/01/2016.",
+   "motivo": "Na transição valiam a norma antiga e a nova ao mesmo tempo.",
+   "fonte": "Decreto 6.583/2008, art. 2º, com a redação do Decreto 7.875/2012",
+   "tags": [
+    "acordo"
+   ]
+  },
+  {
+   "frente": "Sílaba tônica e sílaba átona: qual a diferença?",
+   "gabarito": "Tônica é a sílaba mais forte da palavra. Átonas são as fracas.",
+   "motivo": "A posição da tônica dá o nome: oxítona, paroxítona ou proparoxítona.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "tonicidade"
+   ]
+  },
+  {
+   "frente": "Onde fica a tônica na oxítona, na paroxítona e na proparoxítona?",
+   "gabarito": "Oxítona: última (além, parati, país). Paroxítona: penúltima (mesa, responsável, saúde). Proparoxítona: antepenúltima (exército).",
+   "motivo": "Na proparoxítona, acentuação e tonicidade andam juntas: toda proparoxítona é acentuada.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "tonicidade"
+   ]
+  },
+  {
+   "frente": "As 3 regras básicas da acentuação gráfica?",
+   "gabarito": "1ª: toda proparoxítona é acentuada. 2ª: oxítona terminada em A, E, O ou EM (com ou sem S) é acentuada (Paraná, cafés, mocotó, armazém). 3ª: paroxítona terminada em A, E, O ou EM (com ou sem S) não é acentuada (mesa, parede, quadro, item).",
+   "motivo": "O acento marca o grupo menor de palavras. Por isso a paroxítona que termina em outra coisa é que leva acento.",
+   "fonte": "PDF da Aula 2 (Ortografia - Acentuação); Bases VIII, IX e XI",
+   "tags": [
+    "regras"
+   ]
+  },
+  {
+   "frente": "Paroxítona fora de A, E, O, EM: leva acento?",
+   "gabarito": "Leva. Ex.: caráter, táxi, hífen, amável, tórax, bíceps, álbum, órfão, ânus.",
+   "motivo": "Não existe sílaba sem vogal: bíceps se separa bí-ceps e é paroxítona.",
+   "fonte": "PDF da Aula 2 (Ortografia - Acentuação); Base IX, 2º e 5º",
+   "tags": [
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Paroxítona terminada em ditongo: leva acento?",
+   "gabarito": "Leva. Ex.: necessário (ne-ces-sá-rio), mesário, série, bactéria.",
+   "motivo": "É a regra que mais aparece em prova. Ditongo = encontro vocálico na mesma sílaba.",
+   "fonte": "PDF da Aula 2 (Ortografia - Acentuação); Base XI, 1º, b (Acordo Ortográfico)",
+   "tags": [
+    "ditongo",
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Eventual proparoxítona: o que é?",
+   "gabarito": "Palavra que se separa de dois jeitos: me-sá-rio (paroxítona em ditongo) ou me-sá-ri-o (eventual proparoxítona). Ex.: mesário, série, bactéria.",
+   "motivo": "Sem o enunciado pedir, trate como paroxítona terminada em ditongo. Já caiu a banca aceitar as duas regras para justificar o acento de “mesário”.",
+   "fonte": "PDF da Aula 2 (Ortografia - Acentuação)",
+   "tags": [
+    "ditongo",
+    "proparoxitona"
+   ]
+  },
+  {
+   "frente": "Encontro vocálico: ditongo, tritongo e hiato?",
+   "gabarito": "Ditongo: duas vogais na mesma sílaba. Tritongo: três. Hiato: as vogais se separam em sílabas diferentes.",
+   "motivo": "Para acentuar, é preciso separar as sílabas e ver se o final é ditongo ou hiato.",
+   "fonte": "PDF da Aula 2 (Ortografia - Acentuação)",
+   "tags": [
+    "ditongo"
+   ]
+  },
+  {
+   "frente": "Quantos acentos existem? O til é acento?",
+   "gabarito": "Três: agudo (som aberto), circunflexo (som fechado) e grave (crase). O til não é acento: marca nasalização.",
+   "motivo": "Uma palavra não leva dois acentos. Em “órfão” há o agudo e o til.",
+   "fonte": "PDF da Aula 2 (Ortografia - Acentuação)",
+   "tags": [
+    "regras"
+   ]
+  },
+  {
    "frente": "Vogal e semivogal: qual a diferença?",
    "gabarito": "Vogal é o som forte da sílaba. Semivogal (i ou u) é o som fraco, apoiado na vogal.",
    "motivo": "Juntas, na mesma sílaba, formam o ditongo. Quem vem primeiro define o tipo.",
@@ -152,6 +253,33 @@
  ],
  "tabelas": [
   {
+   "titulo": "Tonicidade: onde está a sílaba forte",
+   "nota": "Tônica = sílaba mais forte. As outras são átonas (fracas).",
+   "colunas": [
+    "Tipo",
+    "Tônica",
+    "Exemplos das suas anotações"
+   ],
+   "linhas": [
+    [
+     "Oxítona",
+     "última",
+     "a-LÉM, pa-ra-TI, pa-ÍS"
+    ],
+    [
+     "Paroxítona",
+     "penúltima",
+     "ME-sa, res-pon-SÁ-vel, sa-Ú-de"
+    ],
+    [
+     "Proparoxítona",
+     "antepenúltima",
+     "e-XÉR-ci-to"
+    ]
+   ],
+   "rodape": "Só a proparoxítona é sempre acentuada."
+  },
+  {
    "titulo": "Ditongo: a ordem define o tipo",
    "nota": "Ditongo = vogal e semivogal na mesma sílaba.",
    "colunas": [
@@ -174,7 +302,7 @@
    "rodape": "Pegadinha: final -ia, -io, -ie é crescente (assistência, vestiário, história)."
   },
   {
-   "titulo": "Que regra acentua a palavra? (suas questões)",
+   "titulo": "Que regra acentua a palavra?",
    "nota": "",
    "colunas": [
     "Palavra",
@@ -198,6 +326,11 @@
      "Base XI, 1º, b"
     ],
     [
+     "necessário, mesário, série, bactéria",
+     "paroxítonas terminadas em ditongo (eventuais proparoxítonas)",
+     "Base XI, 1º, b"
+    ],
+    [
      "trazê-las",
      "oxítona (trazê) com pronome",
      "Base VIII"
@@ -207,6 +340,15 @@
   }
  ],
  "listas": [
+  {
+   "titulo": "Acordo Ortográfico: linha do tempo",
+   "itens": [
+    "29/09/2008: Decreto 6.583 promulga o Acordo.",
+    "01/01/2009: o Acordo passa a produzir efeitos.",
+    "Até 31/12/2015: período de transição, valem a norma antiga e a nova.",
+    "01/01/2016: só a nova norma vale."
+   ]
+  },
   {
    "titulo": "Passo a passo para decidir o acento",
    "itens": [
@@ -232,10 +374,28 @@
    "situacao": "Resolvido: paroxítona"
   },
   {
-   "item": "PDF da aula e demais anotações",
-   "antes": "No app, as Aulas 2 e 3 de Acentuação aparecem como Sem PDF. A anotação enviada trata só da ordem do ditongo.",
-   "agora": "Este resumo usa a sua anotação sobre ditongos, os 5 erros do Gran e o texto oficial do Acordo Ortográfico.",
-   "situacao": "A completar quando chegarem o PDF e as outras anotações"
+   "item": "Datas do Acordo Ortográfico (sua anotação)",
+   "antes": "Decretado em 2008, vigência em 2009, provisório até 31/12/2015 e oficial em jan/2016.",
+   "agora": "Decreto 6.583 de 29/09/2008: efeitos a partir de 01/01/2009. O Decreto 7.875/2012 fixou a transição de 01/01/2009 a 31/12/2015. Obrigatório desde 01/01/2016.",
+   "situacao": "Confirmado"
+  },
+  {
+   "item": "Quanto o Acordo mudou no Brasil",
+   "antes": "Mudou 0,05% das palavras.",
+   "agora": "A Nota Explicativa traz cerca de 0,5% (dupla grafia) e 0,54% (consoantes não articuladas) do vocabulário. Não achei 0,05% no texto lido.",
+   "situacao": "A confirmar: guarde só que mudou muito pouco"
+  },
+  {
+   "item": "Eventual proparoxítona (PDF da Aula 2)",
+   "antes": "Nas questões de “assistência” e “vestiário” tratei o final -ia/-io como paroxítona em ditongo.",
+   "agora": "Base XI, 1º, b chama essas palavras de proparoxítonas aparentes. O PDF diz que “mesário” pode ser justificado pelas duas regras e que, sem pedido da banca, vale paroxítona em ditongo. A prova citada no PDF não aparece no texto.",
+   "situacao": "Confirma a regra; prova citada não identificada"
+  },
+  {
+   "item": "PDF da aula",
+   "antes": "No app, a Aula 2 de Acentuação aparecia como Sem PDF.",
+   "agora": "A Aula 2 tem PDF de 3 páginas (Ortografia - Acentuação), lido e incorporado. A Aula 3 é só de exercícios e segue sem PDF.",
+   "situacao": "Resolvido para a Aula 2"
   }
  ],
  "erros": [
@@ -337,6 +497,6 @@
   "texto": "Acordo Ortográfico da Língua Portuguesa (1990), Decreto nº 6.583/2008, no Planalto",
   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/D6583.htm",
   "lido_em": "25/12/2026",
-  "lidos_em_resumo": "Bases VII, VIII, IX e XI lidas em resumo. Vogal, semivogal e a ordem do ditongo vêm da sua anotação da aula."
+  "lidos_em_resumo": "Bases VII, VIII, IX e XI e o art. 2º do decreto lidos em resumo. Datas conferidas também no Decreto 7.875/2012. Vogal, semivogal, ordem do ditongo, tonicidade e dicas de ortografia vêm das suas anotações. Regras básicas, ditongo e eventual proparoxítona vêm também do PDF da Aula 2, em resumo."
  }
 }
