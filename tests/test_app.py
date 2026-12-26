@@ -215,6 +215,18 @@ class ResumoPortugues(unittest.TestCase):
         self.assertEqual(pkg.decks[0].notes[0].guid, antigo)
 
 
+class SemDadosPessoaisNoGit(unittest.TestCase):
+    def test_estado_backup_e_arquivos_nao_sao_versionados(self):
+        import subprocess
+        raiz = Path(__file__).resolve().parent.parent
+        if not (raiz / ".git").exists():
+            self.skipTest("fora de um clone do Git")
+        rastreados = subprocess.run(["git", "ls-files"], cwd=raiz, capture_output=True, text=True, check=True).stdout.split("\n")
+        for f in rastreados:
+            self.assertFalse(f.startswith(("dados/", "backup/", "arquivos/")), f)
+            self.assertNotRegex(f, r"diario_.*\.json$")
+
+
 class SoNesteComputador(unittest.TestCase):
     def test_backup_e_arquivos_so_do_computador_local(self):
         class H(servidor.Handler):
