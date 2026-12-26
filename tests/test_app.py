@@ -215,6 +215,23 @@ class ResumoPortugues(unittest.TestCase):
         self.assertEqual(pkg.decks[0].notes[0].guid, antigo)
 
 
+class SoNesteComputador(unittest.TestCase):
+    def test_backup_e_arquivos_so_do_computador_local(self):
+        class H(servidor.Handler):
+            def __init__(self, ip):
+                self.client_address = (ip, 1)
+        self.assertTrue(H("127.0.0.1")._so_neste_computador())
+        self.assertTrue(H("::1")._so_neste_computador())
+        self.assertFalse(H("192.168.0.9")._so_neste_computador())
+        self.assertFalse(H("100.64.1.2")._so_neste_computador())
+
+    def test_perfis_trazem_data_da_conferencia_do_edital(self):
+        for pid in ("ingles", "espanhol"):
+            p = dados.perfil(pid)
+            self.assertRegex(p["edital_conferido_em"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertNotRegex(p["aviso_edital"], r"\d{2}/\d{2}/\d{4}")
+
+
 class Arquivos(unittest.TestCase):
     def test_nomes_pasta_e_conteudo(self):
         n = arquivos.atualizar_todos()

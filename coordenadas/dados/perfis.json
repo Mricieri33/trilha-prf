@@ -10,7 +10,8 @@
    "base": "Pré-edital. Base e data de atualização: a confirmar.",
    "observacao": "Não aparece em Meus cursos: abra pelo botão."
   },
-  "aviso_edital": "Sem edital novo da PRF até 25/12/2026. Os cursos são pré-edital: rever quando o edital sair.",
+  "aviso_edital": "Sem edital novo da PRF na última conferência. Os cursos são pré-edital: rever quando o edital sair.",
+  "edital_conferido_em": "2026-12-25",
   "coordenadas": [
    {
     "dia": 1,
@@ -413,7 +414,8 @@
    "base": "Pré-edital, base: edital PRF nº 1/2021 (com adaptações).",
    "observacao": "Não aparece em Meus cursos: abra pelo botão."
   },
-  "aviso_edital": "Sem edital novo da PRF até 25/12/2026. Os cursos são pré-edital: rever quando o edital sair.",
+  "aviso_edital": "Sem edital novo da PRF na última conferência. Os cursos são pré-edital: rever quando o edital sair.",
+  "edital_conferido_em": "2026-12-25",
   "coordenadas": [
    {
     "dia": 1,

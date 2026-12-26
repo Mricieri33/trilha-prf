@@ -83,6 +83,10 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(corpo)
 
+    def _so_neste_computador(self) -> bool:
+        """Backup e pasta de arquivos são só de quem rodou o app: no modo rede, outros aparelhos não acessam."""
+        return self.client_address[0] in ("127.0.0.1", "::1")
+
     def _json(self, obj, status=200):
         self._enviar(status, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
@@ -105,6 +109,8 @@ class Handler(BaseHTTPRequestHandler):
             m = re.fullmatch(r"/api/perfil/([a-z0-9]+)", caminho)
             if m:
                 return self._json(_perfil_completo(m.group(1)))
+            if caminho in ("/api/arquivos", "/api/backup") and not self._so_neste_computador():
+                return self._erro(403, "disponível só no computador que roda o app")
             if caminho == "/api/backup":
                 return self._json(_info_backup())
             if caminho == "/api/arquivos":
@@ -138,6 +144,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._erro(403, "host não permitido")
         caminho = urlparse(self.path).path
         try:
+            if (caminho.startswith("/api/arquivos") or caminho.startswith("/api/backup")) and not self._so_neste_computador():
+                return self._erro(403, "disponível só no computador que roda o app")
             if caminho == "/api/arquivos/abrir":
                 if CONFIG["rede"]:
                     return self._erro(400, "no modo rede, abra a pasta pelo caminho mostrado na tela")

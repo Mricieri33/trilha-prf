@@ -58,7 +58,7 @@ function viewCoordenadas() {
       h("div", { class: "curso" },
         h("div", {}, h("div", { class: "nome" }, c.nome), h("div", { class: "mut" }, "Código " + c.codigo + ". " + c.base + " " + c.observacao)),
         externo(c.link, "Abrir curso no Gran", "botao")),
-      h("div", { class: "aviso-ed" }, perfil.aviso_edital)));
+      h("div", { class: "aviso-ed" }, perfil.aviso_edital + " " + statusConferencia(perfil.edital_conferido_em))));
   const dias = {};
   perfil.coordenadas.forEach((x) => (dias[x.dia] = dias[x.dia] || []).push(x));
   Object.keys(dias).forEach((d) => {
@@ -250,6 +250,14 @@ function iconePasta() {
   const t = document.createElement("span"); t.className = "ico-pasta";
   t.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
   return t;
+}
+function statusConferencia(iso) {
+  // Mostra há quantos dias o edital foi conferido, contando a partir de hoje (data do computador).
+  if (!iso) return "";
+  const [a, m, d] = iso.split("-").map(Number), hoje = new Date();
+  const dias = Math.round((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(a, m - 1, d)) / 86400000);
+  const quando = dias <= 0 ? "Conferido hoje." : dias === 1 ? "Conferido ontem." : "Conferido há " + dias + " dias (" + iso.split("-").reverse().join("/") + ").";
+  return quando + (dias > 30 ? " Já faz tempo: veja no site da banca se saiu edital." : "");
 }
 async function viewResumos(rid) {
   const [lista, arq] = await Promise.all([api("/api/resumos"), api("/api/arquivos")]);
