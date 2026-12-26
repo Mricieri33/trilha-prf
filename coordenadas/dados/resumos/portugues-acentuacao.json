@@ -1,0 +1,342 @@
+{
+ "id": "portugues-acentuacao",
+ "titulo": "Acentuação gráfica: ditongos e regras",
+ "materia": "Português",
+ "aula": "Aulas 2 e 3: Acentuação e Acentuação - Exercícios",
+ "tag": "Portugues",
+ "deck": "PRF::Língua Portuguesa::Acentuação gráfica",
+ "nota": "Tônica = sílaba pronunciada com mais força. Oxítona: tônica na última sílaba. Paroxítona: na penúltima. Proparoxítona: na antepenúltima. Só o que importa e o que costuma virar pegadinha.",
+ "pegadinhas": [
+  {
+   "frente": "Certo ou Errado? A palavra “níveis”, no décimo primeiro parágrafo, é acentuada por se tratar de uma proparoxítona.",
+   "gabarito": "ERRADO",
+   "motivo": "“níveis” é paroxítona (a tônica é “ní”, a penúltima sílaba) e termina em -eis. Acentua pela regra das paroxítonas em -ei(s), a mesma de “fáceis”.",
+   "fonte": "Base IX, 2º, b (Acordo Ortográfico)",
+   "tags": [
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Certo ou Errado? As palavras “político” e “século”, retiradas do texto, são acentuadas pela mesma regra de acentuação gráfica.",
+   "gabarito": "CERTO",
+   "motivo": "As duas são proparoxítonas, e toda proparoxítona é acentuada.",
+   "fonte": "Base XI, 1º (Acordo Ortográfico)",
+   "tags": [
+    "proparoxitona"
+   ]
+  },
+  {
+   "frente": "Certo ou Errado? A palavra “assistência” (l. 23) é uma paroxítona finalizada em ditongo decrescente.",
+   "gabarito": "ERRADO",
+   "motivo": "É paroxítona, mas o final “-ia” é ditongo CRESCENTE: a semivogal i vem antes da vogal a.",
+   "fonte": "Base XI, 1º, b (Acordo Ortográfico); Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo",
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Certo ou Errado? A palavra destacada, em “Deve entrar no vestiário” (l. 14), é acentuada por ser paroxítona terminada em ditongo crescente.",
+   "gabarito": "CERTO",
+   "motivo": "“vestiário” termina em “-io”: semivogal i antes da vogal o, ditongo crescente. Paroxítona terminada em ditongo crescente leva acento.",
+   "fonte": "Base XI, 1º, b (Acordo Ortográfico); Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo",
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Certo ou Errado? Presentes no texto, os vocábulos “trazê-las”, “obrigatória” e “história” são acentuados em decorrência da regra gramatical que classifica as paroxítonas.",
+   "gabarito": "ERRADO",
+   "motivo": "“trazê-las” é o verbo oxítono “trazê” com pronome: o circunflexo vem da regra das oxítonas (e fechado). Só “obrigatória” e “história” são paroxítonas (em ditongo crescente).",
+   "fonte": "Base VIII e Base XI, 1º, b (Acordo Ortográfico)",
+   "tags": [
+    "oxitona",
+    "ditongo"
+   ]
+  }
+ ],
+ "decorar": [
+  {
+   "frente": "Vogal e semivogal: qual a diferença?",
+   "gabarito": "Vogal é o som forte da sílaba. Semivogal (i ou u) é o som fraco, apoiado na vogal.",
+   "motivo": "Juntas, na mesma sílaba, formam o ditongo. Quem vem primeiro define o tipo.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo"
+   ]
+  },
+  {
+   "frente": "Ditongo decrescente: qual a ordem?",
+   "gabarito": "Vogal + semivogal. Ex.: mãe, deu, viu.",
+   "motivo": "A vogal forte vem primeiro e a semivogal fraca depois.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo"
+   ]
+  },
+  {
+   "frente": "Ditongo crescente: qual a ordem?",
+   "gabarito": "Semivogal + vogal. Ex.: colégio, série, cárie.",
+   "motivo": "A semivogal fraca vem antes da vogal forte.",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo"
+   ]
+  },
+  {
+   "frente": "Paroxítona terminada em -ia, -io, -ie: que ditongo é?",
+   "gabarito": "Crescente (semivogal i + vogal). A palavra é acentuada.",
+   "motivo": "Cai em prova: assistência, vestiário, história, obrigatória. Chamar de “decrescente” é a pegadinha.",
+   "fonte": "Base XI, 1º, b (Acordo Ortográfico)",
+   "tags": [
+    "ditongo",
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Proparoxítona aparente: o que é?",
+   "gabarito": "Paroxítona terminada em sequência tratada como ditongo crescente. Ex. da lei: glória, mágoa, amêndoa, Islândia.",
+   "motivo": "Parece proparoxítona, mas a tônica é a penúltima sílaba.",
+   "fonte": "Base XI, 1º, b e 2º, b (Acordo Ortográfico)",
+   "tags": [
+    "proparoxitona",
+    "ditongo"
+   ]
+  },
+  {
+   "frente": "Toda proparoxítona é acentuada?",
+   "gabarito": "Sim. Agudo se a tônica é aberta (árabe, músico, último). Circunflexo se é fechada (cânfora, lâmpada, sonâmbulo).",
+   "motivo": "Por isso, duas proparoxítonas sempre seguem a mesma regra geral.",
+   "fonte": "Base XI, 1º e 2º (Acordo Ortográfico)",
+   "tags": [
+    "proparoxitona"
+   ]
+  },
+  {
+   "frente": "Paroxítona com vogal aberta: quando leva acento agudo?",
+   "gabarito": "Terminada em -l, -n, -r, -x, -ps (amável, dólmen, córtex) ou em -ã(s), -ão(s), -ei(s), -i(s), -um(s), -us (órfã, acórdão, jóquei, fáceis, álbum, vírus).",
+   "motivo": "“níveis” entra aqui, por terminar em -eis.",
+   "fonte": "Base IX, 2º, a e b (Acordo Ortográfico)",
+   "tags": [
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Paroxítona com vogal fechada: quando leva circunflexo?",
+   "gabarito": "Terminada em -l, -n, -r, -x (cônsul, âmbar), -ão(s), -eis, -i(s), -us (bênção, ânus). Também têm e vêm (3ª pessoa do plural).",
+   "motivo": "É a mesma lista das terminações, com vogal fechada.",
+   "fonte": "Base IX, 5º (Acordo Ortográfico)",
+   "tags": [
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "“ideia” e “jiboia” levam acento?",
+   "gabarito": "Não. Os ditongos abertos ei e oi da tônica de paroxítonas não são acentuados (ideia, boia, jiboia).",
+   "motivo": "Em oxítona o acento continua (herói, anéis).",
+   "fonte": "Base IX, 3º (Acordo Ortográfico)",
+   "tags": [
+    "paroxitona"
+   ]
+  },
+  {
+   "frente": "Verbo com pronome (trazê-las): é oxítona ou paroxítona?",
+   "gabarito": "Conta só o verbo. “trazê” é oxítona, então segue a regra das oxítonas: a, e, o abertos levam agudo (adorá-lo, dá-la), e, o fechados levam circunflexo (fazê-la, fê-lo).",
+   "motivo": "Pegadinha: tratar “trazê-las” como paroxítona.",
+   "fonte": "Base VIII (Acordo Ortográfico)",
+   "tags": [
+    "oxitona"
+   ]
+  }
+ ],
+ "tabelas": [
+  {
+   "titulo": "Ditongo: a ordem define o tipo",
+   "nota": "Ditongo = vogal e semivogal na mesma sílaba.",
+   "colunas": [
+    "Tipo",
+    "Ordem",
+    "Exemplos da aula"
+   ],
+   "linhas": [
+    [
+     "Decrescente",
+     "vogal + semivogal",
+     "mãe, deu, viu"
+    ],
+    [
+     "Crescente",
+     "semivogal + vogal",
+     "colégio, série, cárie"
+    ]
+   ],
+   "rodape": "Pegadinha: final -ia, -io, -ie é crescente (assistência, vestiário, história)."
+  },
+  {
+   "titulo": "Que regra acentua a palavra? (suas questões)",
+   "nota": "",
+   "colunas": [
+    "Palavra",
+    "O que é",
+    "Regra"
+   ],
+   "linhas": [
+    [
+     "níveis",
+     "paroxítona terminada em -eis",
+     "Base IX, 2º, b"
+    ],
+    [
+     "político, século",
+     "proparoxítonas",
+     "Base XI, 1º"
+    ],
+    [
+     "assistência, vestiário, história, obrigatória",
+     "paroxítonas terminadas em ditongo crescente (proparoxítonas aparentes)",
+     "Base XI, 1º, b"
+    ],
+    [
+     "trazê-las",
+     "oxítona (trazê) com pronome",
+     "Base VIII"
+    ]
+   ],
+   "rodape": "Antes de escolher a regra, ache a sílaba tônica e veja se ela é a última, a penúltima ou a antepenúltima."
+  }
+ ],
+ "listas": [
+  {
+   "titulo": "Passo a passo para decidir o acento",
+   "itens": [
+    "Separe as sílabas e ache a tônica (a sílaba pronunciada com mais força).",
+    "Veja a posição: última é oxítona, penúltima é paroxítona, antepenúltima é proparoxítona.",
+    "Proparoxítona: sempre acentuada.",
+    "Paroxítona: veja a terminação. Terminou em -ia, -io, -ie? É ditongo crescente e leva acento.",
+    "Oxítona: veja se termina em a, e, o (com ou sem s). Se tiver pronome ligado (trazê-las), conte só o verbo."
+   ]
+  }
+ ],
+ "duvidas": [
+  {
+   "item": "Ordem do ditongo (sua anotação)",
+   "antes": "Decrescente: vogal antes da semivogal (mãe, deu, viu). Crescente: semivogal antes da vogal (colégio, série, cárie).",
+   "agora": "Base VII: os ditongos orais com i ou u (ai, ei, éi, ui, au, eu, éu, iu, ou) são decrescentes. Os crescentes são sequências pós-tônicas como áurea, calúnia, espécie, mágoa e tênue.",
+   "situacao": "Confirmado"
+  },
+  {
+   "item": "“níveis” é proparoxítona?",
+   "antes": "Marquei Certo: achei que era proparoxítona.",
+   "agora": "ní-veis: a tônica é a penúltima sílaba, então é paroxítona. Termina em -eis e acentua pela Base IX, 2º, b.",
+   "situacao": "Resolvido: paroxítona"
+  },
+  {
+   "item": "PDF da aula e demais anotações",
+   "antes": "No app, as Aulas 2 e 3 de Acentuação aparecem como Sem PDF. A anotação enviada trata só da ordem do ditongo.",
+   "agora": "Este resumo usa a sua anotação sobre ditongos, os 5 erros do Gran e o texto oficial do Acordo Ortográfico.",
+   "situacao": "A completar quando chegarem o PDF e as outras anotações"
+  }
+ ],
+ "erros": [
+  {
+   "id": "Q3875606",
+   "frente": "Certo ou Errado? A palavra “níveis”, no décimo primeiro parágrafo, é acentuada por se tratar de uma proparoxítona.",
+   "gabarito": "ERRADO",
+   "motivo": "“níveis” é paroxítona (a tônica é “ní”, a penúltima sílaba) e termina em -eis. Acentua pela regra das paroxítonas em -ei(s), a mesma de “fáceis”.",
+   "fonte": "Gran, Cebraspe 2025 (Q3875606)",
+   "tags": [
+    "paroxitona"
+   ],
+   "conferencia": {
+    "veredito": "confere",
+    "referencia": "Acordo Ortográfico, Base IX, 2º, b (Planalto)",
+    "observacao": "A tônica de “níveis” é a penúltima sílaba e a palavra termina em -eis. Não é proparoxítona.",
+    "gabarito_gran": "Errado (você marcou Certo; o Gran mostrou Errada! e opção correta E)",
+    "gabarito_conferido": true,
+    "marcas_gran": "marcada Inédita no Gran; sem marca Desatualizada ou Anulada na captura"
+   }
+  },
+  {
+   "id": "Q2289190",
+   "frente": "Certo ou Errado? As palavras “político” e “século”, retiradas do texto, são acentuadas pela mesma regra de acentuação gráfica.",
+   "gabarito": "CERTO",
+   "motivo": "As duas são proparoxítonas, e toda proparoxítona é acentuada.",
+   "fonte": "Gran, Cebraspe 2022 (Q2289190)",
+   "tags": [
+    "proparoxitona"
+   ],
+   "conferencia": {
+    "veredito": "confere",
+    "referencia": "Acordo Ortográfico, Base XI, 1º (Planalto)",
+    "observacao": "As duas palavras têm a tônica na antepenúltima sílaba e levam acento agudo.",
+    "gabarito_gran": "Certo (você marcou Errado; o Gran mostrou Errada! e opção correta C)",
+    "gabarito_conferido": true,
+    "marcas_gran": "marcada Inédita no Gran; sem marca Desatualizada ou Anulada na captura"
+   }
+  },
+  {
+   "id": "Q1884904",
+   "frente": "Certo ou Errado? A palavra “assistência” (l. 23) é uma paroxítona finalizada em ditongo decrescente.",
+   "gabarito": "ERRADO",
+   "motivo": "É paroxítona, mas o final “-ia” é ditongo CRESCENTE: a semivogal i vem antes da vogal a.",
+   "fonte": "Gran, 3º Simulado Pós Edital PC SE Agente, Cebraspe 2021 (Q1884904)",
+   "tags": [
+    "ditongo",
+    "paroxitona"
+   ],
+   "conferencia": {
+    "veredito": "confere",
+    "referencia": "Acordo Ortográfico, Base XI, 1º, b (Planalto), e sua anotação sobre a ordem do ditongo",
+    "observacao": "“-cia” tem semivogal i antes da vogal a: ditongo crescente, não decrescente.",
+    "gabarito_gran": "Errado (você marcou Certo; o Gran mostrou Errada! e opção correta E)",
+    "gabarito_conferido": true,
+    "marcas_gran": "marcada Inédita no Gran; sem marca Desatualizada ou Anulada na captura"
+   }
+  },
+  {
+   "id": "Gran-vestiario",
+   "frente": "Certo ou Errado? A palavra destacada, em “Deve entrar no vestiário” (l. 14), é acentuada por ser paroxítona terminada em ditongo crescente.",
+   "gabarito": "CERTO",
+   "motivo": "“vestiário” termina em “-io”: semivogal i antes da vogal o, ditongo crescente. Paroxítona terminada em ditongo crescente leva acento.",
+   "fonte": "Gran, captura sem código da questão",
+   "tags": [
+    "ditongo",
+    "paroxitona"
+   ],
+   "conferencia": {
+    "veredito": "confere",
+    "referencia": "Acordo Ortográfico, Base XI, 1º, b (Planalto), e sua anotação sobre a ordem do ditongo",
+    "observacao": "“-rio” tem semivogal i antes da vogal o: ditongo crescente. Paroxítona em ditongo crescente é acentuada.",
+    "gabarito_gran": "Certo (você marcou Errado; o Gran mostrou Errada! e opção correta C)",
+    "gabarito_conferido": true,
+    "marcas_gran": "a captura não mostra código, banca nem marcas da questão"
+   }
+  },
+  {
+   "id": "Q1869867",
+   "frente": "Certo ou Errado? Presentes no texto, os vocábulos “trazê-las”, “obrigatória” e “história” são acentuados em decorrência da regra gramatical que classifica as paroxítonas.",
+   "gabarito": "ERRADO",
+   "motivo": "“trazê-las” é o verbo oxítono “trazê” com pronome: o circunflexo vem da regra das oxítonas (e fechado). Só “obrigatória” e “história” são paroxítonas (em ditongo crescente).",
+   "fonte": "Gran, Cebraspe 2021 (Q1869867)",
+   "tags": [
+    "oxitona",
+    "ditongo"
+   ],
+   "conferencia": {
+    "veredito": "confere",
+    "referencia": "Acordo Ortográfico, Base VIII e Base XI, 1º, b (Planalto)",
+    "observacao": "“trazê” é oxítona; o pronome “-las” não muda isso. Por isso o item generaliza errado ao juntar as três palavras.",
+    "gabarito_gran": "Errado (você marcou Certo; o Gran mostrou Errada! e opção correta E)",
+    "gabarito_conferido": true,
+    "marcas_gran": "marcada Inédita no Gran; sem marca Desatualizada ou Anulada na captura"
+   }
+  }
+ ],
+ "fonte": {
+  "texto": "Acordo Ortográfico da Língua Portuguesa (1990), Decreto nº 6.583/2008, no Planalto",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/D6583.htm",
+  "lido_em": "25/12/2026",
+  "lidos_em_resumo": "Bases VII, VIII, IX e XI lidas em resumo. Vogal, semivogal e a ordem do ditongo vêm da sua anotação da aula."
+ }
+}

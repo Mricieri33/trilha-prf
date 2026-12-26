@@ -56,15 +56,18 @@ def montar(resumo: dict) -> tuple:
     deck = genanki.Deck(_id_baralho(nome), nome)
     erros = genanki.Deck(_id_baralho(nome_erros), nome_erros)
     n = 0
+    # CTB mantém o prefixo antigo, para o Anki reconhecer as notas já importadas e só atualizá-las.
+    prefixo = "ctb1a4" if resumo.get("id") == "ctb-art-1-4" else resumo.get("id", "resumo")
+    etiqueta = resumo.get("tag", "CTB")
     for tipo, chave in (("pegadinha", "pegadinhas"), ("decorar", "decorar")):
         for it in resumo[chave]:
-            ident = "ctb1a4:" + tipo + ":" + hashlib.sha1(it["frente"].encode()).hexdigest()[:10]
+            ident = prefixo + ":" + tipo + ":" + hashlib.sha1(it["frente"].encode()).hexdigest()[:10]
             deck.add_note(_nota(ident, it["frente"], it["gabarito"], it["motivo"], it["fonte"],
-                                ["PRF", "CTB", tipo] + it["tags"]))
+                                ["PRF", etiqueta, tipo] + it["tags"]))
             n += 1
     for it in resumo["erros"]:
         conf = it["conferencia"]
-        tags = ["PRF", "CTB", "erro"] + it["tags"]
+        tags = ["PRF", etiqueta, "erro"] + it["tags"]
         if conf["veredito"] != "confere" or not conf.get("gabarito_conferido"):
             tags.append("conferir-gabarito")
         erros.add_note(_nota("gran:" + it["id"], it["frente"], it["gabarito"], it["motivo"], it["fonte"], tags))

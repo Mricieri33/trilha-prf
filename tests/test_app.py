@@ -188,6 +188,33 @@ class Exportacao(unittest.TestCase):
         self.assertIn(genanki.guid_for("trilha-prf", "gran:Q1617472"), guids)
 
 
+class ResumoPortugues(unittest.TestCase):
+    def test_resumo_acentuacao_consistente(self):
+        r = dados.resumo("portugues-acentuacao")
+        self.assertEqual(r["materia"], "Português")
+        self.assertEqual(len(r["erros"]), 5)
+        for e in r["erros"]:
+            self.assertIn(e["gabarito"], ("CERTO", "ERRADO"))
+            self.assertEqual(e["conferencia"]["veredito"], "confere")
+        _, n = exportar_anki.montar(r)
+        self.assertEqual(n, len(r["pegadinhas"]) + len(r["decorar"]) + len(r["erros"]))
+        self.assertTrue(exportar_pdf.gerar_bytes(r).startswith(b"%PDF"))
+
+    def test_aulas_de_acentuacao_ligadas_ao_resumo_e_deck_do_reforco(self):
+        for pid in ("ingles", "espanhol"):
+            lig = [c for c in dados.perfil(pid)["coordenadas"] if c.get("resumo") == "portugues-acentuacao"]
+            self.assertEqual({c["dia"] for c in lig}, {2, 3})
+        baralhos = {x["materia"]: x["deck"] for x in dados.resumos().values() if x.get("deck")}
+        self.assertEqual(baralhos["Português"], "PRF::Língua Portuguesa::Acentuação gráfica")
+
+    def test_ctb_mantem_guids_antigos(self):
+        import hashlib, genanki
+        c = dados.resumo("ctb-art-1-4")
+        pkg, _ = exportar_anki.montar(c)
+        antigo = genanki.guid_for("trilha-prf", "ctb1a4:pegadinha:" + hashlib.sha1(c["pegadinhas"][0]["frente"].encode()).hexdigest()[:10])
+        self.assertEqual(pkg.decks[0].notes[0].guid, antigo)
+
+
 class Arquivos(unittest.TestCase):
     def test_nomes_pasta_e_conteudo(self):
         n = arquivos.atualizar_todos()
