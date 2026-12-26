@@ -59,7 +59,6 @@ function viewCoordenadas() {
         h("div", {}, h("div", { class: "nome" }, c.nome), h("div", { class: "mut" }, (c.codigo ? "Código " + c.codigo + ". " : "") + c.base + " " + c.observacao)),
         c.link ? externo(c.link, "Abrir curso no Gran", "botao") : null),
       h("div", { class: "aviso-ed" }, perfil.aviso_edital + " " + statusConferencia(perfil.edital_conferido_em))));
-  if (perfil.prova) raiz.append(cartaoProva(perfil.prova));
   if (!perfil.coordenadas.length) raiz.append(h("div", { class: "card" }, h("b", {}, "Plano por dia: ainda não montado."), h("p", { class: "mut" }, "Ele vem do curso do Gran, vídeo por vídeo, como no PRF. Enquanto isso, use a prova e as metas acima.")));
   const dias = {};
   perfil.coordenadas.forEach((x) => (dias[x.dia] = dias[x.dia] || []).push(x));
