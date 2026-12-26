@@ -215,6 +215,22 @@ class ResumoPortugues(unittest.TestCase):
         self.assertEqual(pkg.decks[0].notes[0].guid, antigo)
 
 
+class ConteudoRecarrega(unittest.TestCase):
+    def test_conteudo_novo_vale_sem_reiniciar(self):
+        import shutil, time
+        arq = dados.RAIZ / "perfis.json"
+        original = arq.read_bytes()
+        try:
+            antes = dados.perfis()["ingles"]["nome"]
+            alterado = original.replace(antes.encode(), (antes + " TESTE").encode(), 1)
+            time.sleep(0.01)
+            arq.write_bytes(alterado)
+            self.assertEqual(dados.perfis()["ingles"]["nome"], antes + " TESTE")
+        finally:
+            arq.write_bytes(original)
+        self.assertEqual(dados.perfis()["ingles"]["nome"], antes)
+
+
 class SemDadosPessoaisNoGit(unittest.TestCase):
     def test_estado_backup_e_arquivos_nao_sao_versionados(self):
         import subprocess
