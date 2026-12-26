@@ -6,6 +6,7 @@ Guia de estudo para a PRF (Polícia Rodoviária Federal), com um perfil de Ingl�
 - **Coordenadas**: dia a dia, onde clicar no Gran, quais aulas, PDF e caderno de questões. Botão "Abrir curso no Gran" em cada perfil.
 - **Diário**: questões feitas e acertos por atividade. O % e a meta de 80% saem sozinhos.
 - **Resumo**: % de acertos por dia e na semana.
+- **Documentos por dia**: na tela "Resumo inteligente e flashcards Anki", um bloco por dia com o resumo da matéria (PDF, flashcards, leitura) e o tema da Redação.
 - **Tutorial**: aba para rever o passo a passo (15 passos com caixa em foco, setas do teclado e Esc), que também abre sozinho na primeira visita.
 - **Resumo inteligente e flashcards Anki**: resumo inteligente de cada aula (pegadinhas, decorar, dúvidas "antes e agora", fonte oficial), com PDF e baralho `.apkg` prontos para baixar, e a ficha de conferência de cada erro do Gran.
 

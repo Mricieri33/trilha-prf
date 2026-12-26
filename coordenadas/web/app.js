@@ -263,6 +263,33 @@ async function viewResumos(rid) {
   const [lista, arq] = await Promise.all([api("/api/resumos"), api("/api/arquivos")]);
   const raiz = h("div", {}, h("h1", {}, "Resumo inteligente e flashcards Anki"),
     h("p", { class: "sub" }, "Só pontos importantes e pegadinhas. O APKG se importa no Anki (Arquivo, Importar)."));
+  const porId = Object.fromEntries(lista.map((r) => [r.id, r]));
+  const botoesResumo = (r) => h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" },
+    h("a", { class: "botao peq", href: `/baixar/${r.id}.pdf` }, "PDF"), h("a", { class: "botao peq", href: `/baixar/${r.id}.apkg` }, "Flashcards (APKG)"),
+    h("a", { class: "botao sec peq", href: "#resumos/" + r.id }, "Ler aqui"));
+  // Bloco "Documentos por dia": para cada dia, o resumo da matéria e o tema da Redação.
+  const dias = {};
+  perfil.coordenadas.forEach((x) => (dias[x.dia] = dias[x.dia] || []).push(x));
+  const blocoDias = h("div", { id: "docs-dia" }, h("h2", {}, "Documentos por dia"));
+  Object.keys(dias).forEach((d) => {
+    const docs = [], sem = [];
+    dias[d].forEach((x) => {
+      if (x.resumo && porId[x.resumo]) {
+        const r = porId[x.resumo];
+        docs.push(h("div", { class: "tarefa" }, h("div", { class: "t-mat" }, h("b", {}, x.materia), h("span", { class: "mut" }, r.aula)),
+          h("div", {}, h("span", { class: "rot" }, "Resumo"), r.titulo, h("div", { class: "mut" }, r.n_pegadinhas + " pegadinhas · " + r.n_decorar + " para decorar · " + r.n_erros + " erros do Gran"), botoesResumo(r))));
+      } else if (x.materia === "Redação") {
+        const t = (perfil.temas_redacao || []).find((q) => q[0] === "Dia " + d);
+        docs.push(h("div", { class: "tarefa" }, h("div", { class: "t-mat" }, h("b", {}, "Redação"), h("span", { class: "mut" }, "tema do dia")),
+          h("div", {}, t ? [h("span", { class: "rot" }, "Tema"), t[2], h("div", { class: "mut" }, t[1] + ". " + t[3])] : h("div", { class: "mut" }, "Sem tema fixo neste dia: veja a lista em Temas de redação, na tela Coordenadas."),
+            h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" }, h("a", { class: "botao sec peq", href: "#coordenadas" }, "Temas de redação"), h("a", { class: "botao sec peq", href: "#diario" }, "Como foi o tema (Diário)")))));
+      } else sem.push(x.materia);
+    });
+    if (!docs.length) return;
+    blocoDias.append(h("div", { class: "card dia" }, h("div", { class: "dia-topo" }, "Dia " + d), docs,
+      sem.length ? h("div", { class: "mut", style: "margin:4px 18px 14px" }, "Sem resumo ainda: " + sem.join(", ")) : null));
+  });
+  raiz.append(blocoDias, h("h2", {}, "Todos os resumos"));
   lista.forEach((r) => raiz.append(h("div", { class: "card" }, h("h3", {}, r.titulo), h("div", { class: "mut" }, r.materia + " · " + r.aula + " · " + r.n_pegadinhas + " pegadinhas, " + r.n_decorar + " para decorar, " + r.n_erros + " erros do Gran"),
     h("div", { style: "margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" },
       h("a", { class: "botao", href: `/baixar/${r.id}.pdf` }, "Baixar PDF"), h("a", { class: "botao", href: `/baixar/${r.id}.apkg` }, "Baixar flashcards (APKG)"),
@@ -331,6 +358,7 @@ const PASSOS = [
   { grupo: "Resumo", hash: "resumo", view: "resumo", sel: () => main.querySelector(".tab-wrap"), titulo: "Dia por dia", texto: "A linha clara na barra marca os 80%. Passou da linha, o dia está atingido." },
   { grupo: "Resumo", hash: "resumo", view: "resumo", opcional: true, sel: () => main.querySelector(".reforco"), titulo: "Reforço", texto: "Quando uma matéria fecha o dia abaixo de 80%, aparece um cartão aqui (e um número vermelho no menu). Passo 1: estudar o PDF da aula. Passo 2: refazer só as que errou, filtrando por Erradas no Gran, e digitar os acertos, que viram Erros refeitos no Diário. Passo 3: com o dia em 80% ou mais, rever os flashcards no Anki. Na Redação: revisar os pontos de dificuldade, refazer o texto e reavaliar." },
   { grupo: "Resumo inteligente e flashcards Anki", hash: "resumos", view: "resumos", sel: () => main.querySelector(".card"), titulo: "Resumo inteligente e flashcards Anki", texto: "Baixar PDF para ler e imprimir. Baixar flashcards (APKG) para importar no Anki (Arquivo, Importar). Ler aqui abre o resumo na tela, com as pegadinhas e os erros do Gran conferidos." },
+  { grupo: "Resumo inteligente e flashcards Anki", hash: "resumos", view: "resumos", sel: () => document.querySelector("#docs-dia"), titulo: "Documentos por dia", texto: "Para cada dia, o resumo da matéria (PDF, flashcards do Anki e leitura na tela) e o tema da Redação. Matérias sem resumo aparecem como Sem resumo ainda." },
   { grupo: "Resumo inteligente e flashcards Anki", hash: "resumos", view: "resumos", sel: () => [...main.querySelectorAll(".card")].find((c) => c.querySelector("h3")?.textContent === "Pasta de arquivos"), titulo: "Pasta de arquivos", texto: "Todo PDF e todo flashcard fica guardado no seu computador, na pasta arquivos do projeto. Os PDFs vão para a pasta PDFs e os arquivos do Anki para a pasta FLASHCARDS, cada uma com uma pasta por matéria e o nome do tema (por exemplo: PDFs, Trânsito CTB, CTB arts. 1 a 4 e Anexo I - Resumo.pdf). Os botões com ícone de pasta abrem cada pasta no seu computador. Atualizar arquivos refaz tudo na hora." },
   { grupo: "Backup", hash: "backup", view: "backup", sel: () => main.querySelector(".card"), titulo: "Backup", texto: "O app salva a cada alteração na pasta de dados do projeto e guarda cópias datadas na pasta de backup. Dá para fazer um backup na hora e restaurar uma cópia antiga (o app guarda antes o estado atual)." }
 ];
@@ -395,7 +423,7 @@ function tutFechar() {
   document.removeEventListener("keydown", tutTecla);
   window.removeEventListener("resize", tutReposicionar);
   window.removeEventListener("scroll", tutReposicionar, true);
-  try { localStorage.setItem("tutorial_visto_4", "1"); } catch (_) {}
+  try { localStorage.setItem("tutorial_visto_5", "1"); } catch (_) {}
 }
 function tutIniciar(inicio) {
   if (tut.ativo) return;
@@ -499,7 +527,7 @@ function pintarTema() {
     pintarPerfis();
     window.addEventListener("hashchange", rotear);
     await rotear();
-    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto_4"); } catch (_) {}
+    let visto = "1"; try { visto = localStorage.getItem("tutorial_visto_5"); } catch (_) {}
     if (!visto) tutIniciar();
   } catch (e) { main.replaceChildren(h("div", { class: "card" }, "Não consegui carregar os dados: " + e.message + ". Confira se o servidor está rodando e se a pasta coordenadas/dados existe.")); }
 })();
