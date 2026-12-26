@@ -283,7 +283,6 @@ async function viewResumos(rid) {
     h("a", { class: "botao peq", href: `/baixar/${r.id}.pdf` }, "PDF"), h("a", { class: "botao peq", href: `/baixar/${r.id}.apkg` }, "Flashcards (APKG)"),
     h("a", { class: "botao sec peq", href: "#resumos/" + r.id }, "Ler aqui"));
   // Bloco "Documentos por dia": para cada dia, os arquivos (resumo, PDF e flashcards) da matéria.
-  if (perfil.prova) raiz.append(cartaoProva(perfil.prova));
   if (!perfil.coordenadas.length) raiz.append(h("div", { class: "card" }, h("b", {}, "Plano por dia: ainda não montado."), h("p", { class: "mut" }, "Ele vem do curso do Gran, vídeo por vídeo, como no PRF. Enquanto isso, use a prova e as metas acima.")));
   const dias = {};
   perfil.coordenadas.forEach((x) => (dias[x.dia] = dias[x.dia] || []).push(x));
