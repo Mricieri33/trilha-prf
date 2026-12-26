@@ -278,7 +278,7 @@ async function viewResumos(rid) {
         const r = porId[x.resumo];
         docs.push(h("div", { class: "tarefa" }, h("div", { class: "t-mat" }, h("b", {}, x.materia), h("span", { class: "mut" }, r.aula)),
           h("div", {}, h("span", { class: "rot" }, "Resumo"), r.titulo, h("div", { class: "mut" }, r.n_pegadinhas + " pegadinhas · " + r.n_decorar + " para decorar · " + r.n_erros + " erros do Gran"), botoesResumo(r))));
-      } else sem.push(x.materia);
+      } else if (x.materia !== "Redação") sem.push(x.materia);
     });
     if (!docs.length) return;
     blocoDias.append(h("div", { class: "card dia" }, h("div", { class: "dia-topo" }, "Dia " + d), docs,
