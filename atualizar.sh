@@ -2,6 +2,7 @@
 # Atualiza a Trilha PRF: para o servidor, baixa a versão nova (git pull) e liga de novo.
 #   ./atualizar.sh                    para, atualiza e liga (abre o navegador)
 #   ./atualizar.sh --sem-navegador    igual, mas sem abrir o navegador
+# No fim, o app abre sozinho no navegador já na versão nova (o navegador sempre pega os arquivos novos).
 # Seus dados (dados/, backup/, arquivos/) não são mexidos.
 set -uo pipefail
 
@@ -54,9 +55,28 @@ if [ ! -d .venv ]; then python3 -m venv .venv || { echo "    não consegui criar
 source .venv/bin/activate
 pip install -q -r requirements.txt || echo "    ATENÇÃO: o pip não concluiu. Se o app não abrir, rode: pip install -r requirements.txt"
 
+# porta (padrão 8765; muda se você passar --porta N) e se deve abrir o navegador
+PORTA=8765; ABRIR=1; ARGS=("$@")
+for i in "${!ARGS[@]}"; do
+  [ "${ARGS[$i]}" = "--porta" ] && PORTA="${ARGS[$((i+1))]:-8765}"
+  [ "${ARGS[$i]}" = "--sem-navegador" ] && ABRIR=0
+done
+
+abrir_navegador() {
+  local url="http://127.0.0.1:$PORTA/" t
+  for t in $(seq 1 30); do
+    if python3 -c "import urllib.request,sys; urllib.request.urlopen('$url', timeout=1)" 2>/dev/null; then break; fi
+    sleep 0.5
+  done
+  if command -v xdg-open >/dev/null 2>&1; then xdg-open "$url" >/dev/null 2>&1 &
+  elif command -v open >/dev/null 2>&1; then open "$url" >/dev/null 2>&1 &
+  else echo "    abra $url no navegador"; fi
+}
+
 echo "4/4 Ligando o servidor..."
 if [ "$USOU_SERVICO" = 1 ]; then
-  systemctl --user start "$SERVICO" && echo "    serviço ligado. Abra http://127.0.0.1:8765 e aperte Ctrl+Shift+R."
+  systemctl --user start "$SERVICO" && echo "    serviço ligado."
+  if [ "$ABRIR" = 1 ]; then abrir_navegador; echo "    app aberto no navegador, já na versão nova."; else echo "    abra http://127.0.0.1:$PORTA/"; fi
 else
   exec python3 -m coordenadas "$@"
 fi
