@@ -97,15 +97,16 @@ def gerar_bytes(r: dict) -> bytes:
                     [[d["item"], d["antes"], d["agora"], d["situacao"]] for d in r["duvidas"]],
                     [larg * .17, larg * .2, larg * .43, larg * .2]))
 
-    s.append(P("Erros coletados no Gran: ficha de conferência", h2))
-    linhas = []
-    for e in r["erros"]:
-        c = e["conferencia"]
-        linhas.append([e["id"] + ": " + e["frente"].replace("Certo ou Errado? ", "") + " (" + e["fonte"] + ")",
-                       e["gabarito"].capitalize(),
-                       VEREDITOS.get(c["veredito"], c["veredito"]) + ". Referência: " + c["referencia"] + ". " + c["observacao"]
-                       + " Gabarito do Gran: " + c["gabarito_gran"] + "."])
-    s.append(tabela(["Questão", "Gabarito pela lei", "Conferência"], linhas, [larg * .4, larg * .12, larg * .48]))
+    if r["erros"]:
+        s.append(P("Erros coletados no Gran: ficha de conferência", h2))
+        linhas = []
+        for e in r["erros"]:
+            c = e["conferencia"]
+            linhas.append([e["id"] + ": " + e["frente"].replace("Certo ou Errado? ", "") + " (" + e["fonte"] + ")",
+                           e["gabarito"].capitalize(),
+                           VEREDITOS.get(c["veredito"], c["veredito"]) + ". Referência: " + c["referencia"] + ". " + c["observacao"]
+                           + " Gabarito do Gran: " + c["gabarito_gran"] + "."])
+        s.append(tabela(["Questão", "Gabarito pela lei", "Conferência"], linhas, [larg * .4, larg * .12, larg * .48]))
 
     f = r["fonte"]
     s.append(Spacer(1, 8))

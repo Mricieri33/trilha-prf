@@ -231,6 +231,24 @@ class ConteudoRecarrega(unittest.TestCase):
         self.assertEqual(dados.perfis()["ingles"]["nome"], antes)
 
 
+class ResumoRedacao(unittest.TestCase):
+    def test_resumo_redacao_sem_erros_do_gran(self):
+        r = dados.resumo("redacao-modalidades-cebraspe")
+        self.assertEqual(r["materia"], "Redação")
+        self.assertEqual(r["erros"], [])
+        for it in r["pegadinhas"]:
+            self.assertIn(it["gabarito"], ("CERTO", "ERRADO"))
+        pkg, n = exportar_anki.montar(r)
+        self.assertEqual(n, len(r["pegadinhas"]) + len(r["decorar"]))
+        self.assertEqual(len(pkg.decks), 1)  # sem subbaralho vazio de erros
+        self.assertTrue(exportar_pdf.gerar_bytes(r).startswith(b"%PDF"))
+
+    def test_redacao_dia_1_ligada_ao_resumo(self):
+        for pid in ("ingles", "espanhol"):
+            lig = [c for c in dados.perfil(pid)["coordenadas"] if c.get("resumo") == "redacao-modalidades-cebraspe"]
+            self.assertEqual([(c["dia"], c["materia"]) for c in lig], [(1, "Redação")])
+
+
 class SemDadosPessoaisNoGit(unittest.TestCase):
     def test_estado_backup_e_arquivos_nao_sao_versionados(self):
         import subprocess

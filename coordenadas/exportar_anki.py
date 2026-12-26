@@ -72,7 +72,7 @@ def montar(resumo: dict) -> tuple:
             tags.append("conferir-gabarito")
         erros.add_note(_nota("gran:" + it["id"], it["frente"], it["gabarito"], it["motivo"], it["fonte"], tags))
         n += 1
-    return genanki.Package([deck, erros]), n
+    return genanki.Package([deck, erros] if resumo["erros"] else [deck]), n
 
 
 def gerar(resumo: dict, destino: Path) -> int:

@@ -277,7 +277,7 @@ async function viewResumos(rid) {
       if (x.resumo && porId[x.resumo]) {
         const r = porId[x.resumo];
         docs.push(h("div", { class: "tarefa" }, h("div", { class: "t-mat" }, h("b", {}, x.materia), h("span", { class: "mut" }, r.aula)),
-          h("div", {}, h("span", { class: "rot" }, "Resumo"), r.titulo, h("div", { class: "mut" }, r.n_pegadinhas + " pegadinhas · " + r.n_decorar + " para decorar · " + r.n_erros + " erros do Gran"), botoesResumo(r))));
+          h("div", {}, h("span", { class: "rot" }, "Resumo"), r.titulo, h("div", { class: "mut" }, r.n_pegadinhas + " pegadinhas · " + r.n_decorar + " para decorar" + (r.n_erros ? " · " + r.n_erros + " erros do Gran" : "")), botoesResumo(r))));
       } else if (x.materia !== "Redação") sem.push(x.materia);
     });
     if (!docs.length) return;
@@ -285,7 +285,7 @@ async function viewResumos(rid) {
       sem.length ? h("div", { class: "mut", style: "margin:4px 18px 14px" }, "Sem resumo ainda: " + sem.join(", ")) : null));
   });
   raiz.append(blocoDias, h("h2", {}, "Todos os resumos"));
-  lista.forEach((r) => raiz.append(h("div", { class: "card" }, h("h3", {}, r.titulo), h("div", { class: "mut" }, r.materia + " · " + r.aula + " · " + r.n_pegadinhas + " pegadinhas, " + r.n_decorar + " para decorar, " + r.n_erros + " erros do Gran"),
+  lista.forEach((r) => raiz.append(h("div", { class: "card" }, h("h3", {}, r.titulo), h("div", { class: "mut" }, r.materia + " · " + r.aula + " · " + r.n_pegadinhas + " pegadinhas, " + r.n_decorar + " para decorar" + (r.n_erros ? ", " + r.n_erros + " erros do Gran" : "")),
     h("div", { style: "margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" },
       h("a", { class: "botao", href: `/baixar/${r.id}.pdf` }, "Baixar PDF"), h("a", { class: "botao", href: `/baixar/${r.id}.apkg` }, "Baixar flashcards (APKG)"),
       h("a", { class: "botao sec", href: "#resumos/" + r.id }, "Ler aqui")))));
@@ -324,7 +324,7 @@ async function detalheResumo(rid) {
   r.listas.forEach((l) => d.append(h("h2", {}, l.titulo), h("ul", { class: "lista" }, l.itens.map((i) => h("li", {}, i)))));
   d.append(h("h2", {}, "Itens em dúvida: antes e agora"),
     tabela(["Item", "Antes (suas notas)", "Agora (texto oficial)", "Situação"], r.duvidas.map((x) => h("tr", {}, h("td", {}, x.item), h("td", {}, x.antes), h("td", {}, x.agora), h("td", {}, x.situacao)))));
-  d.append(h("h2", {}, "Erros do Gran: ficha de conferência"));
+  if (r.erros.length) d.append(h("h2", {}, "Erros do Gran: ficha de conferência"));
   r.erros.forEach((e) => {
     const c = e.conferencia, [rot, cls] = VEREDITOS[c.veredito] || [c.veredito, "aviso"];
     d.append(h("div", { class: "card" }, h("div", { class: "mut" }, e.id + " · " + e.fonte), h("p", { style: "margin:6px 0" }, e.frente.replace("Certo ou Errado? ", "")),
