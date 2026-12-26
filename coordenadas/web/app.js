@@ -106,7 +106,7 @@ function dicaRedacao(i) {
 function viewDiario() {
   const linhas = []; let ultimo = null;
   perfil.diario.forEach((l, i) => {
-    if (l.dia !== ultimo) { ultimo = l.dia; linhas.push(h("tr", { class: "grupo" }, h("td", { colspan: 6 }, "Dia " + l.dia + " · " + l.data.split("-").reverse().join("/")))); }
+    if (l.dia !== ultimo) { ultimo = l.dia; linhas.push(h("tr", { class: "grupo" }, h("td", { colspan: 6 }, "Dia " + l.dia))); }
     const e = perfil.estado[String(i)] || {};
     const q = h("input", { type: "number", min: 0, max: 1000, value: e.questoes ?? "", "aria-label": "Questões feitas" });
     const a = h("input", { type: "number", min: 0, max: 1000, value: e.acertos ?? "", "aria-label": "Acertos" });
