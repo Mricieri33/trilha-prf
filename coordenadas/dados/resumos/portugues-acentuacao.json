@@ -168,6 +168,15 @@
    ]
   },
   {
+   "frente": "Como descobrir se o ditongo é crescente ou decrescente?",
+   "gabarito": "1º ache a vogal (som forte). 2º ache a semivogal (i ou u, som fraco). 3º veja quem vem antes: vogal antes = decrescente; semivogal antes = crescente.",
+   "motivo": "Crescente: a força sobe (fraco, forte). Decrescente: a força desce (forte, fraco).",
+   "fonte": "Sua anotação da aula (Gran)",
+   "tags": [
+    "ditongo"
+   ]
+  },
+  {
    "frente": "Ditongo decrescente: qual a ordem?",
    "gabarito": "Vogal + semivogal. Ex.: mãe, deu, viu.",
    "motivo": "A vogal forte vem primeiro e a semivogal fraca depois.",
@@ -278,6 +287,76 @@
     ]
    ],
    "rodape": "Só a proparoxítona é sempre acentuada."
+  },
+  {
+   "titulo": "Vogal, semivogal e ditongo: como se encaixam",
+   "nota": "Vogal = som forte, a base da sílaba. Semivogal = som fraco (i ou u) que só existe apoiado numa vogal, na mesma sílaba. Ditongo = vogal + semivogal juntas.",
+   "colunas": [
+    "Palavra",
+    "Vogal (forte)",
+    "Semivogal (fraca)",
+    "Quem vem primeiro",
+    "Ditongo"
+   ],
+   "linhas": [
+    [
+     "mãe",
+     "ã",
+     "e",
+     "vogal, depois semivogal",
+     "decrescente"
+    ],
+    [
+     "deu",
+     "e",
+     "u",
+     "vogal, depois semivogal",
+     "decrescente"
+    ],
+    [
+     "viu",
+     "i",
+     "u",
+     "vogal, depois semivogal",
+     "decrescente"
+    ],
+    [
+     "colégio",
+     "o",
+     "i",
+     "semivogal, depois vogal",
+     "crescente"
+    ],
+    [
+     "série",
+     "e",
+     "i",
+     "semivogal, depois vogal",
+     "crescente"
+    ],
+    [
+     "cárie",
+     "e",
+     "i",
+     "semivogal, depois vogal",
+     "crescente"
+    ],
+    [
+     "assistência",
+     "a",
+     "i",
+     "semivogal, depois vogal",
+     "crescente"
+    ],
+    [
+     "vestiário",
+     "o",
+     "i",
+     "semivogal, depois vogal",
+     "crescente"
+    ]
+   ],
+   "rodape": "Dica: crescente = a força sobe (fraco, depois forte). Decrescente = a força desce (forte, depois fraco). Primeiro ache a vogal, depois a semivogal, e veja quem vem antes."
   },
   {
    "titulo": "Ditongo: a ordem define o tipo",
